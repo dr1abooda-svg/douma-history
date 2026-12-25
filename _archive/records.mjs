@@ -8,6 +8,7 @@ import { harastaMisrabaRecords } from "./harasta-misraba-families.mjs";
 import { registerRecords } from "./family-registers.mjs";
 import { householdRecords } from "./douma-households.mjs";
 import { rayyisWaqfRecords } from "./douma-rayyis-waqf.mjs";
+import { doumaFamilyProfileRecords } from "./douma-family-profiles.mjs";
 import { schoolRollRecords } from "./school-rolls.mjs";
 
 export const records = [
@@ -91,6 +92,9 @@ export const records = [
       { label: "عضويته في شعبة معارف قضاء دوما", path: "articles/douma-family-registers.html#passage-3", source: "salname-douma-offices-1317", locator: "ص ١٨٠، شعبة المعارف" },
       { label: "وروده في العدد ٢٨ من سالنامة الولاية", path: "articles/douma-family-registers.html#passage-46", source: "salname-douma-offices-1313", locator: "ص ١٣٩، شعبة المعارف" },
       { label: "وروده بين مصدّقي كشف ابتدائية التل", path: "articles/douma-qada-schools-1895.html#passage-7", source: "al-tall-exam-1895", locator: "أسماء المصدّقين بحسب القراءة المنشورة، ٢٦ تموز ١٨٩٥" },
+      { label: "الصيغة الأطول للنسب في تحقيق العجمي", path: "articles/douma-family-profiles.html#passage-2", source: "badran-mukhtasarat-biography", locator: "ص ١٧، اسمه ونسبه" },
+      { label: "إقامة الأسرة في دوما في معجم سركيس", path: "articles/douma-family-profiles.html#passage-3", source: "badran-sarkis-family", locator: "مادة عبد القادر بدران" },
+      { label: "تاريخا وفاة أبيه وجدّه كما وردا في مقدمة الديوان", path: "articles/douma-family-profiles.html#passage-13", source: "badran-diwan-family", locator: "فقرة ولادته ونشأته" },
     ],
   },
   {
@@ -110,10 +114,12 @@ export const records = [
   ...registerRecords,
   ...householdRecords,
   ...rayyisWaqfRecords,
+  ...doumaFamilyProfileRecords,
   ...schoolRollRecords,
 ];
 
 export const articlePlaces = {
+  "douma-family-profiles": ["douma", "damascus"],
   "douma-rayyis-waqf": ["douma", "damascus"],
   "douma-gilani-midhat-households": ["douma", "damascus", "adra"],
   "abid-douma-court-records": ["douma", "damascus", "harasta", "arbin"],

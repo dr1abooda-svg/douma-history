@@ -10,6 +10,7 @@ import { harastaMisrabaArticle, harastaMisrabaSources } from "./harasta-misraba-
 import { registerArticles, registerSources } from "./family-registers.mjs";
 import { householdArticle, householdSources } from "./douma-households.mjs";
 import { rayyisWaqfArticle, rayyisWaqfSources } from "./douma-rayyis-waqf.mjs";
+import { doumaFamilyProfilesArticle, doumaFamilyProfileSources } from "./douma-family-profiles.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
 
 export const topics = {
@@ -39,6 +40,7 @@ export const sources = {
   ...registerSources,
   ...householdSources,
   ...rayyisWaqfSources,
+  ...doumaFamilyProfileSources,
   ...familySources,
   ...baroudiSources,
   ...taghlebiSources,
@@ -365,12 +367,12 @@ export const articles = [
     paragraphs: [
       ["تذكر دراسة منشورة في مجلة مجمع اللغة العربية أن عبد القادر بدران وُلد في دوما وعاش في دمشق، واهتم بآثارها وصنّف عنها «منادمة الأطلال ومسامرة الخيال». ترد صلته بالمدينتين في سياق التعريف بمؤلفٍ استُشهد بدراسته لمواقع المدارس.", "bada", "ص ٥٣، متن الفقرة والحاشية ٥٩"],
       ["تذكر دراسة في مجلة المنارة أنه تلقّى تعليمه الأول في دوما، ثم درس في دمشق وعاد ليلقي دروسًا في جامع دوما الكبير. تُسجّل هذه الإشارة كشاهد منقول عن نشاط الجامع التعليمي، مع تتبّع إحالات الدراسة قبل ضبط تاريخ بدء التدريس.", "badran-study", "ص ٦٨، التمهيد، فقرة ولادته ونشأته"],
-      ["تتفق الدراستان على نسبته إلى دوما وعلاقته العلمية بدمشق. وتعرض مادة المنارة اختلافًا في سنة الميلاد. يظل التاريخ الدقيق مفتوحًا للمقارنة بين التراجم وتقاويمها.", "badran-study", "ص ٦٨، فقرة ولادته ونشأته، مع حاشية المجمع ٥٩"],
+      ["ينقل محمد بن ناصر العجمي عن ورقة ٢٧/ب من «تسلية اللبيب» أن والد بدران أخبره بمولده سنة ١٢٨٠ هـ. ترجح هذه الرواية على سنة ١٨٤٨ التي يوردها أدهم آل جندي، وتبقى صورة الورقة واليوم والشهر قيد التحقق.", "badran-mukhtasarat-biography", "ص ١٨، حاشية ٢"],
       ["يضع معجم البابطين حياته بين ١٨٤٨ و١٩٢٧، ويسمّي دوما مكان المولد ويذكر تعليمه في جامعها الكبير. تُسجّل سنة ١٨٤٨ منسوبة إلى المعجم. يظل تثبيتها بحاجة إلى نص مبكر يذكر التاريخ أو وثيقة أصلية.", "badran-babtain", "بطاقة الشاعر ٤١٠٤، سطر الميلاد والوفاة وفقرة التعليم"],
       ["تجمع دراسة المنارة في السطر نفسه بين ١٢٨٠ هـ و١٨٤٨ م وتحيل إلى كتاب العجمي، الصفحة الثامنة. توافق سنة ١٢٨٠ هـ نحو ١٨٦٣–١٨٦٤ م في الحساب التقريبي. إذن الجمع بين السنتين كما طُبع لا يصلح لتحويل تاريخ واحد. حُدد عنوان كتاب العجمي في فهرس المكتبة وما زال نص الصفحة مطلوبًا للمقابلة.", "badran-study", "ص ٦٨، سطر المولد وإحالته إلى العجمي"],
       ["تتيح النبذة الملحقة بالنسخة المصوّرة من «المدخل» قراءة عمود الاسم إلى عبد الرحيم الثاني، وتذكر محمد بن عثمان الخطيب أشهر من أخذ عنهم بدران في دوما. تُراجع تفاصيل الأسرة ودلالة تسلسل الاسم في ملف العائلات.", "badran-madkhal", "الصفحة الأولى من نبذة ترجمة المؤلف"],
     ],
-    related: ["great-mosque-evidence", "ottoman-school-1912"],
+    related: ["douma-family-profiles", "great-mosque-evidence", "ottoman-school-1912"],
   },
   ...additionalArticles,
   ...investigationArticles,
@@ -385,6 +387,7 @@ export const articles = [
   ...registerArticles,
   householdArticle,
   rayyisWaqfArticle,
+  doumaFamilyProfilesArticle,
 ];
 
 export const inquiries = [
@@ -403,7 +406,7 @@ export const inquiries = [
   { id: "tura-tram-mukhtars", era: "ottoman", topic: "land", title: "من مثّل دوما وحرستا وعربين في دعوى نهر تورا؟", known: "يسمّي المقتطف ميسون مدير شركة الترام ويذكر مختاري دوما وحرستا وعربيل بصفاتهم في نزاع على أعمال جسر عند مجرى تورا. الإحالة المطبوعة إلى السجل ١٢١، الورقة ١٥٠.", missing: "قراءة أصل الورقة لتحديد أسماء المختارين وموعد القيد ونوع الدفتر ونتيجة الدعوى، ومقابلة الأسماء بأي سالنامة أو سجل نفوس يسمّي المختارين.", sources: ["douma-tura-tram-commerce-121", "damascus-commerce-register-types-igarashi", "tura-deed-ibn-tulun"], article: "abid-douma-court-records" },
   { id: "tram", era: "mandate", topic: "trade", title: "متى بدأ تشغيل ترام دوما وأين كانت محطاته؟", known: "يذكر المرسوم ١٠٧٥ استلام مقطع حرستا–ممر طريق حمص في ٢٥ كانون الثاني ١٩٣٣ والإذن باستثماره في ٢٧ آذار. تظهر السكة ورمزها في خريطة ١٩٤١ عند عربين وحرستا ومدخل دوما. يورد التاريخ المحلي أسماء محطات تصل إلى ساحة الجامع.", missing: "إعلان خدمة أو جدول ركاب يعيّن أول تشغيل للخط كاملًا، ومخطط محطات يسمّي نقاط الوقوف داخل المدينة وعلى الطريق.", sources: ["tram-decree-1075", "map-douma", "tram-press", "local-city-history"], article: "railway-press" },
   { id: "counts", era: "modern", topic: "families", title: "ما حدود تعداد دوما في كل سنة؟", known: "تؤكد وثيقة التعداد الحكومية ص ١١ رقمَي مركز دوما ١٨١٬٩٣٤ والمنطقة ٤٣٣٬٧١٩ في ٢٠٠٤. ويظل رقم تجمع دوما ١١٠٬٨٩٣ من الجدول المفصل المعاد نشره. يورد تقرير التخطيط لمركز دوما ١٩١٬٠٦٠ للسنة نفسها.", missing: "الأصل الرسمي المفصّل حسب التجمع والأصول الإحصائية للسنتين ١٩٦٠ و١٩٩٤، وتعريف النطاق وطريقة الاحتساب في دراسة التخطيط لتفسير الفرق.", sources: ["census-cbs-2004", "census-transcription", "jica-diagnosis", "encyclopedia"], article: "population-units" },
-  { id: "badran-birth", era: "ottoman", topic: "institutions", title: "كيف نضبط سنة مولد عبد القادر بدران؟", known: "يورد البابطين ١٨٤٨ للميلاد. تجمع دراسة المنارة بين ١٢٨٠ هـ و١٨٤٨ م، مع أن ١٢٨٠ هـ يوافق نحو ١٨٦٣–١٨٦٤ م. وتحيل إلى ص ٨ من كتاب العجمي الذي عُيّن قيده في الفهرس.", missing: "معاينة ص ٨ من كتاب العجمي، ثم مراجعة وثيقة ميلاد أو ترجمة مبكرة يمكن ترجيحها عند اختلاف المصادر.", sources: ["bada", "badran-study", "badran-babtain", "badran-ajami-catalog"], article: "badran-learning" },
+  { id: "badran-birth", era: "ottoman", topic: "institutions", title: "كيف نضبط سنة مولد عبد القادر بدران؟", known: "ينقل العجمي عن «تسلية اللبيب» (٢٧/ب) قول بدران إن أباه أخبره بمولده في ١٢٨٠ هـ، نحو ١٨٦٣–١٨٦٤ م. ويورد آل جندي والبابطين ١٨٤٨ للميلاد. ترجيح ١٢٨٠ هـ مبني على رواية الأب كما نقلها العجمي.", missing: "معاينة ورقة ٢٧/ب من «تسلية اللبيب» ومراجعة أي قيد أسري يذكر اليوم والشهر.", sources: ["badran-mukhtasarat-biography", "badran-alilam-correction", "badran-babtain", "badran-ajami-catalog"], article: "badran-learning" },
   { id: "mandate-file", era: "mandate", topic: "government", title: "ماذا يتضمن قيد قضاء دمشق ودوما؟", known: "يقابل جدول الرموز الفرنسي بين المرجع القديم 1SL/1V/2993 والمرجع الحالي 1SL/1V/1593/G. يضع الفهرس قضاء دمشق ودوما في خانة ١٩٢٩–١٩٣٠.", missing: "معاينة أوراق الملف وتحديد رقم الورقة التي تخص دوما. عُثر على أداتَي الفهرسة والجدول دون صور الأوراق المفتوحة.", sources: ["mandate-inventory", "mandate-concordance"], article: "administrative-scales" },
   { id: "orchard-water", era: "mandate", topic: "land", title: "أين كانت تمرّ سواقي كروم دوما؟", known: "عاينّا ورقة ١٩٤١ التي ترسم ثورا بين حرستا ودوما وتفرّق في المفتاح بين القنوات والآبار والكروم والزيتون والبساتين. ويصف تومَن الكروم والمياه على طريق عدرا.", missing: "وثيقة توزيع ماء أو خريطة حقوق تُسمي الساقية والكرم في زمن واحد. تفيد الورقة في تحديد النطاق دون نسبة حق ري لقطعة بعينها.", sources: ["map-douma", "adra", "encyclopedia"], article: "orchards" },
   { id: "aghbani-orders", era: "contemporary", topic: "heritage", title: "كيف دُوّنت طلبات تطريز الأغباني وأجوره؟", known: "تربط محاضرة الحرفيات في دوما بتجار سوقين في دمشق. قابلنا ذلك بشهادات حرفيين دمشقيين وبطاقات مفرش وشال تتضمن أسعار بيع بالتجزئة.", missing: "دفتر طلبات أو إيصال أجر أو قطعة مؤرخة مرتبطة بورشة في دوما. سعر التجزئة وحده لا يبين أجر التطريز.", sources: ["aghbani-lecture", "aghabani-market", "aghabani-damascus"], article: "aghbani" },

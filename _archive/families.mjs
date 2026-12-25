@@ -166,7 +166,7 @@ export const familyArticle = {
   summary: "رصد للأسماء وتاريخ ورودها وصلتها بدوما والغوطة، مع تتبّع القرابة التي يصرّح بها كل مصدر.",
   era: "ottoman", topics: ["families", "institutions", "heritage"], evidence: "مقابلة وثيقة وتراجم وروايات",
   aliases: ["الأنساب", "العائلات", "عوائل دوما", "آل بدران", "آل الرحيباني", "خطيب دوما", "الغوطة"],
-  related: ["douma-family-registers", "douma-rayyis-waqf", "douma-taghlebi-families", "douma-tura-court", "douma-marj-families", "harasta-misraba-families", "douma-tahrir-1535", "badran-learning", "ottoman-school-1912", "dumi-beirut", "great-mosque-evidence", "douma-heritage", "land-records"],
+  related: ["douma-family-profiles", "douma-family-registers", "douma-rayyis-waqf", "douma-taghlebi-families", "douma-tura-court", "douma-marj-families", "harasta-misraba-families", "douma-tahrir-1535", "badran-learning", "ottoman-school-1912", "dumi-beirut", "great-mosque-evidence", "douma-heritage", "land-records"],
   paragraphs: [
     ["يبدأ الفهرس من أقدم ورود أمكن تعيينه لكل بطاقة في المصادر المفحوصة. تسجّل البطاقة عبارة القرابة عندما يذكرها المصدر، ونوع الصلة بالمدينة عند ذكر المولد أو الإقامة أو العمل أو الدراسة. وقد يسبق وجود الأسرة أقدم شاهد متاح بمدة لا نعرفها.", "heritage-week", "فقرة عبد العزيز الصمادي عن العائلات والألقاب"],
     ["تسمّي النبذة المطبوعة عن عبد القادر بدران أباه أحمد، وجدّه مصطفى، ثم عبد الرحيم فمحمد فعبد الرحيم في عمود النسب. وتذكر مولده في دوما وتلمذته على محمد بن عثمان الخطيب. تمتد دلالة الترجمة إلى هذه السلسلة المسماة، ويبقى تأريخ إقامة كل سلف وربط الفروع بها بحاجة إلى حجج مستقلة.", "badran-madkhal", "الصورة الخامسة من الملف، أول فقرة من نبذة المؤلف"],
@@ -208,7 +208,7 @@ const schoolEntries = [
   ["muhammad-ali-haj-hasan", "محمد علي حاج حسن"],
   ["muhammad-ali-mahmud", "محمد علي بن محمود أفندي", [], "تقرأ الترجمة اسم الأب «محمود أفندي». يرد اسم الأب بهذه الصيغة مع حمدي أيضًا، وتبقى هويته بحاجة إلى مقابلة."],
   ["suluhi", "محمد الصلوحي", ["محمد الصلاحي"]],
-  ["alloush", "حسن علوش"],
+  ["alloush", "حسن علوش", ["علوش"], "يقع اسمه ثالثًا في السنة الثانية. يحتاج تحديد موطنه وربطه بفرع عبد الله بن محمد علوش إلى قيد يعيّن القرابة والإقامة."],
   ["durra", "محمود الدرة", ["الدرّة"]],
   ["hamdi-mahmud", "حمدي بن محمود أفندي", [], "تقرأ الترجمة اسم الأب «محمود أفندي». يرد اسم الأب بهذه الصيغة مع محمد علي أيضًا، وتبقى هويته بحاجة إلى مقابلة."],
   ["sulayk", "محمد سليك", ["محمد السليك"]],
@@ -379,7 +379,7 @@ export const familyRecords = [
     return {
       id: `school-name-${id}`, type: "name", title: name, aliases: [...aliases, "رشدية دوما"],
       summary: `يرد في السنة ${year} من كشف رشدية دوما لعام ١٩١١–١٩١٢. ${note || "يحدد الكشف المدرسة، ويحتاج معرفة محل الإقامة الفردي إلى سجل آخر."}`,
-      era: "ottoman", topics: ["families", "institutions"], places: ["douma"], connection: "direct", evidence: "اسم في كشف مصوّر وقراءة منشورة",
+      era: "ottoman", topics: ["families", "institutions"], places: ["douma"], connection: id === "alloush" ? "linked" : "direct", evidence: "اسم في كشف مصوّر وقراءة منشورة",
       relations: [
         { label: "موضع الاسم في كشف الامتحان", path: "articles/ottoman-school-1912.html#passage-4", source: "ottoman-exam-1912", locator: `السنة ${year}، الموضع ${row} من أعلى العمود، ملف MF.İBT.00384/8` },
         ...(isDurra ? [{ label: "ورود أقدم للقب الدرة في سجل المحكمة", path: "records.html#court-durra-1873", source: "sijill-643-douma", locator: "السجل ٦٤٣، ص ١١٧، سنة ١٨٧٣" }] : []),
