@@ -102,6 +102,7 @@ export const records = [
 ];
 
 export const articlePlaces = {
+  "ghouta-waqf-jerusalem": ["damascus"],
   "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],
   "douma-tura-court": ["douma", "harasta", "damascus", "arbin", "misraba"],
   "douma-marj-families": ["adra", "tall-kurdi"],
