@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { topics, eras, sources, articles, inquiries } from "./catalog.mjs";
+import { connectionLabels } from "./expansion.mjs";
 import { places, events } from "./places.mjs";
 import { articlePlaces, records } from "./records.mjs";
 import { comparisons, witnesses } from "./witnesses.mjs";
@@ -9,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٥";
+const release = "٦";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -23,6 +24,8 @@ const count = value => new Intl.NumberFormat("ar").format(value);
 const jsonText = data => JSON.stringify(data).replaceAll("<", "\\u003c");
 const link = (href, label, attributes = "") =>
   `<a href="${escape(href)}"${attributes}>${escape(label)}</a>`;
+const connectionOptions = Object.entries(connectionLabels).map(([id, label]) =>
+  `<option value="${id}">${escape(label)}</option>`).join("");
 
 const nav = [
   ["", "الرئيسية"],
@@ -91,7 +94,7 @@ function save(path, title, description, body, current) {
 
 function articleCard(article) {
   return `<article class="entry">
-    <span class="overline">${escape(eras[article.era])}</span>
+    <span class="overline">${escape(eras[article.era])} · ${escape(connectionLabels[article.connection ?? "direct"])}</span>
     <h3>${link(articlePath(article), article.title)}</h3>
     <p>${escape(article.summary)}</p>
     <span class="entry-meta">${escape(article.topics.map(topic => topics[topic]).join("، "))}</span>
@@ -147,20 +150,22 @@ const archiveData = articles.map(article => ({
   id: article.id,
   era: article.era,
   topics: article.topics,
+  connection: article.connection ?? "direct",
   text: [
     article.title, article.summary, ...article.aliases, eras[article.era],
     ...article.topics.map(topic => topics[topic]),
     ...article.paragraphs.flatMap(([body, source]) => [body, sources[source].title]),
   ].join(" "),
 }));
-save("archive.html", "الموسوعة", "تصفّح مدخل دوما ومقالات المدينة والحقب والموضوعات.",
-  cover("الموسوعة", "مقالات عن دوما وما يتصل بتاريخها في الغوطة ودمشق.") + `
+save("archive.html", "الموسوعة", "تصفّح تاريخ دوما بحسب الحقبة والموضوع وصلته بالمدينة.",
+  cover("الموسوعة", "تاريخ دوما وأهلها وصلاتها بالغوطة ودمشق وما وراءهما.") + `
   <section class="wrap section top-tight">
     <p class="result-count">${link("search.html", "ابحث أيضًا في الأشخاص والعائلات والأماكن والشواهد")}</p>
     <form class="filters" id="archive-filters" role="search" hidden>
       <label>ابحث في المقالات<input name="q" type="search" autocomplete="off" placeholder="مثلًا بساتين دوما"></label>
       <label>الموضوع<select name="topic"><option value="">كل الموضوعات</option>${Object.entries(topics).map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}</select></label>
       <label>الحقبة<select name="era"><option value="">كل الحقب</option>${Object.entries(eras).map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}</select></label>
+      <label>الصلة بدوما<select name="connection"><option value="">جميع درجات الصلة</option>${connectionOptions}</select></label>
       <button type="submit">بحث</button><button type="reset" class="plain">مسح المرشّحات</button>
     </form>
     <p id="result-count" class="result-count" aria-live="polite">${count(articles.length)} مقالات</p>
@@ -182,6 +187,8 @@ save("archive.html", "الموسوعة", "تصفّح مدخل دوما ومقا�
   </section>`);
 
 for (const article of articles) {
+  const connection = article.connection ?? "direct";
+  const related = articles.filter(item => article.related?.includes(item.id) || item.related?.includes(article.id));
   const references = article.paragraphs.map(([_, source, page], index) => `<li id="ref-${index + 1}">
     ${link(sourceLink(source, "../"), sources[source].title)} <span>${escape(page)}</span>
     ${link(`#passage-${index + 1}`, "العودة إلى الفقرة", ' class="back-reference"')}
@@ -194,11 +201,12 @@ for (const article of articles) {
         <div class="overline">${escape(eras[article.era])}</div>
         <h1>${escape(article.title)}</h1>
         <p class="deck">${escape(article.summary)}</p>
-        <p class="entry-meta">درجة التوثيق ${escape(article.evidence)}</p>
+        <p class="entry-meta">درجة التوثيق ${escape(article.evidence)} · ${escape(connectionLabels[connection])}</p>
       </header>
-      ${article.paragraphs.map(([text], index) => `<p id="passage-${index + 1}">${escape(text)}
+      ${article.paragraphs.map(([text, , , scope], index) => `<p id="passage-${index + 1}">${scope && scope !== connection ? `<strong class="entry-meta">${escape(connectionLabels[scope])}.</strong> ` : ""}${escape(text)}
         <sup>${link(`#ref-${index + 1}`, count(index + 1), ` aria-label="إحالة ${count(index + 1)}"`)}</sup></p>`).join("")}
       <section class="references"><h2>الإحالات</h2><ol>${references}</ol></section>
+      ${related.length ? `<section><h2>مواد مرتبطة</h2><ul>${related.map(item => `<li>${link("../" + articlePath(item), item.title)}</li>`).join("")}</ul></section>` : ""}
       <div class="tags">${article.topics.map(topic => link(`../archive.html?topic=${topic}`, topics[topic])).join("")}</div>
       <p class="result-count">${link(`../search.html?place=${articlePlaces[article.id][0]}`, "السجلات المرتبطة بالمكان")}</p>
       ${memories.some(item => item.articles[0] === article.id) ? `<p class="tags">${memories.filter(item => item.articles[0] === article.id).map(item => link("../memory.html#" + item.id, item.title)).join("")}</p>` : ""}
@@ -228,6 +236,20 @@ save(sourcePage, "المصادر", "دليل الشواهد المستخدمة �
 
 save(studyPage, "قيد التحقيق", "أسئلة مفتوحة في تاريخ دوما مع الشواهد المتاحة وخطوات التحقق.",
   cover("قيد التحقيق", "أسئلة بقيت مفتوحة. تبيّن كل بطاقة ما أمكن إثباته وما يحتاج إلى شاهد إضافي.") + `
+  <section class="wrap section top-tight">
+    <h2>تغطية البحث بحسب الحقبة والمجال</h2>
+    <p>يفتح العدد مقالات الخانة أو أسئلتها. تشير الشرطة إلى خانة لا تضم مادة مفهرسة حتى الآن.</p>
+    <div class="coverage-scroll" tabindex="0" role="region" aria-label="جدول تغطية البحث">
+    <table class="coverage"><thead><tr><th scope="col">المجال</th>${Object.values(eras).map(label => `<th scope="col">${escape(label)}</th>`).join("")}</tr></thead>
+    <tbody>${Object.entries(topics).map(([topic, label]) => `<tr><th scope="row">${escape(label)}</th>${Object.keys(eras).map(era => {
+      const articlesFound = articles.filter(article => article.era === era && article.topics.includes(topic));
+      const questions = inquiries.filter(inquiry => inquiry.era === era && inquiry.topic === topic);
+      return `<td>${[
+        articlesFound.length && link(`archive.html?era=${era}&topic=${topic}`, `المقالات ${count(articlesFound.length)}`),
+        questions.length && link("search.html?type=question&era=" + era + "&topic=" + topic, `الأسئلة ${count(questions.length)}`),
+      ].filter(Boolean).join("<br>") || "—"}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>
+  </section>
   <section class="wrap section top-tight inquiry-list">
   ${inquiries.map(inquiry => `<article class="source-record" id="${inquiry.id}">
     <div><div class="overline">${eras[inquiry.era]} · ${topics[inquiry.topic]}</div><h2>${escape(inquiry.title)}</h2></div>
@@ -241,9 +263,14 @@ save(studyPage, "قيد التحقيق", "أسئلة مفتوحة في تاري�
 save("about.html", "عن الأرشيف", "نطاق الأرشيف ومنهج التوثيق والتحقيق وإتاحة المواد.", cover("عن الأرشيف", "موسوعة عربية مفتوحة للقراءة والبحث في تاريخ مدينة دوما.") + `
   <div class="wrap article-wrap"><div class="reading">
     <h2>نطاق التغطية</h2>
-    <p>تتبع الموسوعة تاريخ دوما السورية من أقدم العصور حتى اليوم، وكل ما تتضح صلته بها في الغوطة ودمشق ومحيطهما. تميّز البطاقات بين المدينة والناحية والمنطقة، وتراعي اختلاف حدودها عبر الزمن.</p>
+    <p>تتبع الموسوعة تاريخ دوما السورية وصلاتها بالغوطة ودمشق والمناطق التي تظهر في مصادرها، عبر الأشخاص والطرق والمؤسسات والتجارة. تميّز البطاقات بين المدينة والناحية والمنطقة، وتراعي اختلاف حدودها عبر الزمن.</p>
     <h2>كيفية توثيق المعلومات</h2>
     <p>تتصل الإحالة بالفقرة التي تسندها، وتحدّد موضع الشاهد. تبيّن البطاقة هل راجعنا النص أو الصورة مباشرة أم رجعنا إلى مرجع ينقل عنها. تُعرض المسائل المتعارضة أو الناقصة الدليل في ${link(studyPage, "قيد التحقيق")}، ويُحفظ لكل مادة رابط يظلّ صالحًا عند تحديثها.</p>
+    <h2>درجة الصلة بدوما</h2>
+    <dl><dt>صلة مباشرة بدوما</dt><dd>يسمّي الشاهد المدينة أو أحد مواضعها أو مؤسساتها.</dd>
+    <dt>صلة غير مباشرة موثّقة</dt><dd>يوضح المقال حلقات الصلة عبر شخص أو مكان أو نشاط ويبيّن سندها.</dd>
+    <dt>سياق إقليمي</dt><dd>تساعد المادة على فهم المدينة من خلال ظروف محيطها في فترة معيّنة.</dd></dl>
+    <p>يصف التوثيق طريقة الإسناد، وتصف الصلة مدى ارتباط المادة بالمدينة. يبيّن المقال درجة الصلة عند الفقرة إذا اختلفت عن الدرجة الظاهرة في عنوانه.</p>
     <h2>المجانية وحقوق العرض</h2>
     <p>يستخدم الأرشيف المصادر المتاحة مجانًا. تُعرض مواد الأرشيف بحسب إذن أصحاب الحقوق، وتوجّه بطاقة المصدر إلى الجهة الحافظة عند اقتصار الإتاحة على الاطلاع.</p>
   </div></div>`);
@@ -257,7 +284,7 @@ const topicOptions = Object.entries(topics).map(([id, label]) => `<option value=
 const eraOptions = Object.entries(eras).map(([id, label]) => `<option value="${id}">${escape(label)}</option>`).join("");
 const dataModel = jsonText({ places, events: dating });
 const recordTypes = {
-  article: "مقال", person: "شخصية", family: "أسرة", place: "مكان",
+  article: "مقال", person: "شخصية", family: "أسرة", institution: "مؤسسة", place: "مكان",
   event: "حدث أو شاهد مؤرّخ", source: "مصدر", question: "قيد التحقيق", memory: "ذاكرة مصوّرة أو شفوية",
 };
 const memoryTypes = { photo: "صورة", map: "خريطة", oral: "شهادة شفوية" };
@@ -266,6 +293,7 @@ const searchRecords = [
   ...articles.map(article => ({
     title: article.title, summary: article.summary, path: articlePath(article), type: "article",
     evidence: article.evidence, eras: [article.era], topics: article.topics, places: articlePlaces[article.id],
+    connection: article.connection ?? "direct",
     keywords: archiveData.find(indexed => indexed.id === article.id).text,
   })),
   ...records.map(record => ({
@@ -328,6 +356,7 @@ save("search.html", "البحث المتقدّم", "ابحث في المقالا
       <label>الحقبة<select name="era"><option value="">كل الحقب</option>${eraOptions}</select></label>
       <label>الموضوع<select name="topic"><option value="">كل الموضوعات</option>${topicOptions}</select></label>
       <label>المكان<select name="place"><option value="">كل الأماكن</option>${placeOptions}</select></label>
+      <label>الصلة بدوما<select name="connection"><option value="">جميع درجات الصلة</option>${connectionOptions}</select></label>
       <label>التوثيق أو نوع المصدر<select name="evidence"><option value="">جميع الدرجات</option>${evidenceOptions}</select></label>
       <button type="submit">بحث</button><button type="reset" class="plain">مسح المرشّحات</button>
     </form>
@@ -337,11 +366,11 @@ save("search.html", "البحث المتقدّم", "ابحث في المقالا
     <section class="section" id="advanced-inquiry-group" hidden><h2>مطابقات في «قيد التحقيق»</h2><div id="advanced-inquiries" class="entries"></div></section>
     <div id="advanced-suggestions" hidden><h2>اقتراحات مرتبطة بكلمات البحث</h2><div id="suggestion-results" class="entries"></div></div>
   </section>
-  <script id="advanced-data" type="application/json">${jsonText({ items: searchRecords, types: recordTypes })}</script>
+  <script id="advanced-data" type="application/json">${jsonText({ items: searchRecords, types: recordTypes, connectionLabels })}</script>
   <script defer src="assets/advanced.js"></script>`);
 
-save("records.html", "الأشخاص والعائلات", "تراجم وسجلات عائلية ترتبط بمصادر تاريخ دوما.",
-  cover("الأشخاص والعائلات", "يفصح كل سجل عن صيغة الاسم في المصدر ودليل صلته بالأسرة أو المكان.") + `
+save("records.html", "الأشخاص والعائلات والمؤسسات", "تراجم وسجلات عائلية ومؤسسية ترتبط بمصادر تاريخ دوما.",
+  cover("الأشخاص والعائلات والمؤسسات", "توضح السجلات كيف وردت الأسماء في المصادر وصلتها بالمدينة وعمرها الزمني.") + `
   <section class="wrap section top-tight">
   ${records.map(record => `<article class="source-record" id="${record.id}">
     <div><p class="overline">${recordTypes[record.type]} · ${eras[record.era]}</p><h2>${escape(record.title)}</h2>
@@ -537,11 +566,14 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v5">الإصدار ${release} · الذاكرة المصوّرة والشفوية</h2>
-    <p>تتيح ${link("memory.html", "الذاكرة")} ${count(memories.length)} بطاقات للصور والخرائط والشهادات، مع مقارنة المشاهد وقراءة تفريغ الشهادة من الجهة الحافظة. تظهر حقوق كل مادة بجوارها.</p>
+    <h2 id="v6">الإصدار ${release} · التوسّع الموسوعي</h2>
+    <p>توسّعت ${link("archive.html", "الموسوعة")} في الحقب السبع، مع بحث عن درجة الصلة بدوما وتغطية المجالات التسعة. تشمل الإضافات شواهد الترام والحدود الإدارية والسكان قبل الحرب، والأغباني والمدارس والنزوح والزراعة في الغوطة.</p>
+    <p>يفصل الأرشيف بين وصف مشروع خط الترام وبين تأريخ تشغيله، وبين أرقام المدينة وأرقام المركز الإداري، وبين زمن خبر دُومة وزمن تدوينه. يبيّن ${link(studyPage, "جدول تغطية البحث")} مواضع النقص وأسئلتها.</p>
+    <h2 id="v5">الإصدار ٥ · الذاكرة المصوّرة والشفوية</h2>
+    <p>أتاحت ${link("memory.html", "الذاكرة")} تسع بطاقات للصور والخرائط والشهادات، مع مقارنة المشاهد وقراءة تفريغ الشهادة من الجهة الحافظة. تظهر حقوق كل مادة بجوارها.</p>
     <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/709ccfdecb9a41ab2f1bdb982afe0ff81b4182fb", "تغيير الإصدار في GitHub")}</p>
     <h2 id="v4">الإصدار ٤ · مكتبة الوثائق وأدوات الباحث</h2>
-    <p>تتيح ${link("documents.html", "المكتبة")} قراءة ${count(witnesses.length)} شواهد ومقارنتها ونسخ إحالاتها العلمية. تشمل المقارنات مواضع الاستدلال على الريّ والنقل والحدود وتحول العمران.</p>
+    <p>أتاحت ${link("documents.html", "المكتبة")} قراءة ثمانية شواهد ومقارنتها ونسخ إحالاتها العلمية. شملت المقارنات الاستدلال على الريّ والنقل والحدود وتحول العمران.</p>
     <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/10173b880a663545de635433d70fe9a94bd8e7d9", "تغيير الإصدار في GitHub")}</p>
     <h2 id="v3">الإصدار ٣ · البحث وربط السجلات</h2>
     <p>أُطلق ${link("search.html", "البحث المتقدّم")} مع مرشّحات المكان والحقبة والموضوع والتوثيق، و${link("records.html", "بطاقات أسماء وأسر")} ترتبط بالشواهد والمقالات والأماكن.</p>
@@ -561,9 +593,14 @@ if (!identifiers([...articles.map(article => article.id), ...Object.keys(topics)
 }
 if (new Set(articles.map(article => article.id)).size !== articles.length) throw new Error("Duplicate article");
 for (const article of articles) {
-  if (!eras[article.era] || !article.paragraphs.length || article.topics.some(topic => !topics[topic])) throw new Error(article.id);
-  for (const [, source, locator] of article.paragraphs) {
-    if (!sources[source] || !locator) throw new Error(`Unresolved citation: ${article.id}`);
+  if (!eras[article.era] || !article.paragraphs.length || article.topics.some(topic => !topics[topic])
+      || !connectionLabels[article.connection ?? "direct"] || !articlePlaces[article.id]?.length
+      || articlePlaces[article.id].some(place => !placeById[place])
+      || article.related?.some(id => id === article.id || !articles.some(item => item.id === id))) {
+    throw new Error(article.id);
+  }
+  for (const [, source, locator, scope] of article.paragraphs) {
+    if (!sources[source] || !locator || (scope && !connectionLabels[scope])) throw new Error(`Unresolved citation or connection: ${article.id}`);
   }
 }
 for (const source of Object.values(sources)) {

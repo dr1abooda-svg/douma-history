@@ -81,6 +81,10 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
 .filters input, .filters select { padding: .5rem; border: 1px solid #859788; background: var(--paper); color: var(--ink); min-inline-size: 0; block-size: 2.8rem; }
 .filters button, .privacy button { padding: .45rem .82rem; border: 1px solid var(--pine); background: var(--pine); color: var(--paper); }
 .filters .plain { background: transparent; color: var(--pine); }
+.coverage-scroll { overflow-x: auto; }
+.coverage { width: 100%; min-inline-size: 51rem; border-collapse: collapse; }
+.coverage th, .coverage td { text-align: start; padding: .65rem; border-block-end: 1px solid #a8b8a6; }
+.coverage thead th { background: var(--cream); }
 .result-count { margin-block: .65rem .9rem; color: var(--muted); }
 
 .article-wrap { padding-block: 1.4rem 3rem; }

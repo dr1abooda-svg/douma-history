@@ -83,6 +83,7 @@
     const widthScale = Math.cos(33.55 * Math.PI / 180);
     const [left, bottom, right, top] = map?.bound ?? [36.25, 33.46, 36.56, 33.64];
     const center = { lon: (left + right) / 2, lat: (bottom + top) / 2 };
+    const outsideBasemap = place => place.lon < left || place.lon > right || place.lat < bottom || place.lat > top;
     let viewport = { ...center, zoom: 1 };
 
     const normalize = value => value.toLowerCase().normalize("NFKC").replace(/\p{M}|ـ/gu, "")
@@ -120,8 +121,15 @@
           row.append(link);
           eventList.append(row);
         }
-        detail.replaceChildren(element("h2", selected.name), element("p", selected.about), eventList,
-          element("a", "كل شواهد المكان في الخط الزمني", `timeline.html?place=${selected.id}`));
+        detail.replaceChildren(element("h2", selected.name), element("p", selected.about),
+          element("a", "المادة المرتبطة بالمكان", `articles/${selected.article}.html`));
+        if (outsideBasemap(selected)) {
+          detail.append(element("p", "هذا الموضع خارج حدود خريطة الغوطة الأساسية."),
+            element("a", "موقعه في المرجع الجغرافي", `https://www.geonames.org/${selected.geonames}`));
+        }
+        if (eventList.childElementCount) {
+          detail.append(eventList, element("a", "كل شواهد المكان في الخط الزمني", `timeline.html?place=${selected.id}`));
+        }
       } else {
         const intro = element("p", "اختر مكانًا أو حدثًا لقراءة الشاهد.");
         detail.replaceChildren(element("h2", "الأماكن والأحداث"), intro);
@@ -183,7 +191,8 @@
       const event = getEvent(form.elements.event.value);
       const matches = matchedPlaces();
       if (recenter) {
-        viewport = selected && !event ? { lat: selected.lat, lon: selected.lon, zoom: 2 } : { ...center, zoom: 1 };
+        viewport = selected && !event && !outsideBasemap(selected)
+          ? { lat: selected.lat, lon: selected.lon, zoom: 2 } : { ...center, zoom: 1 };
       }
       for (const row of document.querySelectorAll("[data-place-row]")) row.hidden = !matches.some(place => place.id === row.dataset.placeRow);
       status.hidden = !form.elements.placeSearch.value.trim();

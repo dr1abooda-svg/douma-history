@@ -13,6 +13,7 @@ const types = {
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".json": "application/json",
+  ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml",
 };
 

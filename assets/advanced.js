@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { items, types } = JSON.parse(document.getElementById("advanced-data").textContent);
+  const { items, types, connectionLabels } = JSON.parse(document.getElementById("advanced-data").textContent);
   const form = document.getElementById("advanced-form");
   const result = document.getElementById("advanced-results");
   const count = document.getElementById("advanced-count");
@@ -9,7 +9,7 @@
   const suggestions = document.getElementById("advanced-suggestions");
   const suggestedResults = document.getElementById("suggestion-results");
   const digits = new Intl.NumberFormat("ar");
-  const names = ["q", "type", "era", "topic", "place", "evidence"];
+  const names = ["q", "type", "era", "topic", "place", "evidence", "connection"];
 
   function tokens(text) {
     return text.toLowerCase().normalize("NFKC").replace(/\p{M}|ـ/gu, "")
@@ -38,7 +38,7 @@
     link.href = item.path;
     title.append(link);
     entry.append(node("p", types[item.type], "overline"), title,
-      node("p", item.summary), node("p", item.evidence, "entry-meta"));
+      node("p", item.summary), node("p", [item.evidence, connectionLabels[item.connection]].filter(Boolean).join(" · "), "entry-meta"));
     return entry;
   }
 
@@ -58,6 +58,7 @@
       (!selected.era || item.eras.includes(selected.era)) &&
       (!selected.topic || item.topics.includes(selected.topic)) &&
       (!selected.place || item.places.includes(selected.place)) &&
+      (!selected.connection || selected.connection === item.connection) &&
       (!selected.evidence || item.evidence === selected.evidence));
     const matches = scope.filter(item => query.every(term => item.terms.has(term)))
       .sort((a, b) => Number(b.heading.includes(query.join(" "))) - Number(a.heading.includes(query.join(" "))));

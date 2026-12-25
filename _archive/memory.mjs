@@ -88,6 +88,15 @@ export const memories = [
     description: "عنوان الشهادة المنشور يجمع بين رواية المشاركة في مظاهرة نسائية والانضمام إلى التنسيقية المحلية. يبقى السرد والتسجيل في سياقهما ضمن مجموعة الذاكرة السورية.",
     articles: ["change"],
   },
+  {
+    id: "saif-school-record", type: "photo", place: "douma", year: 2020,
+    title: "مدرسة سيف الدولة في توثيق اليونيسف", date: "٢٠٢٠، سنة الصورة",
+    credit: "اليونيسف، برنامج التعليم في سورية",
+    source: "https://www.unicef.org/mena/stories/education-helps-hamzeh-overcome-his-lifes-hardships",
+    license: "تتاح المادة من الجهة الناشرة",
+    description: "بطاقة إحالة تصف شاهدًا على وجود المدرسة في الفترة المعنية. تبيّن الجهة الناشرة صلة النشاط ببرنامج التعليم المسرّع.",
+    articles: ["schools-douma", "institutions"],
+  },
 ];
 
 export const memoryPairs = [

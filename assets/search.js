@@ -15,7 +15,7 @@
   }
 
   const indexed = catalog.map(entry => ({ ...entry, searchable: normalize(entry.text) }));
-  const fields = ["q", "topic", "era"];
+  const fields = ["q", "topic", "era", "connection"];
 
   function readUrl() {
     const params = new URLSearchParams(location.search);
@@ -30,9 +30,11 @@
     const terms = normalize(form.elements.q.value).split(" ").filter(Boolean);
     const topic = form.elements.topic.value;
     const era = form.elements.era.value;
+    const connection = form.elements.connection.value;
     let total = 0;
     for (const item of indexed) {
       const matches = (!topic || item.topics.includes(topic)) && (!era || item.era === era)
+        && (!connection || item.connection === connection)
         && terms.every(term => item.searchable.includes(term));
       rows.get(item.id).hidden = !matches;
       if (matches) total += 1;
