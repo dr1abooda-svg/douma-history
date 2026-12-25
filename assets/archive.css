@@ -150,6 +150,25 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
 .record-relations { padding-inline-start: 1.2rem; }
 .record-relations li { margin-block-end: .5rem; }
 .record-relations span { display: block; color: var(--muted); font-size: .84rem; }
+.compare-links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-block: .85rem 1.65rem; padding-inline-start: 1.2rem; }
+.document-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.75rem; }
+.document-record { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; }
+.document-copy { max-inline-size: 100%; overflow-wrap: anywhere; }
+.document-copy h2 { font-size: 2rem; margin-block: .22rem .6rem; }
+.document-copy figure { margin-block: .7rem; }
+.document-copy img { width: 100%; height: auto; }
+.document-copy dl { margin-block: .75rem; }
+.document-copy dt { font-weight: 700; }
+.document-copy dd { margin: 0 0 .5rem; }
+.document-copy blockquote { margin: .7rem 0; padding: .5rem .8rem; background: var(--cream); border-inline-start: 3px solid var(--pine); }
+.cite { margin-block: .7rem; }
+.cite summary { cursor: pointer; }
+.citation-text { font-size: .83rem; color: var(--muted); }
+.copy-citation { background: var(--pine); color: var(--paper); border: 0; padding: .35rem .6rem; }
+.citation-status { font-size: .85rem; margin-inline-start: .5rem; }
+.comparison-note { padding: .7rem 0; margin-block: .65rem; }
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.comparison .document-copy { padding: 1rem; border: 1px solid var(--rule); }
 
 @media (max-width: 50rem) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -167,6 +186,7 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
   .topic-links { column-gap: .8rem; }
   .source-record { gap: .35rem; }
   .time-event { grid-template-columns: 1fr; gap: .25rem; }
+  .document-list, .comparison { grid-template-columns: 1fr; }
   .filters label { flex-basis: calc(50% - .5rem); min-inline-size: 0; }
   .filters label:first-child { flex-basis: 100%; }
 }

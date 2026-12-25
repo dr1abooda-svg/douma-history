@@ -4,10 +4,11 @@ import { fileURLToPath } from "node:url";
 import { topics, eras, sources, articles, inquiries } from "./catalog.mjs";
 import { places, events } from "./places.mjs";
 import { articlePlaces, records } from "./records.mjs";
+import { comparisons, witnesses } from "./witnesses.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣";
+const release = "٤";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
 const manifest = new Map();
@@ -27,6 +28,7 @@ const nav = [
   ["search.html", "البحث"],
   ["map.html", "الخريطة"],
   ["timeline.html", "الخط الزمني"],
+  ["documents.html", "الوثائق"],
   [sourcePage, "المصادر"],
   [studyPage, "قيد التحقيق"],
 ];
@@ -193,6 +195,7 @@ for (const article of articles) {
 save(sourcePage, "المصادر", "دليل الشواهد المستخدمة في أرشيف دوما، مع بيانات الطبعات والجهات الحافظة.",
   cover("المصادر", "كل بطاقة تحدّد موضعًا يمكن الرجوع إليه وتربط بالمقالات التي تستند إليه.") + `
   <section class="wrap section top-tight source-list">
+  <p>${link("documents.html", "مكتبة الوثائق ومقارنة الشواهد")}</p>
   ${Object.entries(sources).map(([id, source]) => {
     const used = articles.filter(article => article.paragraphs.some(([, citation]) => citation === id));
     return `<article class="source-record" id="${id}">
@@ -202,6 +205,7 @@ save(sourcePage, "المصادر", "دليل الشواهد المستخدمة �
       </div><div>
         <p class="citation">${escape(source.reference)}</p><p>${escape(source.note)}</p>
         ${link(source.url, "افتح المصدر")}
+        ${witnesses.filter(witness => witness.source === id).map(witness => `<p>${link("documents.html#" + witness.id, "بطاقة الشاهد في مكتبة الوثائق")}</p>`).join("")}
         ${used.length ? `<p class="related">ورد في ${used.map(article => link(articlePath(article), article.title)).join("، ")}</p>` : ""}
       </div>
     </article>`;
@@ -278,6 +282,11 @@ const searchRecords = [
       keywords: [source.author, source.reference, source.original, ...cited.map(article => article.title)].filter(Boolean).join(" "),
     };
   }),
+  ...witnesses.map(witness => ({
+    title: witness.title, summary: witness.reading, path: "documents.html#" + witness.id, type: "source",
+    evidence: sources[witness.source].kind, eras: [], topics: [], places: [],
+    keywords: [witness.date, witness.extract, witness.locator, sources[witness.source].author].filter(Boolean).join(" "),
+  })),
   ...inquiries.map(inquiry => ({
     title: inquiry.title, summary: inquiry.missing, path: studyPage + "#" + inquiry.id,
     type: "question", evidence: "قيد التحقيق", eras: [inquiry.era], topics: [inquiry.topic],
@@ -389,9 +398,68 @@ save("timeline.html", "الخط الزمني لدوما", "تصفّح شواهد
   <script type="application/json" id="explore-data">${dataModel}</script>
   <script defer src="assets/explore.js"></script>`);
 
+const witnessById = Object.fromEntries(witnesses.map(witness => [witness.id, witness]));
+const witnessOptions = witnesses.map(witness => `<option value="${witness.id}">${escape(witness.title)}</option>`).join("");
+
+function witnessDetail(witness) {
+  const source = sources[witness.source];
+  const citation = [source.author, source.title, source.reference, witness.locator, source.url].join("، ");
+  return `<div class="document-copy">
+    <p class="overline">${escape(source.kind)} · ${escape(witness.date)}</p>
+    <h2>${escape(witness.title)}</h2>
+    ${witness.image ? `<figure><img src="assets/${escape(witness.image)}" alt="${escape(witness.alt)}" width="1024" height="757" loading="lazy"></figure>` : ""}
+    <p>${escape(witness.reading)}</p>
+    ${witness.extract ? `<blockquote dir="auto">${escape(witness.extract)}</blockquote>` : ""}
+    <dl><dt>موضع الشاهد</dt><dd>${escape(witness.locator)}</dd><dt>حدود الاستدلال</dt><dd>${escape(witness.method)}</dd></dl>
+    <div class="tags">${link(source.url, "افتح الأصل")}${link(sourceLink(witness.source), "بطاقة المصدر")}</div>
+    <details class="cite"><summary>إحالة قابلة للنسخ</summary>
+      <p class="citation-text">${escape(citation)}</p>
+      <button type="button" class="copy-citation" hidden>انسخ الإحالة</button>
+      <span role="status" class="citation-status"></span>
+    </details>
+  </div>`;
+}
+
+save("documents.html", "مكتبة الوثائق", "بطاقات الشواهد وأدوات مقارنة المصادر ونسخ الإحالات العلمية.",
+  cover("مكتبة الوثائق", "افتح موضع الشاهد أو قارن ما تقوله وثيقتان عن قضية واحدة.") + `
+  <section class="wrap section top-tight">
+    <form action="compare.html" class="filters">
+      <label>الشاهد الأول<select name="first">${witnessOptions}</select></label>
+      <label>الشاهد الثاني<select name="second">${witnessOptions.replace('value="vines"', 'value="vines" selected')}</select></label>
+      <button type="submit">قارن الشاهدين</button>
+    </form>
+    <ul class="compare-links">${comparisons.map(pair =>
+      `<li>${link(`compare.html?first=${pair.left}&second=${pair.right}`, pair.title)}</li>`).join("")}</ul>
+    <div class="document-list">${witnesses.map(witness =>
+      `<article class="document-record" id="${witness.id}">${witnessDetail(witness)}</article>`).join("")}</div>
+  </section>
+  <script defer src="assets/documents.js"></script>`);
+
+const defaultPair = comparisons[0];
+save("compare.html", "مقارنة الشواهد", "قارن مصدرين من أرشيف دوما بحسب التاريخ وموضع الشاهد ودقة الاستدلال.",
+  cover("مقارنة الشواهد", "اختر مصدرين لقراءة ما يمكن استنتاجه من كل واحد.") + `
+  <section class="wrap section top-tight">
+    <form id="compare-form" class="filters">
+      <label>الشاهد الأول<select name="first">${witnessOptions}</select></label>
+      <label>الشاهد الثاني<select name="second">${witnessOptions}</select></label>
+      <button type="submit">قارن الشاهدين</button>
+    </form>
+    <p id="comparison-note" class="comparison-note" role="status">${escape(defaultPair.note)}</p>
+    <div class="comparison" id="comparison">
+      ${witnessDetail(witnessById[defaultPair.left])}
+      ${witnessDetail(witnessById[defaultPair.right])}
+    </div>
+    <noscript><p>اعرض باقي الشواهد منفردةً في ${link("documents.html", "مكتبة الوثائق")}.</p></noscript>
+  </section>
+  ${witnesses.map(witness => `<template id="witness-${witness.id}">${witnessDetail(witness)}</template>`).join("")}
+  <script type="application/json" id="comparison-data">${jsonText(comparisons)}</script>
+  <script defer src="assets/documents.js"></script>`, "documents.html");
+
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
-    <h2>الإصدار ${release} · البحث وربط السجلات</h2>
+    <h2>الإصدار ${release} · مكتبة الوثائق وأدوات الباحث</h2>
+    <p>تتيح ${link("documents.html", "المكتبة")} قراءة ${count(witnesses.length)} شواهد ومقارنتها ونسخ إحالاتها العلمية. تشمل المقارنات مواضع الاستدلال على الريّ والنقل والحدود وتحول العمران.</p>
+    <h2>الإصدار ٣ · البحث وربط السجلات</h2>
     <p>يشمل ${link("search.html", "البحث المتقدّم")} ${count(searchRecords.length)} سجلًا مع مرشّحات المكان والحقبة والموضوع والتوثيق. أضيفت ${count(records.length)} ${link("records.html", "بطاقات أسماء وأسر")} ترتبط بالشواهد والمقالات والأماكن.</p>
     <h2>الإصدار ٢ · الخريطة والخط الزمني</h2>
     <p>تربط ${link("map.html", "الخريطة")} ${count(places.length)} أماكن بـ${count(events.length)} شواهد وأحداث في ${link("timeline.html", "الخط الزمني")}. تظهر الأحداث التقريبية بعلامات مميزة، ويقود كل سجل إلى مرجعه.</p>
@@ -426,6 +494,13 @@ for (const event of Object.values(eventById)) {
 for (const record of records) {
   if (!eras[record.era] || record.places.some(id => !placeById[id])
       || record.relations.some(relation => !sources[relation.source])) throw new Error(record.id);
+}
+for (const witness of witnesses) {
+  if (!sources[witness.source] || !witness.locator) throw new Error(witness.id);
+  if (witness.image) await readFile(resolve(root, "assets", witness.image));
+}
+for (const pair of comparisons) {
+  if (!witnessById[pair.left] || !witnessById[pair.right] || pair.left === pair.right) throw new Error(pair.id);
 }
 
 manifest.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
