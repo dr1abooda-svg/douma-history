@@ -246,8 +246,6 @@ save("about.html", "عن الأرشيف", "نطاق الأرشيف ومنهج ا
     <p>تتصل الإحالة بالفقرة التي تسندها، وتحدّد موضع الشاهد. تبيّن البطاقة هل راجعنا النص أو الصورة مباشرة أم رجعنا إلى مرجع ينقل عنها. تُعرض المسائل المتعارضة أو الناقصة الدليل في ${link(studyPage, "قيد التحقيق")}، ويُحفظ لكل مادة رابط يظلّ صالحًا عند تحديثها.</p>
     <h2>المجانية وحقوق العرض</h2>
     <p>يستخدم الأرشيف المصادر المتاحة مجانًا. تُعرض مواد الأرشيف بحسب إذن أصحاب الحقوق، وتوجّه بطاقة المصدر إلى الجهة الحافظة عند اقتصار الإتاحة على الاطلاع.</p>
-    <h2>المساهمات</h2>
-    <p>استقبال المساهمات مغلق حاليًا. يتطلب فتحه خدمة مجانية تتيح تسجيل الدخول بحساب GitHub ومراجعة الوثائق في مساحة خاصة قبل عرضها.</p>
   </div></div>`);
 
 const dating = [...events].sort((left, right) => left.from - right.from || left.id.localeCompare(right.id));
@@ -601,10 +599,12 @@ for (const pair of memoryPairs) {
   if ([...pair.entries, ...(pair.extra ? [pair.extra] : [])].some(id => !memoryById[id])) throw new Error(pair.title);
 }
 
+const sitemapUrls = [...manifest.keys()].map(path => site + (path === "index.html" ? "" : path));
 manifest.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...manifest.keys()].map(path => `  <url><loc>${site}${path === "index.html" ? "" : path}</loc></url>`).join("\n")}
+${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join("\n")}
 </urlset>\n`);
+manifest.set("sitemap.txt", sitemapUrls.join("\n") + "\n");
 
 const checkOnly = process.argv.includes("--check");
 for (const [path, contents] of manifest) {

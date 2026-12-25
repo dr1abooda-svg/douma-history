@@ -6,7 +6,10 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://dr1abooda-svg.github.io/douma-history/";
 const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
-const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => {
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+const textSitemap = await readFile(resolve(root, "sitemap.txt"), "utf8");
+assert.deepEqual(textSitemap.trimEnd().split(/\r?\n/), sitemapUrls);
+const pages = sitemapUrls.map(url => {
   assert(url.startsWith(origin), url);
   return url.slice(origin.length) || "index.html";
 });
