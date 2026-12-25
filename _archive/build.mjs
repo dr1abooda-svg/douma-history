@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٢٢";
+const release = "٢٣";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v22">الإصدار ${release} · عائلات الغوطة في قيود الوقف وأسماء من دوما</h2>
+    <h2 id="v23">الإصدار ${release} · أُسر زملكا وكفر بطنا في تراجم الغوطة</h2>
+    <p>تضيف الدفعة ${link("articles/ghouta-family-histories.html", "إحدى عشرة بطاقة أسرية من زملكا وكفر بطنا")}، بينها ذرية حفص الأزدي، وابن خطيب زملكا، وفرع الذهبي من جهة صالحة، وآل النميري وابن الجمال. وتثبت موضع وصف دوما وأوقاف الغوطة في طبعة «ضرب الحوطة»، وتعيّن إحالة ياقوت إلى جزء حديث دومة ومسرابا والقصر.</p>
+    <h2 id="v22">الإصدار ٢٢ · عائلات الغوطة في قيود الوقف وأسماء من دوما</h2>
     <p>تضيف الدفعة ${link("articles/ghouta-waqf-jerusalem.html", "أسماء في أوقاف الغوطة ودمشق من سجلَّي القدس ٥٦ و١٣٤")}، ومنها عروس بنت هارون بن عبد العزيز وورثة مروان في حمورية وابن الأقرع في عين ترما. وتضيف ثلاث قراءات اسمية من ${link("articles/douma-tahrir-1535.html#passage-5", "دفتر تحرير دوما لعام ١٥٣٥")}.</p>
     <h2 id="v21">الإصدار ٢١ · آل الأسطواني والشامي والسيد وخزام</h2>
     <p>تضيف الدفعة ${link("articles/douma-family-registers.html#passage-45", "حوليتَي قضاء دوما للسنوات ١٣١٢–١٣١٤ هـ")}، وفيهما شاهد على نيابة عبد الحميد الأسطواني بالوكالة وأسماء في المحكمة والبلدية والنفوس والمعارف. وتوثق ${link("articles/douma-family-registers.html#passage-47", "أسماء آباء أحمد صالح الشامي ومحمود السيد")}، وتبيّن صلة ${link("articles/douma-marj-families.html#passage-13", "فرع كفر سجنا من آل خزام بحرّان العواميد")} في رواية أبي الهدى الصيادي.</p>
