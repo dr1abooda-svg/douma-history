@@ -2,6 +2,7 @@ import { additionalArticles, additionalSources } from "./expansion.mjs";
 import { investigationArticles, investigationSources } from "./investigations.mjs";
 import { familyArticle, familySources } from "./families.mjs";
 import { baroudiArticle, baroudiSources } from "./baroudi-families.mjs";
+import { taghlebiArticle, taghlebiSources } from "./taghlebi-families.mjs";
 import { judicialSources, turaCourtArticle } from "./judicial-witnesses.mjs";
 import { marjArticle, marjSources } from "./marj-families.mjs";
 import { ghoutaFamilyArticle, ghoutaFamilySources } from "./ghouta-families.mjs";
@@ -36,6 +37,7 @@ export const sources = {
   ...registerSources,
   ...familySources,
   ...baroudiSources,
+  ...taghlebiSources,
   ...judicialSources,
   ...marjSources,
   ...ghoutaFamilySources,
@@ -370,6 +372,7 @@ export const articles = [
   ...investigationArticles,
   familyArticle,
   baroudiArticle,
+  taghlebiArticle,
   turaCourtArticle,
   marjArticle,
   ghoutaFamilyArticle,

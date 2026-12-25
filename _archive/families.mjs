@@ -166,7 +166,7 @@ export const familyArticle = {
   summary: "رصد للأسماء وتاريخ ورودها وصلتها بدوما والغوطة، مع تتبّع القرابة التي يصرّح بها كل مصدر.",
   era: "ottoman", topics: ["families", "institutions", "heritage"], evidence: "مقابلة وثيقة وتراجم وروايات",
   aliases: ["الأنساب", "العائلات", "عوائل دوما", "آل بدران", "آل الرحيباني", "خطيب دوما", "الغوطة"],
-  related: ["douma-family-registers", "douma-tura-court", "douma-marj-families", "harasta-misraba-families", "douma-tahrir-1535", "badran-learning", "ottoman-school-1912", "dumi-beirut", "great-mosque-evidence", "douma-heritage", "land-records"],
+  related: ["douma-family-registers", "douma-taghlebi-families", "douma-tura-court", "douma-marj-families", "harasta-misraba-families", "douma-tahrir-1535", "badran-learning", "ottoman-school-1912", "dumi-beirut", "great-mosque-evidence", "douma-heritage", "land-records"],
   paragraphs: [
     ["يبدأ الفهرس من أقدم ورود أمكن تعيينه لكل بطاقة في المصادر المفحوصة. تسجّل البطاقة عبارة القرابة عندما يذكرها المصدر، ونوع الصلة بالمدينة عند ذكر المولد أو الإقامة أو العمل أو الدراسة. وقد يسبق وجود الأسرة أقدم شاهد متاح بمدة لا نعرفها.", "heritage-week", "فقرة عبد العزيز الصمادي عن العائلات والألقاب"],
     ["تسمّي النبذة المطبوعة عن عبد القادر بدران أباه أحمد، وجدّه مصطفى، ثم عبد الرحيم فمحمد فعبد الرحيم في عمود النسب. وتذكر مولده في دوما وتلمذته على محمد بن عثمان الخطيب. تمتد دلالة الترجمة إلى هذه السلسلة المسماة، ويبقى تأريخ إقامة كل سلف وربط الفروع بها بحاجة إلى حجج مستقلة.", "badran-madkhal", "الصورة الخامسة من الملف، أول فقرة من نبذة المؤلف"],
@@ -251,12 +251,15 @@ export const familyRecords = [
   {
     id: "taghlebi-umar-household", type: "family", title: "عمر الدومي التغلبي وابنه عبد القادر",
     aliases: ["عبد القادر بن عمر التغلبي", "تقي الدين التغلبي", "أبو التقى", "ابن أبي تغلب", "التغلبي الشيباني"],
-    summary: "ينسب ابن كنان عمر والد شيخه التغلبي إلى دوما. ويورد المرادي في ترجمة ابنه عبد القادر ستة أجيال بالترتيب من المترجم: عبد القادر، عمر، عبد القادر، عمر، أبو تغلب، سالم. ويضع مولده في دمشق.",
-    era: "ottoman", topics: ["families", "institutions"], places: ["douma", "damascus"], connection: "linked", evidence: "أبوة في يوميات شاهد ومقابلة ترجمة",
+    summary: "ينسب ابن كنان عمر والد شيخه التغلبي إلى دوما. ويضع المرادي مولد عبد القادر في دمشق ويذكر مِلكًا له في قرية دوما. وتختلف صيغة المرادي وصيغة ابن حميد في عدد الأجيال بين عمر وأبي تغلب.",
+    era: "ottoman", topics: ["families", "institutions", "land"], places: ["douma", "damascus"], connection: "linked", evidence: "أبوة في يوميات شاهد ومقابلة ترجمتين",
     relations: [
       { label: "عمر الدومي في خبر وفاة ابنه", path: familyPath + "#passage-14", source: "ibn-kannan-taghlebi", locator: "القسم ١٨، الفقرتان ١٠١–١٠٢" },
       { label: "عمود الاسم ومولد عبد القادر عند المرادي", path: familyPath + "#passage-14", source: "taghlebi-muradi", locator: "ج ٣، الصفحة الرقمية ٦٥، مطلع الترجمة" },
       { label: "الاسم والمولد في مقدمة نيل المآرب", path: familyPath + "#passage-14", source: "taghlebi-nayl-intro", locator: "ص ١٣، صدر ترجمة ابن أبي تغلب" },
+      { label: "مِلك عبد القادر في قرية دوما", path: "articles/douma-taghlebi-families.html#passage-1", source: "taghlebi-douma-property-muradi", locator: "ج ٣، ص ٥٩، تكملة الترجمة" },
+      { label: "مقابلة عمود النسب في الترجمتين", path: "articles/douma-taghlebi-families.html#passage-2", source: "taghlebi-nasab-ibn-humayd", locator: "ج ٢، ص ٥٦٣، صدر الترجمة" },
+      { label: "رقم ثبَته في فهرس المخطوطات", path: "articles/douma-taghlebi-families.html#passage-3", source: "taghlebi-thabt-taymur-49", locator: "الصورة ٦٨، المجموع التيموري ٤٩" },
     ],
   },
   {
