@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٧";
+const release = "٨";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -117,7 +117,7 @@ save("index.html", "أرشيف دوما", "موسوعة عربية لتاريخ 
           <input name="q" id="home-query" type="search" placeholder="ابحث عن مكان أو موضوع أو مصدر">
           <button type="submit">بحث</button>
         </form>
-          <div class="hero-links">${link("search.html", "البحث المتقدّم")} ${link(sourcePage, "افتح دليل المصادر")}</div>
+          <div class="hero-links">${link("records.html#families", "فهرس العائلات والأسماء")} ${link("search.html", "البحث المتقدّم")} ${link(sourcePage, "افتح دليل المصادر")}</div>
       </div>
       <figure class="hero-image">
         <img src="assets/damascus-aerial.jpg" alt="صورة جوية أرشيفية لمدينة دمشق والأراضي الزراعية المحيطة بها" width="1024" height="757" fetchpriority="high">
@@ -195,7 +195,8 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${article.id === "douma-families"
+      ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
         <div class="overline">${escape(eras[article.era])}</div>
@@ -285,7 +286,7 @@ const topicOptions = Object.entries(topics).map(([id, label]) => `<option value=
 const eraOptions = Object.entries(eras).map(([id, label]) => `<option value="${id}">${escape(label)}</option>`).join("");
 const dataModel = jsonText({ places, events: dating });
 const recordTypes = {
-  article: "مقال", person: "شخصية", family: "أسرة", institution: "مؤسسة", place: "مكان",
+  article: "مقال", person: "شخصية", family: "أسرة", name: "ورود اسم", institution: "مؤسسة", place: "مكان",
   event: "حدث أو شاهد مؤرّخ", source: "مصدر", question: "قيد التحقيق", memory: "ذاكرة مصوّرة أو شفوية",
 };
 const memoryTypes = { photo: "صورة", map: "خريطة", oral: "شهادة شفوية" };
@@ -370,17 +371,28 @@ save("search.html", "البحث المتقدّم", "ابحث في المقالا
   <script id="advanced-data" type="application/json">${jsonText({ items: searchRecords, types: recordTypes, connectionLabels })}</script>
   <script defer src="assets/advanced.js"></script>`);
 
+const recordSections = [
+  { id: "families", type: "family", title: "سجلات العائلات" },
+  { id: "name-witnesses", type: "name", title: "أسماء في الشواهد التاريخية" },
+  { id: "people", type: "person", title: "الأشخاص" },
+  { id: "institutions", type: "institution", title: "المؤسسات" },
+];
+
 save("records.html", "الأشخاص والعائلات والمؤسسات", "تراجم وسجلات عائلية ومؤسسية ترتبط بمصادر تاريخ دوما.",
-  cover("الأشخاص والعائلات والمؤسسات", "توضح السجلات كيف وردت الأسماء في المصادر وصلتها بالمدينة وعمرها الزمني.") + `
-  <section class="wrap section top-tight">
-  ${records.map(record => `<article class="source-record" id="${record.id}">
-    <div><p class="overline">${recordTypes[record.type]} · ${eras[record.era]}</p><h2>${escape(record.title)}</h2>
-    <p class="entry-meta">${escape(record.evidence)}</p></div>
+  cover("الأشخاص والعائلات والمؤسسات", "توضح البطاقات سياق ورود الاسم، وما تسمّيه المصادر من قرابة أو صلة بالمكان.") + `
+  <div class="wrap">
+  <p>${link("articles/douma-families.html", "اقرأ تاريخ عوائل دوما في المصادر")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
+  <div class="tags">${recordSections.map(section => link(`#${section.id}`, section.title)).join("")}</div>
+  ${recordSections.map(section => `<section class="section" id="${section.id}"><h2>${section.title}</h2>
+  ${records.filter(record => record.type === section.type).map(record => `<article class="source-record" id="${record.id}">
+    <div><p class="overline">${eras[record.era]}</p><h3>${escape(record.title)}</h3>
+    <p class="entry-meta">${[record.evidence, connectionLabels[record.connection]].filter(Boolean).map(escape).join(" · ")}</p></div>
     <div><p>${escape(record.summary)}</p><ul class="record-relations">
       ${record.relations.map(relation => `<li>${link(relation.path, relation.label)}
-        <span>${link(sourceLink(relation.source), "الشاهد")} · ${escape(relation.locator)}</span></li>`).join("")}
+        <span>${link(sourceLink(relation.source), sources[relation.source].title)} · ${escape(relation.locator)}</span></li>`).join("")}
     </ul></div>
-  </article>`).join("")}</section>`);
+  </article>`).join("")}</section>`).join("")}
+  </div>`);
 
 save("map.html", "خريطة دوما والغوطة", "استكشف مواضع دوما والغوطة والأحداث المرتبطة بها.", cover("خريطة دوما والغوطة", "مواضع مرتبطة بالشواهد التاريخية. الطرق والأنهار في الخريطة الأساسية من بيانات حديثة.") + `
   <section class="wrap section top-tight">
@@ -567,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v7">الإصدار ${release} · متابعة قيد التحقيق</h2>
+    <h2 id="v8">الإصدار ${release} · عوائل دوما وأسماؤها</h2>
+    <p>يتوسّع ${link("records.html#families", "فهرس العائلات والأسماء")} بإحالات إلى تراجم بدران والخطيب الرحيباني وآل الشطي، وجدول الرشدية، ورواية هيئة دوما في ١٩٢٥. يعرض ${link("articles/douma-families.html", "ملف العوائل")} ما تثبته الشواهد عن القرابة والمكان والعمل.</p>
+    <h2 id="v7">الإصدار ٧ · متابعة قيد التحقيق</h2>
     <p>رُوجعت جميع المسائل المفتوحة وأضيفت روابط من ${link(studyPage, "كل مسألة")} إلى المواد المحرّرة. من الشواهد المحققة مرسوم مقطع الترام لعام ١٩٣٣، ومسار السكة والمياه في ورقة ١٩٤١، وجدول التعداد الحكومي، وقائمة رشدية دوما العثمانية.</p>
     <p>يتتبع ملف ${link("articles/great-mosque-evidence.html", "الجامع الكبير")} خبر نقش بوري مؤرخ بسنة ٥٣١ هـ ويبيّن ما يحتاج إلى شاهد مستقل لإثبات وقف مملوكي. وسُجّل اختلاف تفسير نسبة عبد الله الدومي وما ثبت من إقامته في بيروت.</p>
     <h2 id="v6">الإصدار ٦ · التوسّع الموسوعي</h2>
@@ -620,9 +634,12 @@ for (const event of Object.values(eventById)) {
       || event.from > event.to || event.places.some(id => !placeById[id])
       || !articles.some(article => article.id === event.article)) throw new Error(event.id);
 }
+if (new Set(records.map(record => record.id)).size !== records.length) throw new Error("Duplicate record");
 for (const record of records) {
-  if (!eras[record.era] || record.places.some(id => !placeById[id])
-      || record.relations.some(relation => !sources[relation.source])) throw new Error(record.id);
+  if (!recordSections.some(section => section.type === record.type) || !eras[record.era]
+      || record.places.some(id => !placeById[id]) || record.topics.some(id => !topics[id])
+      || (record.connection && !connectionLabels[record.connection])
+      || record.relations.some(relation => !sources[relation.source] || !relation.locator)) throw new Error(record.id);
 }
 for (const witness of witnesses) {
   if (!sources[witness.source] || !witness.locator) throw new Error(witness.id);

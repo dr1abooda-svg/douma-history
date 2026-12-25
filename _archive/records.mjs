@@ -1,3 +1,5 @@
+import { familyRecords } from "./families.mjs";
+
 export const records = [
   {
     id: "douma-great-mosque", type: "institution", title: "جامع دوما الكبير",
@@ -51,7 +53,7 @@ export const records = [
   {
     id: "hilal-household", type: "family", title: "بيت هلال بن الفرات",
     aliases: ["هلال بن الفرات", "الفرات", "أسرة عبد الله الدومي"],
-    summary: "تسلسل أسري في اسم عبد الله المنسوب إلى دومة. يقتصر السجل على الأب والجد الواردين في النص.",
+    summary: "يسمّي النص هلالًا أبًا والفرات جدًّا لعبد الله. يدرج ياقوت الترجمة في مادة دُومة الغوطة وتفسّر حاشية ابن عساكر النسبة بدومة الجندل، فتبقى الصلة الجغرافية للأسرة محل خلاف.",
     era: "islamic", topics: ["families"], places: ["douma"], evidence: "معاينة نصّ منقول",
     relations: [{ label: "عبد الله بن هلال بن الفرات", path: "records.html#abd-allah-al-dumi", source: "yaqut", locator: "مادة دُومة، ضبط الاسم" }],
   },
@@ -69,10 +71,13 @@ export const records = [
   },
   {
     id: "badran-household", type: "family", title: "أسرة عبد القادر بدران",
-    aliases: ["آل بدران", "أحمد بن مصطفى", "مصطفى بدران"],
-    summary: "يورد مدخل الترجمة الأب أحمد والجد مصطفى في ضبط اسم عبد القادر بدران. تُفحص أي فروع أخرى عند ظهور سند.",
-    era: "ottoman", topics: ["families"], places: ["douma", "damascus"], evidence: "عن مرجع",
-    relations: [{ label: "عبد القادر بدران بن أحمد بن مصطفى", path: "records.html#badran", source: "bada", locator: "ص ٥٣، حاشية ٥٩" }],
+    aliases: ["آل بدران", "ابن بدران", "أحمد بن مصطفى", "مصطفى بدران", "عبد الرحيم"],
+    summary: "تسرد النبذة المطبوعة أسلاف عبد القادر في عمود النسب من أبيه: أحمد، مصطفى، عبد الرحيم، محمد، عبد الرحيم. وتذكر مولده في دوما. يلزم شاهد خاص لتأريخ إقامة كل سلف وربط فروع أخرى بالأسرة.",
+    era: "ottoman", topics: ["families"], places: ["douma", "damascus"], connection: "direct", evidence: "قرابة مصرّح بها في ترجمة",
+    relations: [
+      { label: "سلسلة الأسلاف في نبذة المؤلف", path: "articles/douma-families.html#passage-2", source: "badran-madkhal", locator: "الصورة الخامسة، أول فقرة" },
+      { label: "الأب والجد في دراسة مجمع اللغة العربية", path: "records.html#badran", source: "bada", locator: "ص ٥٣، حاشية ٥٩" },
+    ],
   },
   {
     id: "said-al-as", type: "person", title: "سعيد العاص",
@@ -81,9 +86,11 @@ export const records = [
     era: "mandate", topics: ["government", "memory"], places: ["douma", "damascus"], evidence: "عن مرجع",
     relations: [{ label: "ورود دوما والغوطة في مساره", path: "articles/revolt-and-ghouta.html", source: "alas", locator: "فقرة الثورة السورية الكبرى" }],
   },
+  ...familyRecords,
 ];
 
 export const articlePlaces = {
+  "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],
   douma: ["douma", "damascus", "harasta"],
   name: ["douma"],
   orchards: ["douma", "damascus", "misraba", "adra"],

@@ -106,7 +106,7 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
 .tags a { background: var(--cream); padding: .18rem .55rem; font-size: .85rem; }
 
 .source-record { display: grid; grid-template-columns: .7fr 1.3fr; gap: 1.2rem 2rem; border-block-start: 1px solid var(--rule); padding-block: 1.2rem; }
-.source-record h2 { font-size: 1.75rem; margin-block: .2rem .35rem; }
+.source-record h2, .source-record h3 { font-size: 1.75rem; margin-block: .2rem .35rem; }
 .source-record p { margin-block-end: .4rem; }
 .original { text-align: end; font-size: .88rem; color: var(--muted); }
 .citation, .source-author { font-weight: 600; }
