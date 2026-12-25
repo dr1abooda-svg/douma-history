@@ -99,6 +99,10 @@
       links.append(element("a", "الخط الزمني", `timeline.html#${event.id}`),
         element("a", "الشاهد", `sources.html#${event.source}`),
         element("a", "المقال", `articles/${event.article}.html`));
+      for (const id of event.places) {
+        const place = getPlace(id);
+        if (outsideBasemap(place)) links.append(element("a", place.name, `map.html?place=${id}`));
+      }
       return links;
     }
 

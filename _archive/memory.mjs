@@ -51,10 +51,10 @@ export const memories = [
     id: "douma-sheet-1941", type: "map", place: "douma", year: 1941,
     title: "ورقة دوما الطبوغرافية", date: "حزيران ١٩٤١، تاريخ الطبعة",
     credit: "فرع المعهد الجغرافي الوطني الفرنسي، بيروت. النسخة الرقمية لأكاديمية العلوم البولندية، C.169/3",
-    source: "https://rcin.org.pl/dlibra/publication/107461?language=en",
+    source: "https://rcin.org.pl/dlibra/publication/107461/edition/105861",
     license: "الملك العام بحسب فهرس الجهة الحافظة",
-    description: "يفهرس المستودع خريطة طبوغرافية ملوّنة بعنوان دوما، بمقياس ١:٢٠٬٠٠٠. تتاح الورقة لدى الجهة الحافظة، وتصلح لاختبار تعيين مواضع وردت في نصوص مرحلة الانتداب.",
-    articles: ["transport", "orchards"],
+    description: "تبيّن الورقة الملوّنة بمقياس ١:٢٠٬٠٠٠ مجرى ثورا والسكة بأشكال منفصلة في المفتاح. تتاح النسخة الكاملة لدى الجهة الحافظة.",
+    articles: ["railway-press", "orchards", "historic-town-plan"],
   },
   {
     id: "douma-current-map", type: "map", place: "douma", year: 2026,

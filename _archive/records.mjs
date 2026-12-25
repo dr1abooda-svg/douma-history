@@ -1,5 +1,15 @@
 export const records = [
   {
+    id: "douma-great-mosque", type: "institution", title: "جامع دوما الكبير",
+    aliases: ["الجامع الكبير", "جامع دوما", "جامع بلد دوما", "شهاب الدين محمود بن بوري"],
+    summary: "يعود خبر النقش إلى العصر البوري بحسب القراءة المنقولة. توثّق المصادر المنشورة دوره التعليمي وإعادة افتتاحه بعد الترميم عام ٢٠٢٦.",
+    era: "islamic", topics: ["institutions", "city", "heritage"], places: ["douma"], evidence: "شواهد منقولة ومعاصرة",
+    relations: [
+      { label: "خبر نقش الجامع وسؤال الوقف", path: "articles/great-mosque-evidence.html", source: "zakariya-reading", locator: "فقرة الجامع ونقشه المؤرخ سنة ٥٣١ هـ" },
+      { label: "إعادة افتتاح الجامع بعد الترميم", path: "timeline.html#mosque-reopening-2026", source: "douma-mosque-2026", locator: "٢١ شباط ٢٠٢٦، خبر الافتتاح" },
+    ],
+  },
+  {
     id: "saif-al-dawleh-school", type: "institution", title: "مدرسة سيف الدولة",
     aliases: ["سيف الدولة", "Saif Al Dawleh", "التعليم المسرّع"],
     summary: "تسمّي اليونيسف المدرسة في تعليق صورة مؤرخة بعام ٢٠٢٠ من دوما.",
@@ -22,13 +32,13 @@ export const records = [
   },
   {
     id: "abd-allah-al-dumi", type: "person", title: "عبد الله بن هلال الدومي",
-    aliases: ["عبد الله بن هلال بن الفرات", "أبو عبد الله الربعي", "الدومي", "بيروت", "Beirut"],
-    summary: "راوٍ وزاهد منسوب إلى دومة الغوطة، تُورد ترجمته إقامته في بيروت.",
+    aliases: ["عبد الله بن هلال بن الفرات", "أبو عبد الله الربعي", "أبو محمد الربعي", "الدومي", "بيروت", "Beirut"],
+    summary: "راوٍ وزاهد تذكر المصادر إقامته في بيروت. يورده ياقوت في مادة دُومة الغوطة، وتفسّر حاشية ابن عساكر النسبة بدومة الجندل.",
     era: "islamic", topics: ["names", "families", "institutions"], places: ["douma", "beirut"], evidence: "معاينة نصّ منقول",
     relations: [
-      { label: "النسبة إلى دومة الغوطة", path: "map.html?place=douma", source: "yaqut", locator: "مادة دُومة، ترجمة عبد الله بن هلال بن الفرات" },
+      { label: "ذكره عند ياقوت في مادة دُومة الغوطة", path: "map.html?place=douma", source: "yaqut", locator: "مادة دُومة، ترجمة عبد الله بن هلال بن الفرات" },
       { label: "بيت هلال بن الفرات في صيغة الاسم", path: "records.html#hilal-household", source: "yaqut", locator: "تسلسل الاسم كما ضبطه معجم البلدان" },
-      { label: "الإقامة في بيروت", path: "articles/dumi-beirut.html", source: "yaqut", locator: "مادة دُومة، ترجمة عبد الله وموضع إقامته" },
+      { label: "الإقامة في بيروت واختلاف النسبة", path: "articles/dumi-beirut.html", source: "ibn-asakir-dumi", locator: "ترجمة ٣٦٢٠، صدر المتن وحاشية النسبة" },
     ],
   },
   {
@@ -92,13 +102,16 @@ export const articlePlaces = {
   "dumi-beirut": ["douma", "beirut"],
   "mamluk-reading": ["douma", "harasta"],
   "administrative-scales": ["douma", "damascus"],
-  "railway-press": ["douma", "damascus"],
+  "railway-press": ["douma", "damascus", "harasta", "arbin"],
   "population-units": ["douma", "harasta"],
   "urban-diagnosis": ["douma", "adra", "tall-kurdi"],
   aghbani: ["douma", "damascus"],
   "douma-heritage": ["douma"],
   "schools-douma": ["douma"],
-  "displacement-ghouta": ["douma"],
+  "displacement-ghouta": ["douma", "qalaat-madiq", "jarabulus"],
   "douma-2018-investigations": ["douma"],
   "ghouta-agriculture": ["douma", "misraba", "adra"],
+  "great-mosque-evidence": ["douma", "damascus"],
+  "ottoman-school-1912": ["douma"],
+  "historic-town-plan": ["douma"],
 };

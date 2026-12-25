@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٦";
+const release = "٧";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -254,6 +254,7 @@ save(studyPage, "قيد التحقيق", "أسئلة مفتوحة في تاري�
   ${inquiries.map(inquiry => `<article class="source-record" id="${inquiry.id}">
     <div><div class="overline">${eras[inquiry.era]} · ${topics[inquiry.topic]}</div><h2>${escape(inquiry.title)}</h2></div>
     <div><dl><dt>المتاح</dt><dd>${escape(inquiry.known)}</dd><dt>المطلوب للتحقّق</dt><dd>${escape(inquiry.missing)}</dd></dl>
+      ${inquiry.article ? `<p>${link(articlePath({ id: inquiry.article }), "اقرأ نتيجة التحقيق")}</p>` : ""}
       ${inquiry.sources.length ? `<p>الشواهد ${inquiry.sources.map(id => link(sourceLink(id), sources[id].title)).join("، ")}</p>` : ""}
       <p class="entry-meta">آخر مراجعة <time datetime="${reviewDate}">٢٥ كانون الأول ٢٠٢٦</time></p>
     </div>
@@ -566,7 +567,10 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v6">الإصدار ${release} · التوسّع الموسوعي</h2>
+    <h2 id="v7">الإصدار ${release} · متابعة قيد التحقيق</h2>
+    <p>رُوجعت جميع المسائل المفتوحة وأضيفت روابط من ${link(studyPage, "كل مسألة")} إلى المواد المحرّرة. من الشواهد المحققة مرسوم مقطع الترام لعام ١٩٣٣، ومسار السكة والمياه في ورقة ١٩٤١، وجدول التعداد الحكومي، وقائمة رشدية دوما العثمانية.</p>
+    <p>يتتبع ملف ${link("articles/great-mosque-evidence.html", "الجامع الكبير")} خبر نقش بوري مؤرخ بسنة ٥٣١ هـ ويبيّن ما يحتاج إلى شاهد مستقل لإثبات وقف مملوكي. وسُجّل اختلاف تفسير نسبة عبد الله الدومي وما ثبت من إقامته في بيروت.</p>
+    <h2 id="v6">الإصدار ٦ · التوسّع الموسوعي</h2>
     <p>توسّعت ${link("archive.html", "الموسوعة")} في الحقب السبع، مع بحث عن درجة الصلة بدوما وتغطية المجالات التسعة. تشمل الإضافات شواهد الترام والحدود الإدارية والسكان قبل الحرب، والأغباني والمدارس والنزوح والزراعة في الغوطة.</p>
     <p>يفصل الأرشيف بين وصف مشروع خط الترام وبين تأريخ تشغيله، وبين أرقام المدينة وأرقام المركز الإداري، وبين زمن خبر دُومة وزمن تدوينه. يبيّن ${link(studyPage, "جدول تغطية البحث")} مواضع النقص وأسئلتها.</p>
     <h2 id="v5">الإصدار ٥ · الذاكرة المصوّرة والشفوية</h2>
@@ -608,7 +612,8 @@ for (const source of Object.values(sources)) {
   if (source.image) await readFile(resolve(root, "assets", source.image));
 }
 for (const question of inquiries) {
-  if (!eras[question.era] || !topics[question.topic] || question.sources.some(id => !sources[id])) throw new Error(question.id);
+  if (!eras[question.era] || !topics[question.topic] || question.sources.some(id => !sources[id])
+      || (question.article && !articles.some(article => article.id === question.article))) throw new Error(question.id);
 }
 for (const event of Object.values(eventById)) {
   if (!sources[event.source] || !eras[event.era] || !topics[event.topic]
