@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٢٥";
+const release = "٢٦";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families", "douma-dar-alqasr-court"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v25">الإصدار ${release} · دفتر ١٥٣٥ وقيود المحاكم وعائلات دوما</h2>
+    <h2 id="v26">الإصدار ${release} · دار القصر وأسماء الأسر المجاورة</h2>
+    <p>تضيف الدفعة ${link("articles/douma-dar-alqasr-court.html", "صورة قيد دار القصر في قرية دوما وقراءته")}. وتفهرس عبد الله الملكي ومراد بك وأولاد عبد الرحمن وأولاد الحاج يوسف الخطاب، وتحدّد سطر كل اسم في الصورة المنشورة من سجل محكمة دمشق.</p>
+    <h2 id="v25">الإصدار ٢٥ · دفتر ١٥٣٥ وقيود المحاكم وعائلات دوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-tahrir-1535.html#passage-7", "قراءة داود بن محمود وموضعين إضافيين لاسم محمود")} من صورة دفتر التحرير، وتعيّن اسم الأب إبراهيم في خانتين أخريين. بلغ المحصّل أربعة عشر اسمًا لصاحب الخانة من اثنتين وأربعين خانة، منها ست قراءات مع اسم الأب.</p>
     <p>تستكمل الدفعة ${link("articles/douma-family-registers.html#passage-50", "أسماء آباء صالح طه الدوماني")} من فهرس دار الكتب، وتقابل أدواره في البلدية والمعارف والتجارة بالسجلات والتراجم. وتضيف شاهدين عن ${link("articles/douma-family-registers.html#passage-51", "مفتي دوما عثمان نوري الخطيب وصبحي الخطيب")} في مرسوم ١٩٤٧ وكتاب إداري من ١٩٤٨.</p>
     <p>تضيف أيضًا ${link("articles/douma-family-registers.html#passage-53", "ست بطاقات من قيود الغريفة وقرحتا والأبرشية")}. تذكر القيود عابدة بنمرت وبلقيس بنت كيوان باشا وحسين بن مصطفى أوضه باشا وأبناء علي ياياباشي، وتعيّن مواضع المعاملات في المرج والغوطة.</p>
