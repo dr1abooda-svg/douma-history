@@ -122,7 +122,8 @@ export const judicialRecords = [
       { label: "زاهد أفندي في خانة النائب", path: registerPath + "#passage-44", source: "salname-douma-offices-1315", locator: "ص ١٧٠ المطبوعة، الصورة ١٦٨، باب مأموري قضاء دوما" },
       { label: "زاهد في حولية ١٣١٦ هـ", path: registerPath + "#passage-58", source: "salname-douma-offices-1316", locator: "ص ١٧٦، الصورة ١٧٧، مأمورو القضاء" },
       { label: "زاهد في حولية ١٣١٧ هـ", path: registerPath + "#passage-59", source: "salname-douma-offices-1317", locator: "ص ١٧٩، الصورة ١٨١، مأمورو القضاء" },
-      { label: "صلة جميل بزاهد", path: registerPath + "#passage-65", source: "tantawi-jamil-elci-parentage", locator: "ج ٤، الصورة ٣٢٣، ذكر قضاة دوما" },
+      { label: "صلة جميل بزاهد", path: registerPath + "#passage-66", source: "tantawi-jamil-elci-parentage", locator: "ج ٤، الصورة ٣٢٣، ذكر قضاة دوما" },
+      { label: "ذكر قضائه في مذكرات البارودي", path: "articles/douma-baroudi-families.html#passage-8", source: "baroudi-memoir-douma-names", locator: "ج ١، ص ١١٩–١٢٠، سياق حكاية محمد عبد النافع" },
     ],
   },
   {
