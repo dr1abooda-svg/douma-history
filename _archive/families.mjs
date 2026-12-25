@@ -107,6 +107,7 @@ export const familyRecords = [
       { label: "ترجمة محمد الخطيب وعمود الاسم", path: familyPath + "#passage-3", source: "shatti-douma", locator: "ص ٢٠٠–٢٠٢، ترجمة الشيخ محمد خطيب دوما" },
       { label: "الخطيب شيخًا لعبد القادر بدران", path: "records.html#badran", source: "badran-madkhal", locator: "أول فقرة من نبذة المؤلف" },
       { label: "ورود مستقل للقب الرحيباني في ١٩٢٥", path: "records.html#ruhaybani-1925", source: "douma-court-1925", locator: "أسماء أعضاء الهيئة" },
+      { label: "إبراهيم عزو الرحيباني في نفوس دوما", path: "records.html#ruhaybani-nufus-1944", source: "douma-ruhaybani-78", locator: "القرار ٧٨ في ١٩٤٤، ورود مستقل للقب" },
     ],
   },
   {
