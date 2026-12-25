@@ -1,4 +1,5 @@
 import { familyRecords } from "./families.mjs";
+import { registerRecords } from "./family-registers.mjs";
 
 export const records = [
   {
@@ -77,6 +78,8 @@ export const records = [
     relations: [
       { label: "سلسلة الأسلاف في نبذة المؤلف", path: "articles/douma-families.html#passage-2", source: "badran-madkhal", locator: "الصورة الخامسة، أول فقرة" },
       { label: "الأب والجد في دراسة مجمع اللغة العربية", path: "records.html#badran", source: "bada", locator: "ص ٥٣، حاشية ٥٩" },
+      { label: "انتساب المؤلف إلى بني سعد في مقدمته", path: "articles/douma-families.html#passage-10", source: "badran-self-identification", locator: "ج ١ ص ٣، فقرة «أما بعد»" },
+      { label: "عضويته في شعبة معارف قضاء دوما", path: "articles/douma-family-registers.html#passage-3", source: "salname-douma-offices-1317", locator: "ص ١٨٠، شعبة المعارف" },
     ],
   },
   {
@@ -87,10 +90,13 @@ export const records = [
     relations: [{ label: "ورود دوما والغوطة في مساره", path: "articles/revolt-and-ghouta.html", source: "alas", locator: "فقرة الثورة السورية الكبرى" }],
   },
   ...familyRecords,
+  ...registerRecords,
 ];
 
 export const articlePlaces = {
   "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],
+  "douma-family-registers": ["douma", "damascus"],
+  "douma-tahrir-1535": ["douma"],
   douma: ["douma", "damascus", "harasta"],
   name: ["douma"],
   orchards: ["douma", "damascus", "misraba", "adra"],

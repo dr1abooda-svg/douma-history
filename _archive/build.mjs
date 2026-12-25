@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٨";
+const release = "٩";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${article.id === "douma-families"
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tahrir-1535"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -381,7 +381,7 @@ const recordSections = [
 save("records.html", "الأشخاص والعائلات والمؤسسات", "تراجم وسجلات عائلية ومؤسسية ترتبط بمصادر تاريخ دوما.",
   cover("الأشخاص والعائلات والمؤسسات", "توضح البطاقات سياق ورود الاسم، وما تسمّيه المصادر من قرابة أو صلة بالمكان.") + `
   <div class="wrap">
-  <p>${link("articles/douma-families.html", "اقرأ تاريخ عوائل دوما في المصادر")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
+  <p>${link("articles/douma-families.html", "تاريخ عوائل دوما")} · ${link("articles/douma-family-registers.html", "المحاكم والنفوس والأوقاف")} · ${link("articles/douma-tahrir-1535.html", "دفتر دوما ١٥٣٥")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
   <div class="tags">${recordSections.map(section => link(`#${section.id}`, section.title)).join("")}</div>
   ${recordSections.map(section => `<section class="section" id="${section.id}"><h2>${section.title}</h2>
   ${records.filter(record => record.type === section.type).map(record => `<article class="source-record" id="${record.id}">
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v8">الإصدار ${release} · عوائل دوما وأسماؤها</h2>
+    <h2 id="v9">الإصدار ${release} · أسماء دوما في السجلات</h2>
+    <p>تضيف هذه الدفعة ${link("articles/douma-tahrir-1535.html", "دفتر تحرير دوما لعام ١٥٣٥")} و${link("articles/douma-family-registers.html", "قيود المحكمة والنفوس والأوقاف")}. وتشمل صفحة محكمة دمشق التي تذكر الدرة عام ١٨٧٣، وثلاث حوليات لولاية سورية، وكشف قصبة دوما عام ١٩١٨، وقرارات تسمّي أفرادًا من عائلتَي حليمة وحافظ حلمي.</p>
+    <h2 id="v8">الإصدار ٨ · عوائل دوما وأسماؤها</h2>
     <p>يتوسّع ${link("records.html#families", "فهرس العائلات والأسماء")} بإحالات إلى تراجم بدران والخطيب الرحيباني وآل الشطي، وجدول الرشدية، ورواية هيئة دوما في ١٩٢٥. يعرض ${link("articles/douma-families.html", "ملف العوائل")} ما تثبته الشواهد عن القرابة والمكان والعمل.</p>
     <h2 id="v7">الإصدار ٧ · متابعة قيد التحقيق</h2>
     <p>رُوجعت جميع المسائل المفتوحة وأضيفت روابط من ${link(studyPage, "كل مسألة")} إلى المواد المحرّرة. من الشواهد المحققة مرسوم مقطع الترام لعام ١٩٣٣، ومسار السكة والمياه في ورقة ١٩٤١، وجدول التعداد الحكومي، وقائمة رشدية دوما العثمانية.</p>
