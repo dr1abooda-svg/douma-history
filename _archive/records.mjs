@@ -83,6 +83,7 @@ export const records = [
       { label: "الأب والجد في دراسة مجمع اللغة العربية", path: "records.html#badran", source: "bada", locator: "ص ٥٣، حاشية ٥٩" },
       { label: "انتساب المؤلف إلى بني سعد في مقدمته", path: "articles/douma-families.html#passage-10", source: "badran-self-identification", locator: "ج ١ ص ٣، فقرة «أما بعد»" },
       { label: "عضويته في شعبة معارف قضاء دوما", path: "articles/douma-family-registers.html#passage-3", source: "salname-douma-offices-1317", locator: "ص ١٨٠، شعبة المعارف" },
+      { label: "وروده في العدد ٢٨ من سالنامة الولاية", path: "articles/douma-family-registers.html#passage-46", source: "salname-douma-offices-1313", locator: "ص ١٣٩، شعبة المعارف" },
       { label: "وروده بين مصدّقي كشف ابتدائية التل", path: "articles/douma-qada-schools-1895.html#passage-7", source: "al-tall-exam-1895", locator: "أسماء المصدّقين بحسب القراءة المنشورة، ٢٦ تموز ١٨٩٥" },
     ],
   },

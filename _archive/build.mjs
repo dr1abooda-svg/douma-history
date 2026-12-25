@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٢٠";
+const release = "٢١";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v20">الإصدار ${release} · أسماء الشهود والقضاة في محاضر دوما</h2>
+    <h2 id="v21">الإصدار ${release} · آل الأسطواني والشامي والسيد وخزام</h2>
+    <p>تضيف الدفعة ${link("articles/douma-family-registers.html#passage-45", "حوليتَي قضاء دوما للسنوات ١٣١٢–١٣١٤ هـ")}، وفيهما شاهد على نيابة عبد الحميد الأسطواني بالوكالة وأسماء في المحكمة والبلدية والنفوس والمعارف. وتوثق ${link("articles/douma-family-registers.html#passage-47", "أسماء آباء أحمد صالح الشامي ومحمود السيد")}، وتبيّن صلة ${link("articles/douma-marj-families.html#passage-13", "فرع كفر سجنا من آل خزام بحرّان العواميد")} في رواية أبي الهدى الصيادي.</p>
+    <h2 id="v20">الإصدار ٢٠ · أسماء الشهود والقضاة في محاضر دوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-tura-court.html", "محضر مياه دومة وحرستا")} المثبت سنة ٦٤٨ هـ، بأسماء الشهود الأربعة وعمودَي اسم القاضيين اللذين يذكرهما المحضر. وتوثّق ${link("articles/douma-family-registers.html#passage-41", "نيابة زاهد الإلچي وقرارات تعيين قضاة دوما عام ١٩٢٣")}. وتضيف أسماء من ${link("articles/douma-family-registers.html#passage-44", "حولية المحكمة والبلدية والنفوس لعام ١٣١٥ هـ")}.</p>
     <h2 id="v19">الإصدار ١٩ · الدرة وعدس في محكمة دمشق</h2>
     <p>تعيد الدفعة قراءة ${link("articles/douma-family-registers.html#passage-1", "صدر قيد محكمة دمشق عام ١٨٧٣")} من صورة أكبر، وتضبط اسم محمد بن محمود الدرة وتفهرس ${link("articles/douma-family-registers.html#passage-40", "أحمد بن عدنان عدس ومحمد بن محمد عدس")}. وتضيف أربع خانات مقروءة بالاسم الشخصي في ${link("articles/douma-tahrir-1535.html#passage-5", "دفتر تحرير دوما عام ١٥٣٥")}.</p>
