@@ -116,6 +116,7 @@ export const articlePlaces = {
   "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],
   "douma-baroudi-families": ["douma", "damascus"],
   "douma-taghlebi-families": ["douma", "damascus"],
+  "douma-mardawi-commerce": ["douma", "damascus"],
   "douma-tura-court": ["douma", "harasta", "damascus", "arbin", "misraba"],
   "douma-marj-families": ["adra", "tall-kurdi"],
   "douma-family-registers": ["douma", "damascus", "harasta", "tall-kurdi"],

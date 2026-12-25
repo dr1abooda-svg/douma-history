@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣٠";
+const release = "٣١";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families", "douma-dar-alqasr-court", "douma-baroudi-families", "douma-taghlebi-families"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families", "douma-dar-alqasr-court", "douma-baroudi-families", "douma-taghlebi-families", "douma-mardawi-commerce"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v30">الإصدار ${release} · آل التغلبي ومِلك في دوما</h2>
+    <h2 id="v31">الإصدار ${release} · المرداوي وأسماء من محكمة تجارة دمشق</h2>
+    <p>تضيف الدفعة ${link("articles/douma-mardawi-commerce.html", "نسب سليمان المرداوي وانتقاله مع عياله إلى دوما")}، وأسماء محمد بن عبده وإستير بنت شمعون ويوسف فارحي من نقل عن سجلَّي محكمة التجارة. وتبين ${link("records.html#yusuf-farhi-damascus-1891", "موضع المقارنة مع اسم فارحي في قيد ١٨٧٣")}.</p>
+    <h2 id="v30">الإصدار ٣٠ · آل التغلبي ومِلك في دوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-taghlebi-families.html", "شاهدًا على مِلك عبد القادر التغلبي في قرية دوما")}، ورقم مخطوط ثبَته، ومقارنة صيغ النسب وقرابات في بيوت التغلبي والرجيحي والمزّي بدمشق.</p>
     <h2 id="v29">الإصدار ٢٩ · آل البارودي والعلمي وأسماء من دوما</h2>
     <p>تنشر الدفعة ${link("articles/douma-baroudi-families.html", "أحد عشر مدخلًا من مذكرات فخري البارودي")}. وتضيف دار الأسرة في دوما، ونسب فخري من جهة أبيه وأمه نظيرة العلمي، ومواضع أملاك أبيه في الغوطة كما يرويها، ومعلميه وأسماء من مجالس البلدة.</p>
