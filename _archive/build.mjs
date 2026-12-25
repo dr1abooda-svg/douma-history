@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣٨";
+const release = "٣٩";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v38">الإصدار ${release} · أسر في سجلات المرج ودوما</h2>
+    <h2 id="v39">الإصدار ${release} · فرع بدران وشواهد من سجلات دمشق والغوطة</h2>
+    <p>تستكمل الدفعة ${link("articles/douma-family-profiles.html#passage-19", "توثيق فرع محمد وإسماعيل بدران في مدينة دوما")}، وتضيف شواهد عن عمر وإبراهيم بدران، ومجالس عبد الله علوش، وصيغة اسم فايز علي الساعور في وثيقة محلية. وتضيف ${link("articles/douma-family-registers.html#passage-70", "وظائف إسماعيل بن رضا الغزي ودعوى تركة من كفر بطنا")}، مع بيان الشواهد المطلوبة لمطابقة الأسماء.</p>
+    <h2 id="v38">الإصدار ٣٨ · أسر في سجلات المرج ودوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-marj-families.html#passage-14", "ابني طالب النحاس في قرية بلا وأسماء طاحونة المرج")}، وتستكمل ${link("articles/douma-family-registers.html#passage-68", "تراجم فرع الغزي")} قبل مطابقتها مع حولية قضاء دوما. وتعيّن ${link("articles/douma-rayyis-waqf.html#passage-7", "إحالتين جديدتين إلى حمّامات دوما وداريا")}.</p>
     <h2 id="v37">الإصدار ٣٧ · الحجة والموهباني وأسماء من دوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-hajja-and-family-names.html", "شواهد الحجة والموهباني وخبيّة والبيسواني")}، وتقابل الأسماء الواردة في دوما بقراءة عريضة من حمص سنة ١٩٠١. وتبيّن مواضع الأسماء المختلفة في وثيقتَي الموهباني المؤرختين في ٢٠١٢ و٢٠١٧.</p>
