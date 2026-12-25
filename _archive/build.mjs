@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١٥";
+const release = "١٦";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v15">الإصدار ${release} · نسب نائب دوما وأسماء من حوليتَي ١٢٩٨ و١٣٠٠ هـ</h2>
+    <h2 id="v16">الإصدار ${release} · صورة مخطوط ونسب مشاركين في مقابلة وقف دوما</h2>
+    <p>تضيف الدفعة ملف ${link("articles/douma-tawwabin-waqf.html", "نسخة التوابين الموقوفة في جامع الحنابلة")} مع صورة خاتمة الظاهرية ٥٦٠٣ ونقل تقييد المقابلة. وتفهرس أدوار محمد المبارك وتوفيق الأيوبي وفيض الله الأفغاني، مع إحالات النسب التي تُصرّح باسمَي الأب والجدّ.</p>
+    <h2 id="v15">الإصدار ١٥ · نسب نائب دوما وأسماء من حوليتَي ١٢٩٨ و١٣٠٠ هـ</h2>
     <p>يضيف الإصدار ${link("records.html#yearbook-sadr-al-din-naib", "نسب عبد القادر صدر الدين")} مع شواهد تولّيه القضاء الشرعي في دوما، ويفهرس ${link("articles/douma-family-registers.html#passage-35", "أسماء في المحكمة والبلدية والطابو")} وديوان مصطفى الشرقاوي. ويسجّل ${link("articles/ottoman-school-1912.html#passage-5", "ذكر رشدية دوما ومعلّمها في حولية ١٢٩٨ هـ")}.</p>
     <h2 id="v14">الإصدار ١٤ · أسماء دوما في ثلاث حوليات عثمانية</h2>
     <p>يفهرس الإصدار ${link("articles/douma-family-registers.html#passage-31", "الأسماء في حوليات ١٣٠٤–١٣١٠ هـ")}، ومنها علي الدرة وفارس ومصطفى چيچكلي والشيخ عبد المجيد الريس وموظفو النفوس. ويتيح ${link("compare.html?first=douma-population-1304&second=douma-population-1918", "مقارنة جدولَين للنفوس")} أولهما لقضاء دوما وثانيهما للقصبة.</p>
