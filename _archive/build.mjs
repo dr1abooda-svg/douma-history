@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١٦";
+const release = "١٧";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tahrir-1535", "douma-qada-schools-1895"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -381,7 +381,7 @@ const recordSections = [
 save("records.html", "الأشخاص والعائلات والمؤسسات", "تراجم وسجلات عائلية ومؤسسية ترتبط بمصادر تاريخ دوما.",
   cover("الأشخاص والعائلات والمؤسسات", "توضح البطاقات سياق ورود الاسم، وما تسمّيه المصادر من قرابة أو صلة بالمكان.") + `
   <div class="wrap">
-  <p>${link("articles/douma-families.html", "تاريخ عوائل دوما")} · ${link("articles/douma-family-registers.html", "المحاكم والنفوس والأوقاف")} · ${link("articles/douma-qada-schools-1895.html", "جدولا حرستا وعربين")} · ${link("articles/douma-tahrir-1535.html", "دفتر دوما ١٥٣٥")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
+  <p>${link("articles/douma-families.html", "تاريخ عوائل دوما")} · ${link("articles/douma-family-registers.html", "المحاكم والنفوس والأوقاف")} · ${link("articles/douma-marj-families.html", "عائلات مرج الغوطة")} · ${link("articles/douma-qada-schools-1895.html", "جدولا حرستا وعربين")} · ${link("articles/douma-tahrir-1535.html", "دفتر دوما ١٥٣٥")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
   <div class="tags">${recordSections.map(section => link(`#${section.id}`, section.title)).join("")}</div>
   ${recordSections.map(section => `<section class="section" id="${section.id}"><h2>${section.title}</h2>
   ${records.filter(record => record.type === section.type).map(record => `<article class="source-record" id="${record.id}">
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v16">الإصدار ${release} · صورة مخطوط ونسب مشاركين في مقابلة وقف دوما</h2>
+    <h2 id="v17">الإصدار ${release} · أسماء وقرابات في مرج الغوطة</h2>
+    <p>تفهرس الدفعة أربعة عشر اسمًا أو مجموعة أو أسرة في ${link("articles/douma-marj-families.html", "مرج الغوطة ومحيط قضاء دوما")} من نسخة مصوّرة لطبعة «عشائر الشام» عام ١٩٤٧، بينها أسرة ظاهر المسعود وآل النمير. وتربط الأسماء بمواضعها في المصدر وتبيّن حدود الروايات عن أصل الجماعات.</p>
+    <h2 id="v16">الإصدار ١٦ · صورة مخطوط ونسب مشاركين في مقابلة وقف دوما</h2>
     <p>تضيف الدفعة ملف ${link("articles/douma-tawwabin-waqf.html", "نسخة التوابين الموقوفة في جامع الحنابلة")} مع صورة خاتمة الظاهرية ٥٦٠٣ ونقل تقييد المقابلة. وتفهرس أدوار محمد المبارك وتوفيق الأيوبي وفيض الله الأفغاني، مع إحالات النسب التي تُصرّح باسمَي الأب والجدّ.</p>
     <h2 id="v15">الإصدار ١٥ · نسب نائب دوما وأسماء من حوليتَي ١٢٩٨ و١٣٠٠ هـ</h2>
     <p>يضيف الإصدار ${link("records.html#yearbook-sadr-al-din-naib", "نسب عبد القادر صدر الدين")} مع شواهد تولّيه القضاء الشرعي في دوما، ويفهرس ${link("articles/douma-family-registers.html#passage-35", "أسماء في المحكمة والبلدية والطابو")} وديوان مصطفى الشرقاوي. ويسجّل ${link("articles/ottoman-school-1912.html#passage-5", "ذكر رشدية دوما ومعلّمها في حولية ١٢٩٨ هـ")}.</p>

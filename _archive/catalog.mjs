@@ -1,6 +1,7 @@
 import { additionalArticles, additionalSources } from "./expansion.mjs";
 import { investigationArticles, investigationSources } from "./investigations.mjs";
 import { familyArticle, familySources } from "./families.mjs";
+import { marjArticle, marjSources } from "./marj-families.mjs";
 import { registerArticles, registerSources } from "./family-registers.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
 
@@ -30,6 +31,7 @@ export const sources = {
   ...schoolRollSources,
   ...registerSources,
   ...familySources,
+  ...marjSources,
   ...investigationSources,
   ...additionalSources,
   encyclopedia: {
@@ -356,6 +358,7 @@ export const articles = [
   ...additionalArticles,
   ...investigationArticles,
   familyArticle,
+  marjArticle,
   schoolRollArticle,
   ...registerArticles,
 ];
