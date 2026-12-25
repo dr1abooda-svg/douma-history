@@ -4,6 +4,8 @@
   const form = document.getElementById("advanced-form");
   const result = document.getElementById("advanced-results");
   const count = document.getElementById("advanced-count");
+  const inquiryGroup = document.getElementById("advanced-inquiry-group");
+  const inquiryResults = document.getElementById("advanced-inquiries");
   const suggestions = document.getElementById("advanced-suggestions");
   const suggestedResults = document.getElementById("suggestion-results");
   const digits = new Intl.NumberFormat("ar");
@@ -62,7 +64,10 @@
     const possible = query.length ? scope.filter(item => !matches.includes(item) && query.some(term =>
       (term.length > 2 && [...item.terms].some(word => word.includes(term))) || (query.length > 1 && item.terms.has(term))))
       .slice(0, 8) : [];
-    result.replaceChildren(...matches.map(card));
+    const questions = matches.filter(item => item.type === "question");
+    result.replaceChildren(...matches.filter(item => item.type !== "question").map(card));
+    inquiryResults.replaceChildren(...questions.map(card));
+    inquiryGroup.hidden = !questions.length;
     suggestedResults.replaceChildren(...possible.map(card));
     suggestions.hidden = !possible.length;
     count.textContent = matches.length ? `النتائج ${digits.format(matches.length)}`

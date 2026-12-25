@@ -10,6 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
 const release = "٥";
+const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
 const manifest = new Map();
@@ -166,6 +167,16 @@ save("archive.html", "الموسوعة", "تصفّح مدخل دوما ومقا�
     <p id="empty-results" hidden>لم تظهر نتائج. جرّب كلمة أقصر أو أزل أحد المرشّحات. ${link(studyPage, "راجع الأسئلة قيد التحقيق")}.</p>
     <div class="entries" id="entries">${articles.map(article =>
       `<div data-entry="${article.id}">${articleCard(article)}</div>`).join("")}</div>
+    <section class="section">
+      <div class="section-heading"><h2>تغطية الحقب</h2></div>
+      <ul class="era-coverage">${Object.entries(eras).map(([id, title]) => {
+        const articlesInEra = articles.filter(article => article.era === id);
+        const open = inquiries.filter(question => question.era === id);
+        return `<li><strong>${escape(title)}</strong>
+          ${articlesInEra.length ? link("archive.html?era=" + id, `المقالات ${count(articlesInEra.length)}`) : '<span>البحث جارٍ</span>'}
+          ${open.length ? link(studyPage + "#" + open[0].id, `الأسئلة المفتوحة ${count(open.length)}`) : ""}</li>`;
+      }).join("")}</ul>
+    </section>
     <script type="application/json" id="search-data">${jsonText(archiveData)}</script>
     <script defer src="assets/search.js"></script>
   </section>`);
@@ -222,6 +233,7 @@ save(studyPage, "قيد التحقيق", "أسئلة مفتوحة في تاري�
     <div><div class="overline">${eras[inquiry.era]} · ${topics[inquiry.topic]}</div><h2>${escape(inquiry.title)}</h2></div>
     <div><dl><dt>المتاح</dt><dd>${escape(inquiry.known)}</dd><dt>المطلوب للتحقّق</dt><dd>${escape(inquiry.missing)}</dd></dl>
       ${inquiry.sources.length ? `<p>الشواهد ${inquiry.sources.map(id => link(sourceLink(id), sources[id].title)).join("، ")}</p>` : ""}
+      <p class="entry-meta">آخر مراجعة <time datetime="${reviewDate}">٢٥ كانون الأول ٢٠٢٦</time></p>
     </div>
   </article>`).join("")}
   </section>`);
@@ -324,6 +336,7 @@ save("search.html", "البحث المتقدّم", "ابحث في المقالا
     <noscript><p>تعمل المرشّحات عند تفعيل JavaScript. وتبقى ${link("archive.html", "المقالات")} و${link("records.html", "بطاقات الأسماء")} و${link(sourcePage, "بطاقات المصادر")} متاحة للتصفّح.</p></noscript>
     <p id="advanced-count" class="result-count" role="status"></p>
     <div id="advanced-results" class="entries"></div>
+    <section class="section" id="advanced-inquiry-group" hidden><h2>مطابقات في «قيد التحقيق»</h2><div id="advanced-inquiries" class="entries"></div></section>
     <div id="advanced-suggestions" hidden><h2>اقتراحات مرتبطة بكلمات البحث</h2><div id="suggestion-results" class="entries"></div></div>
   </section>
   <script id="advanced-data" type="application/json">${jsonText({ items: searchRecords, types: recordTypes })}</script>

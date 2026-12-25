@@ -31,6 +31,7 @@ export const records = [
     relations: [
       { label: "مولده في دوما", path: "map.html?place=douma", source: "bada", locator: "ص ٥٣، حاشية ٥٩" },
       { label: "حياته وأبحاثه في دمشق", path: "map.html?place=damascus", source: "bada", locator: "ص ٥٣، متن الدراسة وحاشية ٥٩" },
+      { label: "دروسه في جامع دوما الكبير", path: "articles/badran-learning.html", source: "badran-study", locator: "ص ٦٨، فقرة ولادته ونشأته" },
       { label: "أسرته المباشرة كما وردت في الترجمة", path: "records.html#badran-household", source: "bada", locator: "ص ٥٣، صيغة الاسم في الحاشية ٥٩" },
     ],
   },
@@ -62,4 +63,5 @@ export const articlePlaces = {
   change: ["douma"],
   "place-in-chronicles": ["douma", "harasta", "damascus"],
   "revolt-and-ghouta": ["douma", "damascus"],
+  "badran-learning": ["douma", "damascus"],
 };

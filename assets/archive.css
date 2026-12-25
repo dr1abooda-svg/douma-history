@@ -177,6 +177,9 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
 .memory-image figcaption { margin-block-start: .35rem; font-size: .8rem; color: var(--muted); }
 .memory-pair { margin-block-end: 2.5rem; }
 .memory-pair > p { margin-block: .45rem 1rem; max-inline-size: 48rem; }
+.era-coverage { padding: 0; list-style: none; }
+.era-coverage li { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; padding: .35rem 0; border-block-start: 1px solid var(--rule); }
+.era-coverage strong { min-inline-size: 10rem; }
 
 @media (max-width: 50rem) {
   .hero-grid { grid-template-columns: 1fr; }
