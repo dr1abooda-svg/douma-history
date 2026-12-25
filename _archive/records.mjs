@@ -1,4 +1,5 @@
 import { familyRecords } from "./families.mjs";
+import { judicialRecords } from "./judicial-witnesses.mjs";
 import { marjRecords } from "./marj-families.mjs";
 import { registerRecords } from "./family-registers.mjs";
 import { schoolRollRecords } from "./school-rolls.mjs";
@@ -93,6 +94,7 @@ export const records = [
     relations: [{ label: "ورود دوما والغوطة في مساره", path: "articles/revolt-and-ghouta.html", source: "alas", locator: "فقرة الثورة السورية الكبرى" }],
   },
   ...familyRecords,
+  ...judicialRecords,
   ...marjRecords,
   ...registerRecords,
   ...schoolRollRecords,
@@ -100,6 +102,7 @@ export const records = [
 
 export const articlePlaces = {
   "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],
+  "douma-tura-court": ["douma", "harasta", "damascus", "arbin", "misraba"],
   "douma-marj-families": ["adra", "tall-kurdi"],
   "douma-family-registers": ["douma", "damascus", "harasta", "tall-kurdi"],
   "douma-tahrir-1535": ["douma"],

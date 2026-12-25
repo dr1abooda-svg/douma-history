@@ -166,7 +166,7 @@ export const familyArticle = {
   summary: "رصد للأسماء وتاريخ ورودها وصلتها بدوما والغوطة، مع تتبّع القرابة التي يصرّح بها كل مصدر.",
   era: "ottoman", topics: ["families", "institutions", "heritage"], evidence: "مقابلة وثيقة وتراجم وروايات",
   aliases: ["الأنساب", "العائلات", "عوائل دوما", "آل بدران", "آل الرحيباني", "خطيب دوما", "الغوطة"],
-  related: ["douma-family-registers", "douma-marj-families", "douma-tahrir-1535", "badran-learning", "ottoman-school-1912", "dumi-beirut", "great-mosque-evidence", "douma-heritage", "land-records"],
+  related: ["douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "badran-learning", "ottoman-school-1912", "dumi-beirut", "great-mosque-evidence", "douma-heritage", "land-records"],
   paragraphs: [
     ["يبدأ الفهرس من أقدم ورود أمكن تعيينه لكل بطاقة في المصادر المفحوصة. تسجّل البطاقة عبارة القرابة عندما يذكرها المصدر، ونوع الصلة بالمدينة عند ذكر المولد أو الإقامة أو العمل أو الدراسة. وقد يسبق وجود الأسرة أقدم شاهد متاح بمدة لا نعرفها.", "heritage-week", "فقرة عبد العزيز الصمادي عن العائلات والألقاب"],
     ["تسمّي النبذة المطبوعة عن عبد القادر بدران أباه أحمد، وجدّه مصطفى، ثم عبد الرحيم فمحمد فعبد الرحيم في عمود النسب. وتذكر مولده في دوما وتلمذته على محمد بن عثمان الخطيب. تمتد دلالة الترجمة إلى هذه السلسلة المسماة، ويبقى تأريخ إقامة كل سلف وربط الفروع بها بحاجة إلى حجج مستقلة.", "badran-madkhal", "الصورة الخامسة من الملف، أول فقرة من نبذة المؤلف"],
@@ -345,10 +345,12 @@ export const familyRecords = [
   {
     id: "shatti-household", type: "family", title: "أسرة حسن الشطي وصلتها بقضاء دوما",
     aliases: ["آل الشطي", "حسن أفندي الشطي", "محمد الشطي", "مراد الشطي"],
-    summary: "يذكر جميل الشطي حسنًا في عداد أبناء محمد الشطي، ويسجّل تولّيه رئاسة كتّاب محكمة قضاء دوما سنة ١٣٢٦ هـ. صلة هذا الفرع الدمشقي بدوما في الشاهد صلة عمل.",
+    summary: "يذكر جميل الشطي حسنًا في عداد أبناء محمد الشطي، ويسجّل تولّيه رئاسة كتّاب محكمة قضاء دوما سنة ١٣٢٦ هـ. وتسمّي ترجمة فرفور عمر أخاه وأحمد عمّه، ويثبت القرار ١٤٨ حسنًا قاضيًا شرعيًا في دوما في تموز ١٩٢٣.",
     era: "ottoman", topics: ["families", "government"], places: ["douma", "damascus"], connection: "linked", evidence: "قرابة مصرّح بها في ترجمة",
     relations: [
       { label: "حسن الشطي في تذييل ترجمة والده", path: familyPath + "#passage-4", source: "shatti-douma", locator: "ص ٢٠٠، عداد أولاد محمد الشطي وتذييل حسن أفندي" },
+      { label: "اسم أخيه وعمّه وتدرّجه القضائي", path: "articles/douma-family-registers.html#passage-42", source: "shatti-farfur-obit", locator: "ص ١٦١–١٦٢، ترجمة حسن الشطي" },
+      { label: "تثبيته قاضيًا شرعيًا في دوما عام ١٩٢٣", path: "articles/douma-family-registers.html#passage-42", source: "douma-shatti-1923", locator: "القرار ١٤٨، ص ١٣٧ في الملف، سطر حسن الشطي" },
       { label: "صفته قاضي دوما عند نقله إلى دمشق", path: "articles/douma-family-registers.html", source: "shatti-decree-1926", locator: "٥ نيسان ١٩٢٦، المادة الأولى" },
     ],
   },

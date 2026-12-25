@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١٩";
+const release = "٢٠";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v19">الإصدار ${release} · الدرة وعدس في محكمة دمشق</h2>
+    <h2 id="v20">الإصدار ${release} · أسماء الشهود والقضاة في محاضر دوما</h2>
+    <p>تضيف الدفعة ${link("articles/douma-tura-court.html", "محضر مياه دومة وحرستا")} المثبت سنة ٦٤٨ هـ، بأسماء الشهود الأربعة وعمودَي اسم القاضيين اللذين يذكرهما المحضر. وتوثّق ${link("articles/douma-family-registers.html#passage-41", "نيابة زاهد الإلچي وقرارات تعيين قضاة دوما عام ١٩٢٣")}. وتضيف أسماء من ${link("articles/douma-family-registers.html#passage-44", "حولية المحكمة والبلدية والنفوس لعام ١٣١٥ هـ")}.</p>
+    <h2 id="v19">الإصدار ١٩ · الدرة وعدس في محكمة دمشق</h2>
     <p>تعيد الدفعة قراءة ${link("articles/douma-family-registers.html#passage-1", "صدر قيد محكمة دمشق عام ١٨٧٣")} من صورة أكبر، وتضبط اسم محمد بن محمود الدرة وتفهرس ${link("articles/douma-family-registers.html#passage-40", "أحمد بن عدنان عدس ومحمد بن محمد عدس")}. وتضيف أربع خانات مقروءة بالاسم الشخصي في ${link("articles/douma-tahrir-1535.html#passage-5", "دفتر تحرير دوما عام ١٥٣٥")}.</p>
     <h2 id="v18">الإصدار ١٨ · آل الفاتك وآل خزام وآل الجيلاني</h2>
     <p>تقابل الدفعة إحالة وصفي زكريّا بنص «الروض البسام»، وتضيف ${link("articles/douma-marj-families.html#passage-9", "خبر مصاهرة آل الفاتك وآل خزام قرب حرّان العواميد")}. كما تفهرس ذكر آل الجيلاني في عذراء، وتقابل روايتي الجملان في الغوطة وسلمية.</p>

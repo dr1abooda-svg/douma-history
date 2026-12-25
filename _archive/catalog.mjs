@@ -1,6 +1,7 @@
 import { additionalArticles, additionalSources } from "./expansion.mjs";
 import { investigationArticles, investigationSources } from "./investigations.mjs";
 import { familyArticle, familySources } from "./families.mjs";
+import { judicialSources, turaCourtArticle } from "./judicial-witnesses.mjs";
 import { marjArticle, marjSources } from "./marj-families.mjs";
 import { registerArticles, registerSources } from "./family-registers.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
@@ -31,6 +32,7 @@ export const sources = {
   ...schoolRollSources,
   ...registerSources,
   ...familySources,
+  ...judicialSources,
   ...marjSources,
   ...investigationSources,
   ...additionalSources,
@@ -263,6 +265,7 @@ export const articles = [
     summary: "كيف يبدأ التحقيق في المعاملات الزراعية والتبعية الإدارية من سجلّات مختلفة؟",
     topics: ["government", "land", "families"], era: "ottoman", evidence: "معاينة حولية وقراءة مرجع",
     aliases: ["سالنامة", "الأوقاف", "الأرض", "ولاية سورية", "المحاكم الشرعية"],
+    related: ["douma-tura-court"],
     paragraphs: [
       ["تحفظ قاعدة إسام فهرس أعداد من حوليات ولاية سورية. تتيح هذه القائمة البحث بحسب السنوات وتحديد العدد الذي يلزم فتحه عند فحص التبعية الإدارية. تعرض القائمة عناوين الأعداد وتواريخها ومعرّف المجموعة.", "ottoman", "قائمة السلسلة D02452"],
       ["يضع عدد ١٣١٨ هـ دوما ضمن أقضية سنجق شام شريف، ويحدد قصبتها مركزًا لقضائها في جدول القرى. تكشف الحولية مستوى التبعية في ذلك العدد، وتحتاج ملكية أي أرض إلى وثيقة تعامل أو وقف محددة.", "salname-1318", "ص ٧٣ وص ٣٨٤ المطبوعة"],
@@ -358,6 +361,7 @@ export const articles = [
   ...additionalArticles,
   ...investigationArticles,
   familyArticle,
+  turaCourtArticle,
   marjArticle,
   schoolRollArticle,
   ...registerArticles,
