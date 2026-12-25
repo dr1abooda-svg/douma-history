@@ -169,6 +169,14 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
 .comparison-note { padding: .7rem 0; margin-block: .65rem; }
 .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .comparison .document-copy { padding: 1rem; border: 1px solid var(--rule); }
+.memory-record { border-block-start: 1px solid var(--rule); padding-block: 1.1rem; }
+.memory-record h2 { font-size: 1.9rem; margin-block: .25rem .6rem; }
+.memory-record p { margin-block: .6rem; }
+.memory-image { margin-block: .6rem; }
+.memory-image img { width: 100%; height: auto; }
+.memory-image figcaption { margin-block-start: .35rem; font-size: .8rem; color: var(--muted); }
+.memory-pair { margin-block-end: 2.5rem; }
+.memory-pair > p { margin-block: .45rem 1rem; max-inline-size: 48rem; }
 
 @media (max-width: 50rem) {
   .hero-grid { grid-template-columns: 1fr; }

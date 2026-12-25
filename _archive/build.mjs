@@ -5,10 +5,11 @@ import { topics, eras, sources, articles, inquiries } from "./catalog.mjs";
 import { places, events } from "./places.mjs";
 import { articlePlaces, records } from "./records.mjs";
 import { comparisons, witnesses } from "./witnesses.mjs";
+import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٤";
+const release = "٥";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
 const manifest = new Map();
@@ -29,6 +30,7 @@ const nav = [
   ["map.html", "الخريطة"],
   ["timeline.html", "الخط الزمني"],
   ["documents.html", "الوثائق"],
+  ["memory.html", "الذاكرة"],
   [sourcePage, "المصادر"],
   [studyPage, "قيد التحقيق"],
 ];
@@ -136,7 +138,7 @@ save("index.html", "أرشيف دوما", "موسوعة عربية لتاريخ 
   </section>
   <section class="band"><div class="wrap section callout">
     <div><h2>من المكان إلى الزمن</h2><p>تتبّع مواضع الشواهد في الغوطة، أو ابدأ من الفترة التي تهمك.</p></div>
-    <div class="tags">${link("map.html", "استكشف الخريطة")}${link("timeline.html", "استكشف الخط الزمني")}</div>
+    <div class="tags">${link("map.html", "استكشف الخريطة")}${link("timeline.html", "استكشف الخط الزمني")}${link("memory.html", "تصفّح الذاكرة")}</div>
   </div></section>
 `);
 
@@ -188,6 +190,7 @@ for (const article of articles) {
       <section class="references"><h2>الإحالات</h2><ol>${references}</ol></section>
       <div class="tags">${article.topics.map(topic => link(`../archive.html?topic=${topic}`, topics[topic])).join("")}</div>
       <p class="result-count">${link(`../search.html?place=${articlePlaces[article.id][0]}`, "السجلات المرتبطة بالمكان")}</p>
+      ${memories.some(item => item.articles[0] === article.id) ? `<p class="tags">${memories.filter(item => item.articles[0] === article.id).map(item => link("../memory.html#" + item.id, item.title)).join("")}</p>` : ""}
     </article>
   </div>`, "archive.html");
 }
@@ -245,8 +248,9 @@ const eraOptions = Object.entries(eras).map(([id, label]) => `<option value="${i
 const dataModel = jsonText({ places, events: dating });
 const recordTypes = {
   article: "مقال", person: "شخصية", family: "أسرة", place: "مكان",
-  event: "حدث أو شاهد مؤرّخ", source: "مصدر", question: "قيد التحقيق",
+  event: "حدث أو شاهد مؤرّخ", source: "مصدر", question: "قيد التحقيق", memory: "ذاكرة مصوّرة أو شفوية",
 };
+const memoryTypes = { photo: "صورة", map: "خريطة", oral: "شهادة شفوية" };
 
 const searchRecords = [
   ...articles.map(article => ({
@@ -287,6 +291,15 @@ const searchRecords = [
     evidence: sources[witness.source].kind, eras: [], topics: [], places: [],
     keywords: [witness.date, witness.extract, witness.locator, sources[witness.source].author].filter(Boolean).join(" "),
   })),
+  ...memories.map(item => {
+    const cited = articles.filter(article => item.articles.includes(article.id));
+    return {
+      title: item.title, summary: item.description, path: "memory.html#" + item.id, type: "memory",
+      evidence: memoryTypes[item.type], eras: [...new Set(cited.map(article => article.era))],
+      topics: [...new Set(cited.flatMap(article => article.topics))], places: [item.place],
+      keywords: [item.date, item.credit, placeById[item.place].name, item.alt].filter(Boolean).join(" "),
+    };
+  }),
   ...inquiries.map(inquiry => ({
     title: inquiry.title, summary: inquiry.missing, path: studyPage + "#" + inquiry.id,
     type: "question", evidence: "قيد التحقيق", eras: [inquiry.era], topics: [inquiry.topic],
@@ -455,9 +468,66 @@ save("compare.html", "مقارنة الشواهد", "قارن مصدرين من 
   <script type="application/json" id="comparison-data">${jsonText(comparisons)}</script>
   <script defer src="assets/documents.js"></script>`, "documents.html");
 
+const memoryById = Object.fromEntries(memories.map(item => [item.id, item]));
+
+function memoryFigure(item) {
+  if (!item.file) return "";
+  return `<figure class="memory-image">
+    <img src="assets/${escape(item.file)}" alt="${escape(item.alt)}" width="${item.width}" height="${item.height}" loading="lazy">
+    <figcaption>${escape(item.credit)} · ${item.licenseUrl ? link(item.licenseUrl, item.license) : escape(item.license)}</figcaption>
+  </figure>`;
+}
+
+function memoryEntry(item) {
+  return `<article class="memory-record" id="${item.id}" data-memory-type="${item.type}" data-memory-place="${item.place}">
+    <div class="overline">${memoryTypes[item.type]} · ${escape(item.date)}</div>
+    <h2>${escape(item.title)}</h2>
+    ${memoryFigure(item)}
+    <p>${escape(item.description)}</p>
+    ${item.file ? "" : `<p class="entry-meta">${escape(item.credit)} · ${escape(item.license)}</p>`}
+    <div class="tags">${link(item.source, item.type === "oral" ? "اقرأ التفريغ" : "بطاقة الأصل")}
+      ${item.recording ? link(item.recording, "افتح التسجيل") : ""}
+      ${link(`map.html?place=${item.place}`, placeById[item.place].name + " على الخريطة")}
+      ${item.articles.map(id => link(articlePath({ id }), articles.find(article => article.id === id).title)).join("")}
+    </div>
+  </article>`;
+}
+
+save("memory.html", "الذاكرة المصوّرة والشفوية", "صور وخرائط وشهادات منشورة عن دوما والغوطة ودمشق مع معلومات النسبة والحقوق.",
+  cover("الذاكرة المصوّرة والشفوية", "صور وخرائط وشهادات عن دوما ومحيطها. تعرّف على تاريخ كل مادة وموضعها وافتح أصلها.") + `
+  <section class="wrap section top-tight">
+    <form id="memory-form" class="filters" hidden>
+      <label>نوع المادة<select name="type"><option value="">كل المواد</option>${Object.entries(memoryTypes).map(([type, label]) => `<option value="${type}">${label}</option>`).join("")}</select></label>
+      <label>المكان<select name="place"><option value="">كل الأماكن</option>${placeOptions}</select></label>
+      <button type="reset" class="plain">مسح المرشّحات</button>
+    </form>
+    <p id="memory-count" role="status" class="result-count"></p>
+    <p class="result-count">${link("memory-compare.html", "قارن الصور والخرائط")}</p>
+    <div class="document-list">${memories.map(memoryEntry).join("")}</div>
+  </section>
+  <script defer src="assets/memory.js"></script>`);
+
+save("memory-compare.html", "مقارنة الصور والخرائط", "شاهد مواد أرشيف دوما جنبًا إلى جنب واقرأ حدود المقارنة.",
+  cover("مقارنة الصور والخرائط", "توضح كل مجموعة ما يمكن قراءته من المشهدين وسبب اختلافهما.") + `
+  <section class="wrap section top-tight">
+  ${memoryPairs.map(pair => `<section class="memory-pair">
+    <h2>${escape(pair.title)}</h2><p>${escape(pair.note)}</p>
+    <div class="comparison">${pair.entries.map(id => {
+      const item = memoryById[id];
+      return `<article class="document-copy">
+        <h3>${link("memory.html#" + item.id, item.title)}</h3><p class="overline">${escape(item.date)}</p>
+        ${memoryFigure(item)}${link(item.source, "افتح المصدر")}
+      </article>`;
+    }).join("")}</div>
+    ${pair.extra ? `<p class="result-count">${link("memory.html#" + pair.extra, memoryById[pair.extra].title)}</p>` : ""}
+  </section>`).join("")}
+  </section>`, "memory.html");
+
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
-    <h2>الإصدار ${release} · مكتبة الوثائق وأدوات الباحث</h2>
+    <h2>الإصدار ${release} · الذاكرة المصوّرة والشفوية</h2>
+    <p>تتيح ${link("memory.html", "الذاكرة")} ${count(memories.length)} بطاقات للصور والخرائط والشهادات، مع مقارنة المشاهد وقراءة تفريغ الشهادة من الجهة الحافظة. تظهر حقوق كل مادة بجوارها.</p>
+    <h2>الإصدار ٤ · مكتبة الوثائق وأدوات الباحث</h2>
     <p>تتيح ${link("documents.html", "المكتبة")} قراءة ${count(witnesses.length)} شواهد ومقارنتها ونسخ إحالاتها العلمية. تشمل المقارنات مواضع الاستدلال على الريّ والنقل والحدود وتحول العمران.</p>
     <h2>الإصدار ٣ · البحث وربط السجلات</h2>
     <p>يشمل ${link("search.html", "البحث المتقدّم")} ${count(searchRecords.length)} سجلًا مع مرشّحات المكان والحقبة والموضوع والتوثيق. أضيفت ${count(records.length)} ${link("records.html", "بطاقات أسماء وأسر")} ترتبط بالشواهد والمقالات والأماكن.</p>
@@ -501,6 +571,15 @@ for (const witness of witnesses) {
 }
 for (const pair of comparisons) {
   if (!witnessById[pair.left] || !witnessById[pair.right] || pair.left === pair.right) throw new Error(pair.id);
+}
+for (const item of memories) {
+  if (!placeById[item.place] || !memoryTypes[item.type] || item.articles.some(id => !articles.some(article => article.id === id))) {
+    throw new Error(item.id);
+  }
+  if (item.file) await readFile(resolve(root, "assets", item.file));
+}
+for (const pair of memoryPairs) {
+  if ([...pair.entries, ...(pair.extra ? [pair.extra] : [])].some(id => !memoryById[id])) throw new Error(pair.title);
 }
 
 manifest.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

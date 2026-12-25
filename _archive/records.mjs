@@ -41,6 +41,13 @@ export const records = [
     era: "ottoman", topics: ["families"], places: ["douma", "damascus"], evidence: "عن مرجع",
     relations: [{ label: "عبد القادر بدران بن أحمد بن مصطفى", path: "records.html#badran", source: "bada", locator: "ص ٥٣، حاشية ٥٩" }],
   },
+  {
+    id: "said-al-as", type: "person", title: "سعيد العاص",
+    aliases: ["سعيد العاص", "الثورة السورية الكبرى"],
+    summary: "ترد صلته بدوما في ترجمته، ضمن انتقاله بين الغوطة ودمشق في فترة الثورة السورية الكبرى.",
+    era: "mandate", topics: ["government", "memory"], places: ["douma", "damascus"], evidence: "عن مرجع",
+    relations: [{ label: "ورود دوما والغوطة في مساره", path: "articles/revolt-and-ghouta.html", source: "alas", locator: "فقرة الثورة السورية الكبرى" }],
+  },
 ];
 
 export const articlePlaces = {
@@ -53,4 +60,6 @@ export const articlePlaces = {
   work: ["douma"],
   institutions: ["douma"],
   change: ["douma"],
+  "place-in-chronicles": ["douma", "harasta", "damascus"],
+  "revolt-and-ghouta": ["douma", "damascus"],
 };
