@@ -2,10 +2,11 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { topics, eras, sources, articles, inquiries } from "./catalog.mjs";
+import { places, events } from "./places.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١";
+const release = "٢";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
 const manifest = new Map();
@@ -22,6 +23,8 @@ const link = (href, label, attributes = "") =>
 const nav = [
   ["", "الرئيسية"],
   ["archive.html", "الموسوعة"],
+  ["map.html", "الخريطة"],
+  ["timeline.html", "الخط الزمني"],
   [sourcePage, "المصادر"],
   [studyPage, "قيد التحقيق"],
 ];
@@ -127,6 +130,10 @@ save("index.html", "أرشيف دوما", "موسوعة عربية لتاريخ 
     <div><h2>قيد التحقيق</h2><p>أسئلة عن أقدم ذكر لدوما وأوقافها وترامها. لكل سؤال شاهد متاح أو مسار يوضح ما يلزم للبت فيه.</p></div>
     ${link(studyPage, "استعرض الأسئلة")}
   </section>
+  <section class="band"><div class="wrap section callout">
+    <div><h2>من المكان إلى الزمن</h2><p>تتبّع مواضع الشواهد في الغوطة، أو ابدأ من الفترة التي تهمك.</p></div>
+    <div class="tags">${link("map.html", "استكشف الخريطة")}${link("timeline.html", "استكشف الخط الزمني")}</div>
+  </div></section>
 `);
 
 const archiveData = articles.map(article => ({
@@ -220,9 +227,90 @@ save("about.html", "عن الأرشيف", "نطاق الأرشيف ومنهج ا
     <p>استقبال المساهمات مغلق حاليًا. يتطلب فتحه خدمة مجانية تتيح تسجيل الدخول بحساب GitHub ومراجعة الوثائق في مساحة خاصة قبل عرضها.</p>
   </div></div>`);
 
+const dating = [...events].sort((left, right) => left.from - right.from || left.id.localeCompare(right.id));
+const placeById = Object.fromEntries(places.map(place => [place.id, place]));
+const eventById = Object.fromEntries(events.map(event => [event.id, event]));
+const eventOptions = dating.map(event => `<option value="${event.id}">${escape(event.title)}</option>`).join("");
+const placeOptions = places.map(place => `<option value="${place.id}">${escape(place.name)}</option>`).join("");
+const topicOptions = Object.entries(topics).map(([id, label]) => `<option value="${id}">${escape(label)}</option>`).join("");
+const eraOptions = Object.entries(eras).map(([id, label]) => `<option value="${id}">${escape(label)}</option>`).join("");
+const dataModel = jsonText({ places, events: dating });
+
+save("map.html", "خريطة دوما والغوطة", "استكشف مواضع دوما والغوطة والأحداث المرتبطة بها.", cover("خريطة دوما والغوطة", "مواضع مرتبطة بالشواهد التاريخية. الطرق والأنهار في الخريطة الأساسية من بيانات حديثة.") + `
+  <section class="wrap section top-tight">
+    <form id="map-options" class="filters" hidden>
+      <label>اسم المكان<input name="placeSearch" type="search" placeholder="دوما، دومة، مسرابا"></label>
+      <label>المكان<select name="place"><option value="">جميع الأماكن</option>${placeOptions}</select></label>
+      <label>الحدث<select name="event"><option value="">جميع الأحداث</option>${eventOptions}</select></label>
+    </form>
+    <p id="place-search-status" role="status" hidden></p>
+    <div class="map-layout">
+      <div id="map-visual" hidden>
+        <div class="map-toolbar" aria-label="التحريك والتكبير">
+          <button type="button" data-map-command="in" aria-label="تكبير الخريطة">+</button>
+          <button type="button" data-map-command="out" aria-label="تصغير الخريطة">−</button>
+          <button type="button" data-map-command="west" aria-label="التحريك غربًا">←</button>
+          <button type="button" data-map-command="east" aria-label="التحريك شرقًا">→</button>
+          <button type="button" data-map-command="north" aria-label="التحريك شمالًا">↑</button>
+          <button type="button" data-map-command="south" aria-label="التحريك جنوبًا">↓</button>
+          <button type="button" data-map-command="reset">عرض كامل</button>
+        </div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="map-canvas" aria-hidden="true"></canvas>
+          <div id="map-markers" class="map-markers" aria-label="علامات الأماكن"></div>
+        </div>
+        <p class="map-notes">● مركز المكان الحالي. ◌ موضع تاريخي تقريبي. تتاح الأحداث التي جُهل موضعها في الخط الزمني.</p>
+        <p class="map-notes">${link("https://www.openstreetmap.org/copyright", "© مساهمو OpenStreetMap")} ·
+          ${link("https://www.geonames.org/", "مواضع GeoNames")} · ${link("assets/map-data.js", "بيانات الخريطة الأساسية")}</p>
+      </div>
+      <aside id="map-detail" class="map-detail" aria-label="تفاصيل الموضع أو الحدث">
+        <h2>الأماكن والأحداث</h2>
+        <p>اختر مكانًا لقراءة الأحداث المرتبطة به، أو افتح حدثًا من ${link("timeline.html", "الخط الزمني")}.</p>
+      </aside>
+    </div>
+    <h2 class="place-heading">قائمة الأماكن</h2>
+    <div class="entries" id="place-list">${places.map(place => `<article class="entry" data-place-row="${place.id}" id="place-${place.id}">
+      <h3>${link("map.html?place=" + place.id + "#place-" + place.id, place.name, ` data-map-place="${place.id}"`)}</h3>
+      <p>${escape(place.about)}</p>
+      <p class="entry-meta">${link(articlePath({ id: place.article }), "اقرأ المقال")} · ${link("https://www.geonames.org/" + place.geonames, "مرجع الموقع الحديث")}</p>
+    </article>`).join("")}</div>
+  </section>
+  <script type="application/json" id="explore-data">${dataModel}</script>
+  <script defer src="assets/map-data.js"></script>
+  <script defer src="assets/explore.js"></script>`);
+
+save("timeline.html", "الخط الزمني لدوما", "تصفّح شواهد دوما بحسب الحقبة والمكان، مع تواريخ واضحة للمصدر والواقعة.",
+  cover("الخط الزمني", "تتّبع الشواهد والأحداث المؤرّخة وافتح مصادرها ومواضعها عندما أمكن تحديدها.") + `
+  <section class="wrap section top-tight">
+    <form id="timeline-options" class="filters" hidden>
+      <label>الحقبة<select name="era"><option value="">كل الحقب</option>${eraOptions}</select></label>
+      <label>الموضوع<select name="topic"><option value="">كل الموضوعات</option>${topicOptions}</select></label>
+      <label>المكان<select name="place"><option value="">كل الأماكن</option>${placeOptions}<option value="unknown">موضع غير محدّد</option></select></label>
+      <label>من سنة<input name="from" inputmode="numeric" placeholder="مثال ١٩٣٠"></label>
+      <label>إلى سنة<input name="to" inputmode="numeric" placeholder="مثال ١٩٥٠"></label>
+      <button type="submit">تصفية</button><button class="plain" type="reset">مسح المرشّحات</button>
+    </form>
+    <p id="time-count" class="result-count" role="status">${count(events.length)} أحداث وشواهد</p>
+    <p id="time-empty" hidden>لم تظهر شواهد بهذه المرشّحات. يمكنك توسيع المدة أو مراجعة ${link(studyPage, "قيد التحقيق")}.</p>
+    <div class="timeline">${dating.map(event => `<article class="time-event" id="${event.id}" data-time-event>
+      <div class="time-date"><strong>${escape(event.date)}</strong><span>${escape(eras[event.era])}</span></div>
+      <div class="time-body">
+        <h2>${link("timeline.html#" + event.id, event.title)}</h2>
+        <p>${escape(event.description)}</p>
+        <p class="entry-meta">دقة الموضع ${escape(event.precision)}${event.places.length ? ` · ${event.places.map(id => escape(placeById[id].name)).join("، ")}` : ""}</p>
+        <div class="tags">${link(sourceLink(event.source), "افتح الشاهد")}${link(articlePath({ id: event.article }), "اقرأ المقال")}${event.places.length ? link("map.html?event=" + event.id, "على الخريطة") : ""}</div>
+      </div>
+    </article>`).join("")}</div>
+    <p class="result-count">تظهر الأسئلة التي تحتاج تاريخًا أو موقعًا أوضح في ${link(studyPage, "قيد التحقيق")}. تتقاطع بعض الشواهد مع أكثر من سنة.</p>
+  </section>
+  <script type="application/json" id="explore-data">${dataModel}</script>
+  <script defer src="assets/explore.js"></script>`);
+
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
-    <h2>الإصدار ${release} · الموسوعة وقاعدة المصادر</h2>
+    <h2>الإصدار ${release} · الخريطة والخط الزمني</h2>
+    <p>تربط ${link("map.html", "الخريطة")} ${count(places.length)} أماكن بـ${count(events.length)} شواهد وأحداث في ${link("timeline.html", "الخط الزمني")}. تظهر الأحداث التقريبية بعلامات مميزة، ويقود كل سجل إلى مرجعه.</p>
+    <h2>الإصدار ١ · الموسوعة وقاعدة المصادر</h2>
     <p>يشمل ${count(articles.length)} مقالات و${count(Object.keys(sources).length)} بطاقة مصدر و${count(inquiries.length)} أسئلة مفتوحة. يتضمن فهرسًا للحقب والموضوعات، ومسارًا من الفقرة إلى موضع الشاهد.</p>
     <p>يتواصل فحص سجلات العهدين المملوكي والعثماني، ووثائق النقل والإحصاء، والشواهد الأقدم على الاستيطان. تعرّف على ما يحتاج إلى دليل إضافي في ${link(studyPage, "قيد التحقيق")}.</p>
   </article></div>`);
@@ -244,6 +332,11 @@ for (const source of Object.values(sources)) {
 }
 for (const question of inquiries) {
   if (!eras[question.era] || !topics[question.topic] || question.sources.some(id => !sources[id])) throw new Error(question.id);
+}
+for (const event of Object.values(eventById)) {
+  if (!sources[event.source] || !eras[event.era] || !topics[event.topic]
+      || event.from > event.to || event.places.some(id => !placeById[id])
+      || !articles.some(article => article.id === event.article)) throw new Error(event.id);
 }
 
 manifest.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
