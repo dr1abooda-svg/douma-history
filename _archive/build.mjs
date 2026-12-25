@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١٢";
+const release = "١٣";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v12">الإصدار ${release} · أسماء من سجلات المحكمة والمدارس</h2>
+    <h2 id="v13">الإصدار ${release} · قيدَا قرابة وفهرس رشدية دوما الكامل</h2>
+    <p>يكتمل فهرس ${link("articles/ottoman-school-1912.html#passage-4", "طلاب رشدية دوما لعام ١٩١٢")} بخمسة وعشرين موضعًا. وتضاف أسماء من ${link("articles/douma-qada-schools-1895.html#passage-6", "كشف ابتدائية التل لسنة ١٨٩٥")}، مع ${link("articles/douma-family-registers.html#passage-29", "قيدَي محكمة دمشق في تل الكردي وحرستا")} وفيهما شواهد على الأبوة والوصاية.</p>
+    <h2 id="v12">الإصدار ١٢ · أسماء من سجلات المحكمة والمدارس</h2>
     <p>تضيف هذه الدفعة ${link("articles/douma-family-registers.html#passage-23", "ثلاثة قيود من القرن السابع عشر تخصّ دوما")}، مع شاهد على أوقاف العمرية في نطاقها. وتفهرس ${link("articles/douma-qada-schools-1895.html", "أسماء من جدولي ابتدائيتي حرستا وعربين")} في قضاء دوما سنة ١٨٩٥، مع موضع كل اسم وقراءة الأبوة كما وردت في كشف حرستا.</p>
     <h2 id="v11">الإصدار ١١ · عوائل دوما في التراجم وخزائن الكتب</h2>
     <p>تنشر هذه الدفعة ${link("articles/douma-families.html#passage-11", "قرابات وأسماء من معجم البلدان ويوميات ابن كنان وتراجم أهل دوما")}. وتضيف جدّ بدران لأمه أحمد النعساني، وعبد الغني بن إبراهيم الدرة، وثلاثة أجيال من آل عودة. وتعرض ${link("articles/douma-tahrir-1535.html#passage-5", "متابعة دفتر ١٥٣٥")} المواضع المضبوطة وإحالات الدفاتر الموازية.</p>
