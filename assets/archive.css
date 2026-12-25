@@ -145,6 +145,11 @@ nav a:hover, nav [aria-current] { border-color: var(--pine); }
 .time-body h2 a { text-decoration: none; }
 .time-body h2 a:hover { text-decoration: underline; }
 .time-body p, .time-body .tags { margin-block-end: .38rem; }
+.search-title { font-size: 1.5rem; margin-block: .25rem .55rem; }
+#advanced-suggestions { margin-block-start: 2.25rem; }
+.record-relations { padding-inline-start: 1.2rem; }
+.record-relations li { margin-block-end: .5rem; }
+.record-relations span { display: block; color: var(--muted); font-size: .84rem; }
 
 @media (max-width: 50rem) {
   .hero-grid { grid-template-columns: 1fr; }

@@ -67,6 +67,15 @@ export const sources = {
     url: "https://khzanah.com/books/23735/text/ar/134",
     note: "يسمّي النص موضعًا من قرى غوطة دمشق، ويذكر رجالًا نُسبوا إلى دومة. الإحالة إلى المادة المعجميّة.",
   },
+  bada: {
+    title: "ترجمة عبد القادر بدران في مجلة المجمع",
+    author: "مجمع اللغة العربية بدمشق",
+    reference: "مجلة مجمع اللغة العربية بدمشق، المجلد ٨٣، الجزء الأول، ص ٥٣، حاشية ٥٩",
+    kind: "دراسة تاريخية",
+    language: "العربية",
+    url: "https://arabacademy-sy.org/uploads/magazine/mag83/mag83-1.pdf#page=53",
+    note: "تذكر الحاشية اسمه ووالده وجده، ومولده في دوما، وحياته وآثاره في دمشق، وتحيل إلى مصادر التراجم.",
+  },
   ottoman: {
     title: "سالنامات ولاية سورية",
     original: "Suriye Vilayet Salnâmesi",

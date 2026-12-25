@@ -3,10 +3,11 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { topics, eras, sources, articles, inquiries } from "./catalog.mjs";
 import { places, events } from "./places.mjs";
+import { articlePlaces, records } from "./records.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٢";
+const release = "٣";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
 const manifest = new Map();
@@ -23,6 +24,7 @@ const link = (href, label, attributes = "") =>
 const nav = [
   ["", "الرئيسية"],
   ["archive.html", "الموسوعة"],
+  ["search.html", "البحث"],
   ["map.html", "الخريطة"],
   ["timeline.html", "الخط الزمني"],
   [sourcePage, "المصادر"],
@@ -107,7 +109,7 @@ save("index.html", "أرشيف دوما", "موسوعة عربية لتاريخ 
           <input name="q" id="home-query" type="search" placeholder="ابحث عن مكان أو موضوع أو مصدر">
           <button type="submit">بحث</button>
         </form>
-        <div class="hero-links">${link("archive.html", "تصفّح الموسوعة")} ${link(sourcePage, "افتح دليل المصادر")}</div>
+          <div class="hero-links">${link("search.html", "البحث المتقدّم")} ${link(sourcePage, "افتح دليل المصادر")}</div>
       </div>
       <figure class="hero-image">
         <img src="assets/damascus-aerial.jpg" alt="صورة جوية أرشيفية لمدينة دمشق والأراضي الزراعية المحيطة بها" width="1024" height="757" fetchpriority="high">
@@ -149,6 +151,7 @@ const archiveData = articles.map(article => ({
 save("archive.html", "الموسوعة", "تصفّح مدخل دوما ومقالات المدينة والحقب والموضوعات.",
   cover("الموسوعة", "مقالات عن دوما وما يتصل بتاريخها في الغوطة ودمشق.") + `
   <section class="wrap section top-tight">
+    <p class="result-count">${link("search.html", "ابحث أيضًا في الأشخاص والعائلات والأماكن والشواهد")}</p>
     <form class="filters" id="archive-filters" role="search" hidden>
       <label>ابحث في المقالات<input name="q" type="search" autocomplete="off" placeholder="مثلًا بساتين دوما"></label>
       <label>الموضوع<select name="topic"><option value="">كل الموضوعات</option>${Object.entries(topics).map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}</select></label>
@@ -182,6 +185,7 @@ for (const article of articles) {
         <sup>${link(`#ref-${index + 1}`, count(index + 1), ` aria-label="إحالة ${count(index + 1)}"`)}</sup></p>`).join("")}
       <section class="references"><h2>الإحالات</h2><ol>${references}</ol></section>
       <div class="tags">${article.topics.map(topic => link(`../archive.html?topic=${topic}`, topics[topic])).join("")}</div>
+      <p class="result-count">${link(`../search.html?place=${articlePlaces[article.id][0]}`, "السجلات المرتبطة بالمكان")}</p>
     </article>
   </div>`, "archive.html");
 }
@@ -235,6 +239,85 @@ const placeOptions = places.map(place => `<option value="${place.id}">${escape(p
 const topicOptions = Object.entries(topics).map(([id, label]) => `<option value="${id}">${escape(label)}</option>`).join("");
 const eraOptions = Object.entries(eras).map(([id, label]) => `<option value="${id}">${escape(label)}</option>`).join("");
 const dataModel = jsonText({ places, events: dating });
+const recordTypes = {
+  article: "مقال", person: "شخصية", family: "أسرة", place: "مكان",
+  event: "حدث أو شاهد مؤرّخ", source: "مصدر", question: "قيد التحقيق",
+};
+
+const searchRecords = [
+  ...articles.map(article => ({
+    title: article.title, summary: article.summary, path: articlePath(article), type: "article",
+    evidence: article.evidence, eras: [article.era], topics: article.topics, places: articlePlaces[article.id],
+    keywords: archiveData.find(indexed => indexed.id === article.id).text,
+  })),
+  ...records.map(record => ({
+    ...record, path: "records.html#" + record.id, eras: [record.era],
+    keywords: [...record.aliases, ...record.relations.map(relation => relation.label)].join(" "),
+  })),
+  ...places.map(place => {
+    const linked = dating.filter(event => event.places.includes(place.id));
+    return {
+      title: place.name, summary: place.about, path: "map.html?place=" + place.id, type: "place",
+      evidence: "مرجع الموقع الحديث", eras: [...new Set(linked.map(event => event.era))],
+      topics: [...new Set(linked.map(event => event.topic))], places: [place.id], keywords: place.aliases.join(" "),
+    };
+  }),
+  ...dating.map(event => ({
+    title: event.title, summary: event.description, path: "timeline.html#" + event.id, type: "event",
+    evidence: articles.find(article => article.id === event.article).evidence,
+    eras: [event.era], topics: [event.topic], places: event.places,
+    keywords: [event.date, sources[event.source].title, ...event.places.map(id => placeById[id].name)].join(" "),
+  })),
+  ...Object.entries(sources).map(([id, source]) => {
+    const cited = articles.filter(article => article.paragraphs.some(([, citation]) => citation === id));
+    return {
+      title: source.title, summary: source.note, path: sourceLink(id), type: "source",
+      evidence: source.kind, eras: [...new Set(cited.map(article => article.era))],
+      topics: [...new Set(cited.flatMap(article => article.topics))],
+      places: [...new Set(cited.flatMap(article => articlePlaces[article.id]))],
+      keywords: [source.author, source.reference, source.original, ...cited.map(article => article.title)].filter(Boolean).join(" "),
+    };
+  }),
+  ...inquiries.map(inquiry => ({
+    title: inquiry.title, summary: inquiry.missing, path: studyPage + "#" + inquiry.id,
+    type: "question", evidence: "قيد التحقيق", eras: [inquiry.era], topics: [inquiry.topic],
+    places: ["douma"], keywords: inquiry.known,
+  })),
+];
+const evidenceOptions = [...new Set(searchRecords.map(item => item.evidence))].sort((a, b) => a.localeCompare(b, "ar"))
+  .map(value => `<option>${escape(value)}</option>`).join("");
+
+save("search.html", "البحث المتقدّم", "ابحث في المقالات والأشخاص والأسر والأماكن والأحداث والمصادر.",
+  cover("البحث المتقدّم", "ابحث بالكلمات أو ضيّق النتائج بحسب نوع السجل والحقبة أو المكان.") + `
+  <section class="wrap section top-tight">
+    <form id="advanced-form" class="filters" role="search" hidden>
+      <label>كلمة البحث<input name="q" type="search" autocomplete="off" placeholder="مثلًا بدران أو دُومة"></label>
+      <label>نوع السجل<select name="type"><option value="">كل الأنواع</option>${Object.entries(recordTypes).map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}</select></label>
+      <label>الحقبة<select name="era"><option value="">كل الحقب</option>${eraOptions}</select></label>
+      <label>الموضوع<select name="topic"><option value="">كل الموضوعات</option>${topicOptions}</select></label>
+      <label>المكان<select name="place"><option value="">كل الأماكن</option>${placeOptions}</select></label>
+      <label>التوثيق أو نوع المصدر<select name="evidence"><option value="">جميع الدرجات</option>${evidenceOptions}</select></label>
+      <button type="submit">بحث</button><button type="reset" class="plain">مسح المرشّحات</button>
+    </form>
+    <noscript><p>تعمل المرشّحات عند تفعيل JavaScript. وتبقى ${link("archive.html", "المقالات")} و${link("records.html", "بطاقات الأسماء")} و${link(sourcePage, "بطاقات المصادر")} متاحة للتصفّح.</p></noscript>
+    <p id="advanced-count" class="result-count" role="status"></p>
+    <div id="advanced-results" class="entries"></div>
+    <div id="advanced-suggestions" hidden><h2>اقتراحات مرتبطة بكلمات البحث</h2><div id="suggestion-results" class="entries"></div></div>
+  </section>
+  <script id="advanced-data" type="application/json">${jsonText({ items: searchRecords, types: recordTypes })}</script>
+  <script defer src="assets/advanced.js"></script>`);
+
+save("records.html", "الأشخاص والعائلات", "تراجم وسجلات عائلية ترتبط بمصادر تاريخ دوما.",
+  cover("الأشخاص والعائلات", "يفصح كل سجل عن صيغة الاسم في المصدر ودليل صلته بالأسرة أو المكان.") + `
+  <section class="wrap section top-tight">
+  ${records.map(record => `<article class="source-record" id="${record.id}">
+    <div><p class="overline">${recordTypes[record.type]} · ${eras[record.era]}</p><h2>${escape(record.title)}</h2>
+    <p class="entry-meta">${escape(record.evidence)}</p></div>
+    <div><p>${escape(record.summary)}</p><ul class="record-relations">
+      ${record.relations.map(relation => `<li>${link(relation.path, relation.label)}
+        <span>${link(sourceLink(relation.source), "الشاهد")} · ${escape(relation.locator)}</span></li>`).join("")}
+    </ul></div>
+  </article>`).join("")}</section>`);
 
 save("map.html", "خريطة دوما والغوطة", "استكشف مواضع دوما والغوطة والأحداث المرتبطة بها.", cover("خريطة دوما والغوطة", "مواضع مرتبطة بالشواهد التاريخية. الطرق والأنهار في الخريطة الأساسية من بيانات حديثة.") + `
   <section class="wrap section top-tight">
@@ -308,7 +391,9 @@ save("timeline.html", "الخط الزمني لدوما", "تصفّح شواهد
 
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
-    <h2>الإصدار ${release} · الخريطة والخط الزمني</h2>
+    <h2>الإصدار ${release} · البحث وربط السجلات</h2>
+    <p>يشمل ${link("search.html", "البحث المتقدّم")} ${count(searchRecords.length)} سجلًا مع مرشّحات المكان والحقبة والموضوع والتوثيق. أضيفت ${count(records.length)} ${link("records.html", "بطاقات أسماء وأسر")} ترتبط بالشواهد والمقالات والأماكن.</p>
+    <h2>الإصدار ٢ · الخريطة والخط الزمني</h2>
     <p>تربط ${link("map.html", "الخريطة")} ${count(places.length)} أماكن بـ${count(events.length)} شواهد وأحداث في ${link("timeline.html", "الخط الزمني")}. تظهر الأحداث التقريبية بعلامات مميزة، ويقود كل سجل إلى مرجعه.</p>
     <h2>الإصدار ١ · الموسوعة وقاعدة المصادر</h2>
     <p>يشمل ${count(articles.length)} مقالات و${count(Object.keys(sources).length)} بطاقة مصدر و${count(inquiries.length)} أسئلة مفتوحة. يتضمن فهرسًا للحقب والموضوعات، ومسارًا من الفقرة إلى موضع الشاهد.</p>
@@ -337,6 +422,10 @@ for (const event of Object.values(eventById)) {
   if (!sources[event.source] || !eras[event.era] || !topics[event.topic]
       || event.from > event.to || event.places.some(id => !placeById[id])
       || !articles.some(article => article.id === event.article)) throw new Error(event.id);
+}
+for (const record of records) {
+  if (!eras[record.era] || record.places.some(id => !placeById[id])
+      || record.relations.some(relation => !sources[relation.source])) throw new Error(record.id);
 }
 
 manifest.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
