@@ -2,6 +2,7 @@ import { familyRecords } from "./families.mjs";
 import { judicialRecords } from "./judicial-witnesses.mjs";
 import { marjRecords } from "./marj-families.mjs";
 import { ghoutaFamilyRecords } from "./ghouta-families.mjs";
+import { harastaMisrabaRecords } from "./harasta-misraba-families.mjs";
 import { registerRecords } from "./family-registers.mjs";
 import { schoolRollRecords } from "./school-rolls.mjs";
 
@@ -99,11 +100,13 @@ export const records = [
   ...judicialRecords,
   ...marjRecords,
   ...ghoutaFamilyRecords,
+  ...harastaMisrabaRecords,
   ...registerRecords,
   ...schoolRollRecords,
 ];
 
 export const articlePlaces = {
+  "harasta-misraba-families": ["harasta", "misraba", "damascus", "douma"],
   "ghouta-family-histories": ["douma", "damascus", "harasta", "misraba", "adra"],
   "ghouta-waqf-jerusalem": ["damascus"],
   "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],

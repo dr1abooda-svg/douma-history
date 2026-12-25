@@ -121,7 +121,7 @@ export const ghoutaFamilyArticle = {
   era: "mamluk", topics: ["families", "land", "institutions"], evidence: "نصوص مطبوعة وأخبار أسر وروايات لقاء",
   connection: "regional",
   aliases: ["زملكا", "زملكان", "البطناوي", "كفر بطنا", "أبو عمر المقدسي", "آل قدامة", "ابن الزملكاني", "الذهبي", "آل النميري", "ابن الجمال", "ضرب الحوطة", "دومة", "مسرابا"],
-  related: ["douma", "douma-families", "douma-family-registers", "douma-tura-court", "ghouta-waqf-jerusalem"],
+  related: ["douma", "douma-families", "douma-family-registers", "douma-tura-court", "ghouta-waqf-jerusalem", "harasta-misraba-families"],
   paragraphs: [
     ["يضع ابن طولون دوما شرقي حرستا ويذكر شربها من تورا وخروج جماعة من المحدّثين والعلماء منها. يشير في هذا الموضع إلى «الدومي المشهور» من غير اسم صريح. تعيّن الصفحة دومة الغوطة، وتبقى نسبة ذلك الوصف إلى راوٍ بعينه بحاجة إلى قرينة إضافية.", "tulun-hawta-ghouta", "ص ١٥٧، مادة دُومة، الصورة ٦١", "direct"],
     ["ينقل ياقوت في ثبت مؤلّفات ابن عساكر خبر جزء عن حديث دومة ومسرابا والقصر، وجزء آخر عن جماعة من أهل حرستا. تثبت الإحالة وجود عنوان مستقل جمع الرواية عن هذه المواضع. وتعيين أسماء رجاله يحتاج إلى العثور على نسخه أو نصوص منقولة عنه.", "yaqut-asakir-douma-catalogue", "ج ١٣، ص ٨١، أول الصفحة", "linked"],

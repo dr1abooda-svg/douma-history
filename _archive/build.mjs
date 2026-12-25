@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٢٣";
+const release = "٢٤";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v23">الإصدار ${release} · أُسر زملكا وكفر بطنا في تراجم الغوطة</h2>
+    <h2 id="v24">الإصدار ${release} · عوائل حرستا ومسرابا</h2>
+    <p>تضيف الدفعة ${link("articles/harasta-misraba-families.html", "اثنتي عشرة بطاقة من تراجم حرستا ومسرابا")}، منها الأسرة الأشجعية في خبر سماع سنة ٣٣٨ هـ، وفرع ابن الحرستاني في قضاء دمشق وخطابتها، وزينب بنت محمد، وأبو الحسن أحمد المسرابي بصيغتي اسمه. ويبيّن ملف ${link("articles/douma-tura-court.html#passage-2", "محضر قسمة مياه تورا")} الصلة الموثّقة بين دومة وحرستا ومسرابا.</p>
+    <h2 id="v23">الإصدار ٢٣ · أُسر زملكا وكفر بطنا في تراجم الغوطة</h2>
     <p>تضيف الدفعة ${link("articles/ghouta-family-histories.html", "إحدى عشرة بطاقة أسرية من زملكا وكفر بطنا")}، بينها ذرية حفص الأزدي، وابن خطيب زملكا، وفرع الذهبي من جهة صالحة، وآل النميري وابن الجمال. وتثبت موضع وصف دوما وأوقاف الغوطة في طبعة «ضرب الحوطة»، وتعيّن إحالة ياقوت إلى جزء حديث دومة ومسرابا والقصر.</p>
     <h2 id="v22">الإصدار ٢٢ · عائلات الغوطة في قيود الوقف وأسماء من دوما</h2>
     <p>تضيف الدفعة ${link("articles/ghouta-waqf-jerusalem.html", "أسماء في أوقاف الغوطة ودمشق من سجلَّي القدس ٥٦ و١٣٤")}، ومنها عروس بنت هارون بن عبد العزيز وورثة مروان في حمورية وابن الأقرع في عين ترما. وتضيف ثلاث قراءات اسمية من ${link("articles/douma-tahrir-1535.html#passage-5", "دفتر تحرير دوما لعام ١٥٣٥")}.</p>

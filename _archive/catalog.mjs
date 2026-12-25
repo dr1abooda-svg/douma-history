@@ -4,6 +4,7 @@ import { familyArticle, familySources } from "./families.mjs";
 import { judicialSources, turaCourtArticle } from "./judicial-witnesses.mjs";
 import { marjArticle, marjSources } from "./marj-families.mjs";
 import { ghoutaFamilyArticle, ghoutaFamilySources } from "./ghouta-families.mjs";
+import { harastaMisrabaArticle, harastaMisrabaSources } from "./harasta-misraba-families.mjs";
 import { registerArticles, registerSources } from "./family-registers.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
 
@@ -36,6 +37,7 @@ export const sources = {
   ...judicialSources,
   ...marjSources,
   ...ghoutaFamilySources,
+  ...harastaMisrabaSources,
   ...investigationSources,
   ...additionalSources,
   encyclopedia: {
@@ -368,6 +370,7 @@ export const articles = [
   turaCourtArticle,
   marjArticle,
   ghoutaFamilyArticle,
+  harastaMisrabaArticle,
   schoolRollArticle,
   ...registerArticles,
 ];
@@ -378,7 +381,7 @@ export const inquiries = [
   { id: "waqf", era: "mamluk", topic: "institutions", title: "هل تتوافر حجة وقف مملوكية تخص دوما؟", known: "ينقل قدح خبر نقش بوري في الجامع الكبير. ويثبت دفتر تحرير ١٥٣٥ قيد وقفَين عقاريين. وتسمّي مقابلة سنة ١٣١٦ هـ وقف كتاب في جامع الحنابلة وتؤرخ نسخته بسنة ٧٩٥ هـ. عُيّنت صورة خاتمة المخطوط الظاهري ٥٦٠٣ والنقل المطبوع للتقييد.", missing: "قراءة نقش ٥٣١ هـ من الأصل، والحصول على صورة أوضح لهوامش خاتمة المخطوط ٥٦٠٣، والعثور على نسخة دوما المقابَل عليها أو حجة تعيّن تاريخ إنشاء الوقف واسم الواقف الكامل.", sources: ["zakariya-reading", "tahrir-401-douma", "tawwabin-waqf-douma", "tawwabin-zahiriyya-5603-plates", "damascus-waqf-registers-602-656"], article: "douma-tawwabin-waqf" },
   { id: "registers", era: "ottoman", topic: "families", title: "أي سجلات تسمّي سكان قصبة دوما؟", known: "نُشرت اثنتا عشرة قراءة اسمية من دفتر التحرير ٤٠١ عام ١٥٣٥، منها خمس مع الأبوة. وتحدّد ثلاث إحالات إلى سجلات محكمة دمشق معاملات تخصّ دوما في القرن السابع عشر. وتسمّي صورة قيد ٦٤٣/١١٧ أربعة رجال من دوما سنة ١٨٧٣. وتسمّي سالنامات ١٣٠٤–١٣١٠ هـ موظفي النفوس. يعرض جدول ١٣٠٤–١٣٠٥ إجمالي القضاء، بينما يفرد كشف ١٩١٨ القصبة بالعدّ.", missing: "العثور على صور القيود الثلاثة من القرن السابع عشر وأسماء ورثة عثمان بلوكباشي، ومقابلة الأسماء الباقية في دفتر التحرير، وتعيين ورقة دوما في دفاتر التحرير الأخرى ودفتر نفوس القصبة الاسمي.", sources: ["tahrir-401-facsimile", "tahrir-damascus-series", "douma-sijill-7-63", "douma-sijill-6-319", "douma-sijill-20-209", "sijill-643-douma", "salname-douma-population-1304", "salname-douma-offices-1306", "douma-nufus-1918", "marj-sultan-nufus"], article: "douma-family-registers" },
   { id: "ghouta-waqf-families", era: "ottoman", topic: "families", title: "أي أسماء تثبتها قيود أوقاف الغوطة؟", known: "يسمّي تحقيق سجل القدس ١٣٤ عروس بنت هارون بن عبد العزيز في وقف بستان النعامات، وورثة مروان في حدود حصة حمورية. ويذكر فهرس السجل ٥٦ ابن الأقرع في قيد إجارة يضم عين ترما وجوبر.", missing: "معاينة ورقة السجل ١٣٤ وصورة أصل الحجة في السجل ٥٦ لتدقيق صيغ الأسماء والحدود، والعثور على حجج تسمّي أفراد ورثة مروان وتبيّن صلة هذه الأسر بدوما إن وُجدت.", sources: ["ghouta-waqf-134-transcription", "ghouta-waqf-56-rabayia", "ghouta-waqf-hawsh"], article: "ghouta-waqf-jerusalem" },
-  { id: "douma-asakir-collection", era: "islamic", topic: "families", title: "أين وردت أسماء رواة دومة ومسرابا؟", known: "ينقل ياقوت عن القاسم ابن عساكر ذكر جزء لحديث دومة ومسرابا والقصر. ويذكر ابن طولون علماء دوما في وصفه للقرية، ويشير إلى «الدومي المشهور» من غير اسم.", missing: "العثور على نسخة الجزء أو نقول مسندة إليه لتعيين الرواة وأسماء آبائهم. ويحتاج تعيين من قصده ابن طولون إلى شاهد يسمّيه.", sources: ["yaqut-asakir-douma-catalogue", "tulun-hawta-ghouta"], article: "ghouta-family-histories" },
+  { id: "douma-asakir-collection", era: "islamic", topic: "families", title: "أين وردت أسماء رواة دومة ومسرابا؟", known: "ينقل ياقوت عن القاسم ابن عساكر ذكر جزء لحديث دومة ومسرابا والقصر، ويسمّي في معجم البلدان راويًا من مسرابا هو أحمد بن ضياء، ويقال أحمد بن زياد. ويشير ابن طولون إلى «الدومي المشهور» من غير اسم.", missing: "العثور على نسخة الجزء أو نقول مسندة إليه لتعيين من ورد فيه باسمه واسم أبيه. ويحتاج تعيين من قصده ابن طولون إلى شاهد يسمّيه.", sources: ["yaqut-asakir-douma-catalogue", "yaqut-misraba-ahmad", "tulun-hawta-ghouta"], article: "harasta-misraba-families" },
   { id: "family-lineages", era: "ottoman", topic: "families", title: "كيف نربط الفروع المتشابهة الأسماء في دوما؟", known: "تذكر الصورة الأوضح لقيد ١٨٧٣ محمد بن محمود الدرة، وأحمد بن عدنان عدس ومحمد بن محمد عدس. ويظهر عدنان بن محمد عدس في خبر تَعَلُّم ابن بدران. وظهر لقب الدرة كذلك في البلدية ومحكمة البداية والرشدية. كما ورد النعسان في خبر جدّ بدران لأمه وفي الرشدية والبلدية، وورد عزو الرحيباني مع محمود عام ١٩٢٥ وإبراهيم عام ١٩٤٤.", missing: "العثور على قيود نفوس أو تركات أو حجج وقف تصل فروع الدرة وعدس والنعسان، وعلى نص يعيّن صلة محمود وإبراهيم عزو الرحيباني بفرع الخطيب إن وُجدت.", sources: ["sijill-643-douma", "adas-badran-teacher", "salname-douma-offices-1306", "ottoman-exam-1912", "badran-durra-books", "badran-naasan-preface", "douma-municipality-1332", "douma-ruhaybani-78"], article: "douma-family-registers" },
   { id: "tram", era: "mandate", topic: "trade", title: "متى بدأ تشغيل ترام دوما وأين كانت محطاته؟", known: "يذكر المرسوم ١٠٧٥ استلام مقطع حرستا–ممر طريق حمص في ٢٥ كانون الثاني ١٩٣٣ والإذن باستثماره في ٢٧ آذار. تظهر السكة ورمزها في خريطة ١٩٤١ عند عربين وحرستا ومدخل دوما. يورد التاريخ المحلي أسماء محطات تصل إلى ساحة الجامع.", missing: "إعلان خدمة أو جدول ركاب يعيّن أول تشغيل للخط كاملًا، ومخطط محطات يسمّي نقاط الوقوف داخل المدينة وعلى الطريق.", sources: ["tram-decree-1075", "map-douma", "tram-press", "local-city-history"], article: "railway-press" },
   { id: "counts", era: "modern", topic: "families", title: "ما حدود تعداد دوما في كل سنة؟", known: "تؤكد وثيقة التعداد الحكومية ص ١١ رقمَي مركز دوما ١٨١٬٩٣٤ والمنطقة ٤٣٣٬٧١٩ في ٢٠٠٤. ويظل رقم تجمع دوما ١١٠٬٨٩٣ من الجدول المفصل المعاد نشره. يورد تقرير التخطيط لمركز دوما ١٩١٬٠٦٠ للسنة نفسها.", missing: "الأصل الرسمي المفصّل حسب التجمع والأصول الإحصائية للسنتين ١٩٦٠ و١٩٩٤، وتعريف النطاق وطريقة الاحتساب في دراسة التخطيط لتفسير الفرق.", sources: ["census-cbs-2004", "census-transcription", "jica-diagnosis", "encyclopedia"], article: "population-units" },
