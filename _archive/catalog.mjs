@@ -11,6 +11,7 @@ import { registerArticles, registerSources } from "./family-registers.mjs";
 import { householdArticle, householdSources } from "./douma-households.mjs";
 import { rayyisWaqfArticle, rayyisWaqfSources } from "./douma-rayyis-waqf.mjs";
 import { doumaFamilyProfilesArticle, doumaFamilyProfileSources } from "./douma-family-profiles.mjs";
+import { teachingHouseholdArticle, teachingHouseholdSources } from "./douma-teaching-households.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
 
 export const topics = {
@@ -41,6 +42,7 @@ export const sources = {
   ...householdSources,
   ...rayyisWaqfSources,
   ...doumaFamilyProfileSources,
+  ...teachingHouseholdSources,
   ...familySources,
   ...baroudiSources,
   ...taghlebiSources,
@@ -388,6 +390,7 @@ export const articles = [
   householdArticle,
   rayyisWaqfArticle,
   doumaFamilyProfilesArticle,
+  teachingHouseholdArticle,
 ];
 
 export const inquiries = [

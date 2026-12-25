@@ -1585,11 +1585,13 @@ export const registerRecords = [
   {
     id: "ahmad-shami-bobus-household", type: "family", title: "أحمد بن صالح الشامي وفرع بوبس في دوما",
     aliases: ["آل الشامي", "أحمد صالح الشامي", "أحمد بن صالح الشامي", "آل بوبس", "يوسف بوبس", "محمد أديب الشامي", "مفتي دوما"],
-    summary: "تسرد الترجمة أحمد بن صالح بن محمد أديب بن يوسف بوبس الشامي الدومي. وتذكر مولد أحمد في دوما وتلقّيه العلم فيها وفي دمشق، ثم تدريسه وإفتاءه في دوما. وتبقى إقامة آبائه وتواريخها بحاجة إلى شواهد تخصهم.",
+    summary: "تسرد الترجمة أحمد بن صالح بن محمد أديب بن يوسف بوبس الشامي الدومي. وتذكر مولده في دوما وتدريسه وإفتاءه فيها. وتربط ترجمة ابنه صالح الفرع بآل بوبس في الميدان في دمشق وانتقال الجدّ إلى دوما، وتثبت مولد الابن فيها أيضًا.",
     era: "modern", topics: ["families", "institutions"], places: ["douma", "damascus"], connection: "direct", evidence: "عمود اسم في ترجمة مطبوعة",
     relations: [
       { label: "عمود الاسم في تتمة الأعلام", path: registerArticle + "#passage-47", source: "shami-tatimmat", locator: "ج ١، ص ٣٨، أول ترجمة أحمد صالح الشامي" },
       { label: "مولده ومجالس درسه وعمله في دوما", path: registerArticle + "#passage-47", source: "shami-douma-biography", locator: "فقرات ولادته ومجالس العلم ونشر العلم الشرعي" },
+      { label: "رواية انتقال الفرع من الميدان", path: "articles/douma-teaching-households.html#passage-2", source: "salih-shami-bobus-origin", locator: "فقرة اسمه ونسبه ومولده" },
+      { label: "صالح بن أحمد الشامي، مولده وأبوّته", path: "records.html#salih-ahmad-shami-douma", source: "salih-shami-douma-teacher", locator: "فقرة المولد والعمل" },
     ],
   },
   {

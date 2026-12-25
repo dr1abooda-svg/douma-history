@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣٥";
+const release = "٣٦";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v35">الإصدار ${release} · بدران وعلوش والساعور</h2>
+    <h2 id="v36">الإصدار ${release} · فرع بوبس وكتاتيب دوما</h2>
+    <p>يتتبّع الإصدار ${link("articles/douma-teaching-households.html", "أجيالًا من الشامي وعبد المجيد وأسماء معلّمين في كتاتيب دوما")}، ويقابل ذكر جامع عبيد في الصحافة بتعيين موضعه في مسرابا في توثيقين ميدانيين.</p>
+    <h2 id="v35">الإصدار ٣٥ · بدران وعلوش والساعور</h2>
     <p>يفصّل الإصدار ${link("articles/douma-family-profiles.html", "شواهد ثلاثة فروع عائلية في مدينة دوما")}، ويقابل صيغة نسب بدران ورواية مولده بالطبعات والإحالات المتاحة. ويوثّق أجيالًا من علوش، ويفرّق في قيود الساعور بين بلدية المدينة وقرية الجربا وشواهد الإقامة في دوما.</p>
     <h2 id="v34">الإصدار ٣٤ · وقف آل الريس والحمّام والمعاصر</h2>
     <p>يضيف الإصدار ${link("articles/douma-rayyis-waqf.html", "قيدَي وقف محمد بن محمد الريس وإجارة حمّام وقف الجامع الكبير")}، ويقابلهما مع شواهد محلية عن الحمّامين وجامع الريس. ويفهرس اسم صالحة بنت أحمد الخياط ومحمد بن عبد القادر في معاملات مديرا.</p>
