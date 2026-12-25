@@ -110,6 +110,7 @@ export const records = [
 ];
 
 export const articlePlaces = {
+  "abid-douma-court-records": ["douma", "damascus", "harasta", "arbin"],
   "harasta-misraba-families": ["harasta", "misraba", "damascus", "douma"],
   "ghouta-family-histories": ["douma", "damascus", "harasta", "misraba", "adra"],
   "ghouta-waqf-jerusalem": ["damascus"],
