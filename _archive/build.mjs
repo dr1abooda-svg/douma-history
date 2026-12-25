@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١٠";
+const release = "١١";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v10">الإصدار ${release} · قرابات موثّقة وأسماء في البلدية والنفوس</h2>
+    <h2 id="v11">الإصدار ${release} · عوائل دوما في التراجم وخزائن الكتب</h2>
+    <p>تنشر هذه الدفعة ${link("articles/douma-families.html#passage-11", "قرابات وأسماء من معجم البلدان ويوميات ابن كنان وتراجم أهل دوما")}. وتضيف جدّ بدران لأمه أحمد النعساني، وعبد الغني بن إبراهيم الدرة، وثلاثة أجيال من آل عودة. وتعرض ${link("articles/douma-tahrir-1535.html#passage-5", "متابعة دفتر ١٥٣٥")} المواضع المضبوطة وإحالات الدفاتر الموازية.</p>
+    <h2 id="v10">الإصدار ١٠ · قرابات موثّقة وأسماء في البلدية والنفوس</h2>
     <p>تضم ${link("records.html#families", "بطاقات العائلات والأسماء")} فرع بكري خيتي، وحمزة بن سليم الحنفي، وخليل بن صالح طه، وثلاثة أجيال في اسم حمزة الدومي. وتضيف ${link("articles/douma-family-registers.html#passage-12", "متابعة السجلات")} أسماء من محكمة الصلح والنفوس وبلدية دوما، ومن أوقاف الجامع الكبير والجربا، ومثالًا على قراءة دفتر النفوس في مرج السلطان.</p>
     <h2 id="v9">الإصدار ٩ · أسماء دوما في السجلات</h2>
     <p>تضيف هذه الدفعة ${link("articles/douma-tahrir-1535.html", "دفتر تحرير دوما لعام ١٥٣٥")} و${link("articles/douma-family-registers.html", "قيود المحكمة والنفوس والأوقاف")}. وتشمل صفحة محكمة دمشق التي تذكر الدرة عام ١٨٧٣، وثلاث حوليات لولاية سورية، وكشف قصبة دوما عام ١٩١٨، وقرارات تسمّي أفرادًا من عائلتَي حليمة وحافظ حلمي.</p>
