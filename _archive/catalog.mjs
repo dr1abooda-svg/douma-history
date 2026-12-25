@@ -9,6 +9,7 @@ import { ghoutaFamilyArticle, ghoutaFamilySources } from "./ghouta-families.mjs"
 import { harastaMisrabaArticle, harastaMisrabaSources } from "./harasta-misraba-families.mjs";
 import { registerArticles, registerSources } from "./family-registers.mjs";
 import { householdArticle, householdSources } from "./douma-households.mjs";
+import { rayyisWaqfArticle, rayyisWaqfSources } from "./douma-rayyis-waqf.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
 
 export const topics = {
@@ -37,6 +38,7 @@ export const sources = {
   ...schoolRollSources,
   ...registerSources,
   ...householdSources,
+  ...rayyisWaqfSources,
   ...familySources,
   ...baroudiSources,
   ...taghlebiSources,
@@ -382,6 +384,7 @@ export const articles = [
   schoolRollArticle,
   ...registerArticles,
   householdArticle,
+  rayyisWaqfArticle,
 ];
 
 export const inquiries = [
@@ -395,6 +398,7 @@ export const inquiries = [
   { id: "mardawi-household-and-commerce", era: "mamluk", topic: "families", title: "ماذا تذكر المصادر عن أهل سليمان المرداوي ومن ورد في دعاوى تجارة دمشق؟", known: "تسمّي ترجمة سليمان المرداوي أباه وجدّه، وتذكر انتقاله إلى دوما مع عياله. ويورد نقلٌ عن محكمة تجارة دمشق محمد بن عبده من قرية دوما في دعوى سنة ١٨٨٧، وإستير بنت شمعون طرفًا فيها ثم في معاملة أخرى مع يوسف فارحي.", missing: "العثور على شاهد يسمّي عيال سليمان، وصورة سجل التجارة لدعوى ١٨٨٧، ووثيقة تعيّن قرابة يوسف فارحي بماير بن روفائيل إن وُجدت.", sources: ["mardawi-douma-move", "mardawi-book-loans-3806", "douma-commerce-shamun-1887", "damascus-commerce-farhi-1891", "sijill-643-douma"], article: "douma-mardawi-commerce" },
   { id: "gilani-inheritance-and-midhat-family", era: "ottoman", topic: "families", title: "من تذكرهم عريضة إرث الجيلاني وترجمة قائمقام دوما؟", known: "تسمّي عريضة فوزية الجيلاني أباها فارسي أفندي وتذكر أراضي موروثة في قضاء دوما. وتذكر ترجمة أحمد مدحت زواجه في دوما ببدرية وولديهما هاجر وطارق، وتقابل الحوليات اسمه ووظيفته.", missing: "قراءة ملف عريضة فوزية لتعيين مواضع الأرض وأسماء الإخوة، والعثور على قيد زواج بدرية أو سجل نفوس يعيّن عائلتها وموضع مولد الولدين.", sources: ["gilani-inheritance-petition-1914", "sayyadi-jilani-adra", "midhat-gupgup-kayseri-family", "salname-douma-offices-1316"], article: "douma-gilani-midhat-households" },
   { id: "abid-waqf-holdings-douma", era: "ottoman", topic: "families", title: "أي عقارات في قضاء دوما وردت في أوقاف فرع أحمد عزت العابد؟", known: "تسمّي الدراسة بهيّة المرادي وسنيّة وعبد الرحمن ورفيقًا ومحمد علي في ملف أوقاف يشمل دوما ودمشق وبعلبك والحميدية. وتحدد بهيّة أمًّا للأربعة وزوجةً لأحمد عزت.", missing: "قراءة ملفات DH.SYS 94/5/65–66 وİ.EV 59/44/8 وقائمة العقارات لتعيين القرية والعقار وحصة كل فرد.", sources: ["abid-family-waqf-douma-1913", "abid-bahiyya-children-parents"], article: "abid-douma-court-records" },
+  { id: "rayyis-and-mosque-waqf", era: "ottoman", topic: "families", title: "من سمّتهم قيود الوقف والحمّام في دوما؟", known: "يذكر عرض السجل ٣٤٨ محمد بن محمد الريس ووقفه في دوما ودمشق، ويذكر عرض السجل ٣١٢ حمّامًا لوقف الجامع الكبير وعثمان آغا بن محمد آغا في إجارته.", missing: "صورة قيدَي السجل ٣٤٨ لتعيين أعيان الوقف ومستحقيه وصلتهم بفروع الريس، وصورة إجارة ١٨٢٨ لتحديد الحمّام وأسماء المتولّين ورسم لقب المستأجر.", sources: ["rayyis-waqf-sijill-348", "douma-bath-sijill-312", "rayyis-mosque-local-attribution", "local-city-history"], article: "douma-rayyis-waqf" },
   { id: "abid-property-and-tithe", era: "ottoman", topic: "families", title: "من أصحاب الأملاك وأطراف المعاملات في قرى قضاء دوما؟", known: "تسمّي إحالة سجل دمشق ١٢٩٦ مصطفى بك والي الموصل صاحب أملاك، ويرجّح تاريخ تعيين مصطفى يمني العابد أنه المقصود. ويسمّي نقل قضية البلالية مصطفى العلبي ومحمد علي دياب، ويذكر محل بابيلي وشركائه. عُيّنت إحالة القضية في دفتر القرارات ٩٤.", missing: "معاينة السجل ١٢٩٦، الورقة ٨٣، لإثبات اسم صاحب الأملاك وحصصه؛ ودفتر ٩٤، الورقة ١٠٣، لضبط إقامة أطراف البلالية وأي قرابة تذكرها الوثيقة.", sources: ["qada-douma-mustafa-property-1296", "mustafa-yumni-mosul-appointment", "bilaliyya-tithe-commerce-94", "damascus-commerce-register-types-igarashi"], article: "abid-douma-court-records" },
   { id: "tura-tram-mukhtars", era: "ottoman", topic: "land", title: "من مثّل دوما وحرستا وعربين في دعوى نهر تورا؟", known: "يسمّي المقتطف ميسون مدير شركة الترام ويذكر مختاري دوما وحرستا وعربيل بصفاتهم في نزاع على أعمال جسر عند مجرى تورا. الإحالة المطبوعة إلى السجل ١٢١، الورقة ١٥٠.", missing: "قراءة أصل الورقة لتحديد أسماء المختارين وموعد القيد ونوع الدفتر ونتيجة الدعوى، ومقابلة الأسماء بأي سالنامة أو سجل نفوس يسمّي المختارين.", sources: ["douma-tura-tram-commerce-121", "damascus-commerce-register-types-igarashi", "tura-deed-ibn-tulun"], article: "abid-douma-court-records" },
   { id: "tram", era: "mandate", topic: "trade", title: "متى بدأ تشغيل ترام دوما وأين كانت محطاته؟", known: "يذكر المرسوم ١٠٧٥ استلام مقطع حرستا–ممر طريق حمص في ٢٥ كانون الثاني ١٩٣٣ والإذن باستثماره في ٢٧ آذار. تظهر السكة ورمزها في خريطة ١٩٤١ عند عربين وحرستا ومدخل دوما. يورد التاريخ المحلي أسماء محطات تصل إلى ساحة الجامع.", missing: "إعلان خدمة أو جدول ركاب يعيّن أول تشغيل للخط كاملًا، ومخطط محطات يسمّي نقاط الوقوف داخل المدينة وعلى الطريق.", sources: ["tram-decree-1075", "map-douma", "tram-press", "local-city-history"], article: "railway-press" },

@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣٣";
+const release = "٣٤";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families", "douma-dar-alqasr-court", "douma-baroudi-families", "douma-taghlebi-families", "douma-mardawi-commerce", "abid-douma-court-records", "douma-gilani-midhat-households"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tura-court", "douma-marj-families", "douma-tahrir-1535", "douma-qada-schools-1895", "ghouta-waqf-jerusalem", "ghouta-family-histories", "harasta-misraba-families", "douma-dar-alqasr-court", "douma-baroudi-families", "douma-taghlebi-families", "douma-mardawi-commerce", "abid-douma-court-records", "douma-gilani-midhat-households", "douma-rayyis-waqf"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v33">الإصدار ${release} · إرث الجيلاني وأوقاف آل العابد وأُسرة قائمقام دوما</h2>
+    <h2 id="v34">الإصدار ${release} · وقف آل الريس والحمّام والمعاصر</h2>
+    <p>يضيف الإصدار ${link("articles/douma-rayyis-waqf.html", "قيدَي وقف محمد بن محمد الريس وإجارة حمّام وقف الجامع الكبير")}، ويقابلهما مع شواهد محلية عن الحمّامين وجامع الريس. ويفهرس اسم صالحة بنت أحمد الخياط ومحمد بن عبد القادر في معاملات مديرا.</p>
+    <h2 id="v33">الإصدار ٣٣ · إرث الجيلاني وأوقاف آل العابد وأُسرة قائمقام دوما</h2>
     <p>يضيف الإصدار ${link("articles/douma-gilani-midhat-households.html", "عريضة فوزية بنت فارسي الجيلاني وخبر زواج أحمد مدحت من بدرية في دوما")}، وأسماء الولدين هاجر وطارق، وإحالة إلى ملف نائب القضاء محمد أفندي. ويستكمل ${link("articles/abid-douma-court-records.html#passage-8", "توثيق فرع أحمد عزت العابد")} بذكر بهيّة المرادي وأولادها في مصادر الأوقاف.</p>
     <h2 id="v32">الإصدار ٣٢ · آل العابد وأسماء من محاكم قضاء دوما</h2>
     <p>تضيف الدفعة ${link("articles/abid-douma-court-records.html", "نسب فرع مصطفى يمني العابد وإحالة أملاك والي الموصل في قرى القضاء")}، وقيد أعشار البلالية بأسماء مصطفى العلبي ومحمد علي دياب ومحل بابيلي وشركائه. وتضيف ${link("articles/abid-douma-court-records.html#passage-7", "دعوى مختاري دوما وحرستا وعربيل بشأن نهر تورا")}. وتعيّن نوع ثلاثة من الدفاتر بالرجوع إلى فهرس سجلات التجارة.</p>
