@@ -1,5 +1,6 @@
 import { familyRecords } from "./families.mjs";
 import { registerRecords } from "./family-registers.mjs";
+import { schoolRollRecords } from "./school-rolls.mjs";
 
 export const records = [
   {
@@ -91,12 +92,14 @@ export const records = [
   },
   ...familyRecords,
   ...registerRecords,
+  ...schoolRollRecords,
 ];
 
 export const articlePlaces = {
   "douma-families": ["douma", "damascus", "adra", "tall-kurdi"],
   "douma-family-registers": ["douma", "damascus"],
   "douma-tahrir-1535": ["douma"],
+  "douma-qada-schools-1895": ["douma", "harasta", "arbin"],
   douma: ["douma", "damascus", "harasta"],
   name: ["douma"],
   orchards: ["douma", "damascus", "misraba", "adra"],

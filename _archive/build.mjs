@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "١١";
+const release = "١٢";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -195,7 +195,7 @@ for (const article of articles) {
   </li>`).join("");
   save(articlePath(article), article.title, article.summary, `
   <div class="wrap article-wrap">
-    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tahrir-1535"].includes(article.id)
+    ${link("../archive.html", "الموسوعة", ' class="breadcrumb"')}${["douma-families", "douma-family-registers", "douma-tahrir-1535", "douma-qada-schools-1895"].includes(article.id)
       ? `\n    ${link("../records.html#families", "فهرس العائلات والأسماء", ' class="breadcrumb"')}` : ""}
     <article class="reading">
       <header>
@@ -381,7 +381,7 @@ const recordSections = [
 save("records.html", "الأشخاص والعائلات والمؤسسات", "تراجم وسجلات عائلية ومؤسسية ترتبط بمصادر تاريخ دوما.",
   cover("الأشخاص والعائلات والمؤسسات", "توضح البطاقات سياق ورود الاسم، وما تسمّيه المصادر من قرابة أو صلة بالمكان.") + `
   <div class="wrap">
-  <p>${link("articles/douma-families.html", "تاريخ عوائل دوما")} · ${link("articles/douma-family-registers.html", "المحاكم والنفوس والأوقاف")} · ${link("articles/douma-tahrir-1535.html", "دفتر دوما ١٥٣٥")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
+  <p>${link("articles/douma-families.html", "تاريخ عوائل دوما")} · ${link("articles/douma-family-registers.html", "المحاكم والنفوس والأوقاف")} · ${link("articles/douma-qada-schools-1895.html", "جدولا حرستا وعربين")} · ${link("articles/douma-tahrir-1535.html", "دفتر دوما ١٥٣٥")} · ${link("search.html?topic=families", "ابحث باسم أسرة أو شخص")}</p>
   <div class="tags">${recordSections.map(section => link(`#${section.id}`, section.title)).join("")}</div>
   ${recordSections.map(section => `<section class="section" id="${section.id}"><h2>${section.title}</h2>
   ${records.filter(record => record.type === section.type).map(record => `<article class="source-record" id="${record.id}">
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v11">الإصدار ${release} · عوائل دوما في التراجم وخزائن الكتب</h2>
+    <h2 id="v12">الإصدار ${release} · أسماء من سجلات المحكمة والمدارس</h2>
+    <p>تضيف هذه الدفعة ${link("articles/douma-family-registers.html#passage-23", "ثلاثة قيود من القرن السابع عشر تخصّ دوما")}، مع شاهد على أوقاف العمرية في نطاقها. وتفهرس ${link("articles/douma-qada-schools-1895.html", "أسماء من جدولي ابتدائيتي حرستا وعربين")} في قضاء دوما سنة ١٨٩٥، مع موضع كل اسم وقراءة الأبوة كما وردت في كشف حرستا.</p>
+    <h2 id="v11">الإصدار ١١ · عوائل دوما في التراجم وخزائن الكتب</h2>
     <p>تنشر هذه الدفعة ${link("articles/douma-families.html#passage-11", "قرابات وأسماء من معجم البلدان ويوميات ابن كنان وتراجم أهل دوما")}. وتضيف جدّ بدران لأمه أحمد النعساني، وعبد الغني بن إبراهيم الدرة، وثلاثة أجيال من آل عودة. وتعرض ${link("articles/douma-tahrir-1535.html#passage-5", "متابعة دفتر ١٥٣٥")} المواضع المضبوطة وإحالات الدفاتر الموازية.</p>
     <h2 id="v10">الإصدار ١٠ · قرابات موثّقة وأسماء في البلدية والنفوس</h2>
     <p>تضم ${link("records.html#families", "بطاقات العائلات والأسماء")} فرع بكري خيتي، وحمزة بن سليم الحنفي، وخليل بن صالح طه، وثلاثة أجيال في اسم حمزة الدومي. وتضيف ${link("articles/douma-family-registers.html#passage-12", "متابعة السجلات")} أسماء من محكمة الصلح والنفوس وبلدية دوما، ومن أوقاف الجامع الكبير والجربا، ومثالًا على قراءة دفتر النفوس في مرج السلطان.</p>
