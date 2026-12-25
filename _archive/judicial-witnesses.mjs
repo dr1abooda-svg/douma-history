@@ -114,12 +114,15 @@ export const judicialRecords = [
   {
     id: "zahed-elci-douma", type: "family", title: "زاهد بن محمد نجيب بن موسى الإلچي",
     aliases: ["زاهد أفندي", "زاهد بن محمد نجيب", "زاهد الحسيني العمري", "زاهد الإلجي", "الچی زاده", "نائب قضاء دوما"],
-    summary: "يسمّي البيطار محمد نجيب أبًا لزاهد الإلچي وموسى جدًّا له، ويؤرّخ مباشرته نيابة قضاء دوما بأول جمادى الأولى سنة ١٣١٥ هـ. وتسمّيه حولية السنة نفسها «الچی زاده زاهد أفندي» في خانة النائب.",
+    summary: "يسمّي البيطار محمد نجيب أبًا لزاهد الإلچي وموسى جدًّا له، ويؤرّخ مباشرته نيابة دوما بأول جمادى الأولى سنة ١٣١٥ هـ. ويظهر نائبًا في حوليات ١٣١٥ و١٣١٦ و١٣١٧ هـ. ويذكر الطنطاوي جميلًا ابنًا له.",
     era: "ottoman", topics: ["families", "government"], places: ["douma", "damascus"], connection: "linked",
     evidence: "عمود اسم وولاية قضاء في ترجمة معاصرة",
     relations: [
       { label: "نسب زاهد وتاريخ مباشرته نيابة دوما", path: registerPath + "#passage-41", source: "zahed-elci-bitar", locator: "ج ٢، ص ٦٣٧ في الاسم وص ٦٣٩ في النيابة" },
       { label: "زاهد أفندي في خانة النائب", path: registerPath + "#passage-44", source: "salname-douma-offices-1315", locator: "ص ١٧٠ المطبوعة، الصورة ١٦٨، باب مأموري قضاء دوما" },
+      { label: "زاهد في حولية ١٣١٦ هـ", path: registerPath + "#passage-58", source: "salname-douma-offices-1316", locator: "ص ١٧٦، الصورة ١٧٧، مأمورو القضاء" },
+      { label: "زاهد في حولية ١٣١٧ هـ", path: registerPath + "#passage-59", source: "salname-douma-offices-1317", locator: "ص ١٧٩، الصورة ١٨١، مأمورو القضاء" },
+      { label: "صلة جميل بزاهد", path: registerPath + "#passage-65", source: "tantawi-jamil-elci-parentage", locator: "ج ٤، الصورة ٣٢٣، ذكر قضاة دوما" },
     ],
   },
   {

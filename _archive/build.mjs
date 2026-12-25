@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٢٧";
+const release = "٢٨";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v27">الإصدار ${release} · أسماء وحصص في قيد دار القصر</h2>
+    <h2 id="v28">الإصدار ${release} · أسر قضاة دوما وشواهد تعيينهم</h2>
+    <p>تفهرس الدفعة ${link("articles/douma-family-registers.html#passage-58", "نيابة زاهد الإلچي وإسماعيل غزّي زاده ورئاسة حسن الأسطواني للكتّاب")} من صور سالنامات ١٣١٦–١٣١٨ هـ. وتضيف ${link("articles/douma-family-registers.html#passage-63", "أسماء أسلاف عبد الفتاح الأسطواني وصلات عائلتَي الإلچي والملوحي بمحكمة دوما")} من التراجم والمذكرات والقرار المنشور.</p>
+    <h2 id="v27">الإصدار ٢٧ · أسماء وحصص في قيد دار القصر</h2>
     <p>تضيف الدفعة ${link("articles/douma-dar-alqasr-court.html#passage-5", "قراءة حصة النصف في دار القصر وذكر كنعان بك ورجب بك")}، وتفهرس صلة زواج مراد بك واسم شعبان بك في بيان الحدود. لكل قراءة موضع محدد في الصورة.</p>
     <h2 id="v26">الإصدار ٢٦ · دار القصر وأسماء الأسر المجاورة</h2>
     <p>تضيف الدفعة ${link("articles/douma-dar-alqasr-court.html", "صورة قيد دار القصر في قرية دوما وقراءته")}. وتفهرس عبد الله الملكي ومراد بك وأولاد عبد الرحمن وأولاد الحاج يوسف الخطاب، وتحدّد سطر كل اسم في الصورة المنشورة من سجل محكمة دمشق.</p>
