@@ -10,6 +10,7 @@ import { householdRecords } from "./douma-households.mjs";
 import { rayyisWaqfRecords } from "./douma-rayyis-waqf.mjs";
 import { doumaFamilyProfileRecords } from "./douma-family-profiles.mjs";
 import { teachingHouseholdRecords } from "./douma-teaching-households.mjs";
+import { hajjaAndFamilyNameRecords } from "./douma-hajja-and-family-names.mjs";
 import { schoolRollRecords } from "./school-rolls.mjs";
 
 export const records = [
@@ -96,6 +97,7 @@ export const records = [
       { label: "الصيغة الأطول للنسب في تحقيق العجمي", path: "articles/douma-family-profiles.html#passage-2", source: "badran-mukhtasarat-biography", locator: "ص ١٧، اسمه ونسبه" },
       { label: "إقامة الأسرة في دوما في معجم سركيس", path: "articles/douma-family-profiles.html#passage-3", source: "badran-sarkis-family", locator: "مادة عبد القادر بدران" },
       { label: "تاريخا وفاة أبيه وجدّه كما وردا في مقدمة الديوان", path: "articles/douma-family-profiles.html#passage-13", source: "badran-diwan-family", locator: "فقرة ولادته ونشأته" },
+      { label: "تعريف بدران بأبيه ولقب أسلافه", path: "articles/douma-family-profiles.html#passage-14", source: "badran-tahdhib-preface", locator: "ج ١، ص ٣، أول المقدمة" },
     ],
   },
   {
@@ -117,10 +119,12 @@ export const records = [
   ...rayyisWaqfRecords,
   ...doumaFamilyProfileRecords,
   ...teachingHouseholdRecords,
+  ...hajjaAndFamilyNameRecords,
   ...schoolRollRecords,
 ];
 
 export const articlePlaces = {
+  "douma-hajja-and-family-names": ["douma"],
   "douma-teaching-households": ["douma", "damascus", "misraba"],
   "douma-family-profiles": ["douma", "damascus"],
   "douma-rayyis-waqf": ["douma", "damascus"],
