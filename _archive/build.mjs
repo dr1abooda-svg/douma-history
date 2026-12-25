@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣٧";
+const release = "٣٨";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v37">الإصدار ${release} · الحجة والموهباني وأسماء من دوما</h2>
+    <h2 id="v38">الإصدار ${release} · أسر في سجلات المرج ودوما</h2>
+    <p>تضيف الدفعة ${link("articles/douma-marj-families.html#passage-14", "ابني طالب النحاس في قرية بلا وأسماء طاحونة المرج")}، وتستكمل ${link("articles/douma-family-registers.html#passage-68", "تراجم فرع الغزي")} قبل مطابقتها مع حولية قضاء دوما. وتعيّن ${link("articles/douma-rayyis-waqf.html#passage-7", "إحالتين جديدتين إلى حمّامات دوما وداريا")}.</p>
+    <h2 id="v37">الإصدار ٣٧ · الحجة والموهباني وأسماء من دوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-hajja-and-family-names.html", "شواهد الحجة والموهباني وخبيّة والبيسواني")}، وتقابل الأسماء الواردة في دوما بقراءة عريضة من حمص سنة ١٩٠١. وتبيّن مواضع الأسماء المختلفة في وثيقتَي الموهباني المؤرختين في ٢٠١٢ و٢٠١٧.</p>
     <p>وتتوسّع ${link("articles/douma-family-profiles.html#passage-14", "دراسة بدران وعلوش والساعور")} بمقدمة عبد القادر بدران، وشاهدين عن محمد مصطفى علوش، وتوثيق اسم جامع الساعور في المدينة.</p>
     <p>وتضمّ ${link("articles/douma-families.html#passage-21", "ترجمة ابن الزرّار الدومي الدمشقي")} و${link("articles/ghouta-waqf-jerusalem.html#passage-7", "شهادة نظارة ستّ الملوك")}، وتبيّن سبب إبقاء عقد زواج ورد فيه اسم دوما قيد المطابقة الجغرافية.</p>
