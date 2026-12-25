@@ -525,17 +525,23 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
-    <h2>الإصدار ${release} · الذاكرة المصوّرة والشفوية</h2>
+    <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
+    <h2 id="v5">الإصدار ${release} · الذاكرة المصوّرة والشفوية</h2>
     <p>تتيح ${link("memory.html", "الذاكرة")} ${count(memories.length)} بطاقات للصور والخرائط والشهادات، مع مقارنة المشاهد وقراءة تفريغ الشهادة من الجهة الحافظة. تظهر حقوق كل مادة بجوارها.</p>
-    <h2>الإصدار ٤ · مكتبة الوثائق وأدوات الباحث</h2>
+    <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/709ccfdecb9a41ab2f1bdb982afe0ff81b4182fb", "تغيير الإصدار في GitHub")}</p>
+    <h2 id="v4">الإصدار ٤ · مكتبة الوثائق وأدوات الباحث</h2>
     <p>تتيح ${link("documents.html", "المكتبة")} قراءة ${count(witnesses.length)} شواهد ومقارنتها ونسخ إحالاتها العلمية. تشمل المقارنات مواضع الاستدلال على الريّ والنقل والحدود وتحول العمران.</p>
-    <h2>الإصدار ٣ · البحث وربط السجلات</h2>
-    <p>يشمل ${link("search.html", "البحث المتقدّم")} ${count(searchRecords.length)} سجلًا مع مرشّحات المكان والحقبة والموضوع والتوثيق. أضيفت ${count(records.length)} ${link("records.html", "بطاقات أسماء وأسر")} ترتبط بالشواهد والمقالات والأماكن.</p>
-    <h2>الإصدار ٢ · الخريطة والخط الزمني</h2>
-    <p>تربط ${link("map.html", "الخريطة")} ${count(places.length)} أماكن بـ${count(events.length)} شواهد وأحداث في ${link("timeline.html", "الخط الزمني")}. تظهر الأحداث التقريبية بعلامات مميزة، ويقود كل سجل إلى مرجعه.</p>
-    <h2>الإصدار ١ · الموسوعة وقاعدة المصادر</h2>
-    <p>يشمل ${count(articles.length)} مقالات و${count(Object.keys(sources).length)} بطاقة مصدر و${count(inquiries.length)} أسئلة مفتوحة. يتضمن فهرسًا للحقب والموضوعات، ومسارًا من الفقرة إلى موضع الشاهد.</p>
+    <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/10173b880a663545de635433d70fe9a94bd8e7d9", "تغيير الإصدار في GitHub")}</p>
+    <h2 id="v3">الإصدار ٣ · البحث وربط السجلات</h2>
+    <p>أُطلق ${link("search.html", "البحث المتقدّم")} مع مرشّحات المكان والحقبة والموضوع والتوثيق، و${link("records.html", "بطاقات أسماء وأسر")} ترتبط بالشواهد والمقالات والأماكن.</p>
+    <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/72e59c546865efce7626a2d16dbb783a60d353e7", "تغيير الإصدار في GitHub")}</p>
+    <h2 id="v2">الإصدار ٢ · الخريطة والخط الزمني</h2>
+    <p>بدأت ${link("map.html", "الخريطة")} بخمسة أماكن، وبدأ ${link("timeline.html", "الخط الزمني")} بعشرة أحداث وشواهد. تظهر الأحداث التقريبية بعلامات مميزة، ويقود كل سجل إلى مرجعه.</p>
+    <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/37d21bebe5b4cd4f5461c6a28fbd4ce6619c8ad7", "تغيير الإصدار في GitHub")}</p>
+    <h2 id="v1">الإصدار ١ · الموسوعة وقاعدة المصادر</h2>
+    <p>بدأت الموسوعة بتسعة مقالات وثلاث عشرة بطاقة مصدر وستة أسئلة مفتوحة، مع فهرس للحقب والموضوعات ومسار من الفقرة إلى شاهدها.</p>
     <p>يتواصل فحص سجلات العهدين المملوكي والعثماني، ووثائق النقل والإحصاء، والشواهد الأقدم على الاستيطان. تعرّف على ما يحتاج إلى دليل إضافي في ${link(studyPage, "قيد التحقيق")}.</p>
+    <p>${link("https://github.com/dr1abooda-svg/douma-history/commit/820e7f5df91713edf4ce0ff4c267841ff2dc4114", "تغيير الإصدار في GitHub")}</p>
   </article></div>`);
 
 const identifiers = values => values.every(value => /^[a-z][a-z0-9-]*$/.test(value));
