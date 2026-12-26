@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٧٥";
+const release = "٧٦";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v75">الإصدار ${release} · معبكه ودلوان والحلاق وعليان في محاكم دوما</h2>
+    <h2 id="v76">الإصدار ${release} · النعسان في ساحة وعرب وشواهد دوما</h2>
+    <p>تفهرس الدفعة ${link("records.html#naasan-abd-razzaq-saha-arab-douma", "تركة عبد الرزاق النعسان ومواليد دوما")}، وتقابل ${link("articles/douma-family-registers.html#passage-102", "نسختَي إخطار التنفيذ")} و${link("records.html#naasan-muayyad-hussam-majd-douma", "أسماء ثلاثة في كشف شباط ٢٠١٣")} و${link("records.html#naasan-mahmud-douma-artouz-comparison", "اختلاف موضع اسم محمود بين دوما وعرطوز")}.</p>
+    <h2 id="v75">الإصدار ٧٥ · معبكه ودلوان والحلاق وعليان في محاكم دوما</h2>
     <p>تضيف الدفعة ${link("records.html#mabakeh-dalwan-abb-douma", "إخطار معبكه ودلوان في منطقة العب")}، وتوثّق ${link("records.html#hallak-mustafa-inheritance-douma", "تركة مصطفى بن محمد دياب الحلاق")} و${link("records.html#alyan-muhammad-inheritance-douma-court", "ورود محمد عليان وأولاده في سند المحكمة")}.</p>
     <h2 id="v74">الإصدار ٧٤ · قشوع في قيد دوما ساحة وشواهد خارج المدينة</h2>
     <p>تعيّن الدفعة ${link("records.html#qashou-douma-saha-household", "مرجع بيت قشوع في محكمة دوما الشرعية")}، وتقابل ${link("articles/douma-qashou-family.html#passage-56", "بيان مولد دوما سنة ١٩٧٢ في ثلاثة جداول")}. وتفحص اشتراك الأسماء في ${link("articles/douma-qashou-family.html#passage-57", "الرحيبة ومعضمية القلمون")} و${link("articles/douma-qashou-family.html#passage-58", "الطيرة")} و${link("articles/douma-qashou-family.html#passage-59", "جرد تجاري مصري")}.</p>
