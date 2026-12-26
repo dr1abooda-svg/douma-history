@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٦٢";
+const release = "٦٣";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v62">الإصدار ${release} · الساعور في محكمة دوما وشواهد دوما والنشابية والباب</h2>
+    <h2 id="v63">الإصدار ${release} · البرقاوي ومحكمة دوما وقيد الانتفاع بالأرض</h2>
+    <p>توثّق الدفعة ${link("records.html#barqawi-said-douma-court-household", "سعيد البرقاوي رئيس كتّاب محكمة دوما وأسماء أسرته")}، وتضيف ${link("articles/douma-family-registers.html#passage-90", "تفاصيل قيد مصطفى من دوما سنة ١٦٩٢")}، وتراجع ${link("articles/douma-rayyis-waqf.html#passage-11", "اسم دوما في إحالة إلى جامع النعيم من ناحية شوف البياض")}.</p>
+    <h2 id="v62">الإصدار ٦٢ · الساعور في محكمة دوما وشواهد دوما والنشابية والباب</h2>
     <p>تفهرس الدفعة ${link("records.html#saour-muhammad-mahmud-ahmad-court", "محمدًا ومحمودًا المنسوبَين إلى أحمد الساعور في وثائق محكمة دوما")} وتقابل ${link("records.html#saour-muhammad-abdu-douma-veterinarian", "ورود الطبيب محمد عبدو الساعور في أخبار الباب")} و${link("records.html#saour-abdu-salim-douma-nashabiya", "عبدو سليم الساعور بين بند دوما وخبر مزرعة قرب النشابية")}.</p>
     <h2 id="v61">الإصدار ٦١ · وهبة وقشوع وأحمد الدومي في وثائق المدينة وتراجمها</h2>
     <p>تقابل الدفعة ${link("records.html#wahba-adnan-douma-physician", "رسمَي اسم الطبيب عدنان وهبة ووهبي")}، وتعيّن ${link("records.html#qashou-malik-muhammad-douma-2014", "صلة مالك محمد قشوع بمدينة دوما")} و${link("articles/douma-qashou-family.html#passage-41", "شاهد العمل المحلي في سيرة علي قشوع")}. وتوثّق ${link("articles/douma-family-registers.html#passage-87", "الشيخين المشتركين في ترجمتي أحمد وحمزة الدومي")}.</p>
