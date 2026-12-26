@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٨٢";
+const release = "٨٣";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v82">الإصدار ${release} · مصاهرات خبيّة وحيرب وقيود السليك والعاطي</h2>
+    <h2 id="v83">الإصدار ${release} · مأمور الأوقاف وأرض مستشفى دوما وقيود الأسماء</h2>
+    <p>تضيف الدفعة ${link("records.html#mahmud-muhammad-sayyid-douma", "ذكر محمود السيد مأمورًا لأوقاف دوما")} و${link("records.html#maliki-sulh-douma-municipal-mandate-1955", "توكيل ماجد المالكي وربيع الصلح عن أرض المستشفى")}. وتوثّق ${link("records.html#shaykh-douma-anatra-building-2026", "اسم الشيخ في عقار عناترة")}، وتقابل ${link("articles/dumi-beirut.html#passage-5", "نسبة أسرة مفلح الدومي")} و${link("articles/ghouta-waqf-jerusalem.html#passage-11", "إحالات كفر دوما في سجلات الأوقاف")}.</p>
+    <h2 id="v82">الإصدار ٨٢ · مصاهرات خبيّة وحيرب وقيود السليك والعاطي</h2>
     <p>تضيف الدفعة ${link("records.html#khbayya-adnan-yunus-slik-hayat-douma", "بيت عدنان خبيّة وحياة سليك")} و${link("records.html#hayrab-sufi-douma-2018", "سما حيرب ووالدتها سمية الصوفي")}. وتقابل ${link("records.html#slik-muhammad-douma-court-compare", "اسم محمد سليك في سند قضائي وكشف الرشدية")} وتوثّق ${link("records.html#ati-muhammad-salih-bayt-sawa-estate", "بيت محمد صالح العاطي وعقاره في بيت سوى")}.</p>
     <h2 id="v81">الإصدار ٨١ · عبد النبي والبكري وورثة حسين يوسف محمد</h2>
     <p>تضيف الدفعة ${link("records.html#abd-al-nabi-douma-civil-register", "قيد عبد النبي في دوما الشرعية")}، و${link("records.html#bakri-bashir-douma-execution", "تركة بشير البكري ومقارنتها بفرع دمشق")}، و${link("records.html#hussein-yusuf-muhammad-tawana-douma", "بيت حسين يوسف محمد والعقار ١٨ بتوانة")}.</p>
