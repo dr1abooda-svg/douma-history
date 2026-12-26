@@ -509,6 +509,8 @@ export const familyRecords = [
     relations: [
       { label: "اسم عدنان وأبيه وموضع الكتّاب", path: familyPath + "#passage-20", source: "adas-badran-teacher", locator: "ص ٢٨٥، فقرة نشأة عبد القادر ابن بدران" },
       { label: "ذكر أحمد بن عدنان عدس في المحكمة", path: "records.html#court-ahmad-adnan-adas-1873", source: "sijill-643-douma", locator: "ص ١١٧، صدر القيد ٩٨، عبارة التعريف" },
+      { label: "محمد عدنان عدس في كشف معاصر عن دوما", path: "records.html#adas-muhammad-adnan-douma", source: "adas-muhammad-adnan-douma-2014", locator: "١٩ نيسان ٢٠١٤؛ القرابة بقيد ١٨٧٣ غير مثبتة" },
+      { label: "صلة عدس ووهبي في إعلان حصر إرث", path: "records.html#wahbi-adas-douma-inheritance", source: "wahbi-douma-inheritance-notice-2026", locator: "العدد ٢٤٥، ص ٩ الرقمية، فرع عارف وهبي" },
     ],
   },
   {

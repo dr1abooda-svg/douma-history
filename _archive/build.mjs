@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٦٣";
+const release = "٦٥";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,11 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v63">الإصدار ${release} · البرقاوي ومحكمة دوما وقيد الانتفاع بالأرض</h2>
+    <h2 id="v65">الإصدار ${release} · الرز وعيون والسيد في وثائق دوما وتراجمها</h2>
+    <p>تقابل الدفعة ${link("records.html#riz-douma-name-witnesses", "أسماء من الرز في أخبار دوما")} و${link("records.html#riz-douma-court-notices", "قراباتهم المصرّح بها في إعلانات القضاء")}، وتفهرس ${link("records.html#uyun-taysir-mustafa-douma-estate", "تركة تيسير مصطفى عيون")} و${link("records.html#uyun-muwaffaq-mahmud-douma", "المقرئ موفق بن محمود عيون")} و${link("records.html#sayyid-fatima-mahmud-ijaza", "إجازة فاطمة بنت محمود السيد الدومية")}.</p>
+    <h2 id="v64">الإصدار ٦٤ · وهبي وعدس في إعلان حصر إرث بدوما</h2>
+    <p>تفهرس الدفعة ${link("records.html#wahbi-adas-douma-inheritance", "صلة آل وهبي وآل عدس في إعلان المحكمة الشرعية")}، وتوثّق ${link("records.html#adas-court-work-douma-2025-2026", "ورود عدس في العمل القضائي بدوما")} وتقابل ${link("records.html#adas-muhammad-adnan-douma", "اسم محمد عدنان عدس في كشفَي نيسان ٢٠١٤")} مع الشواهد الأقدم للأسرة.</p>
+    <h2 id="v63">الإصدار ٦٣ · البرقاوي ومحكمة دوما وقيد الانتفاع بالأرض</h2>
     <p>توثّق الدفعة ${link("records.html#barqawi-said-douma-court-household", "سعيد البرقاوي رئيس كتّاب محكمة دوما وأسماء أسرته")}، وتضيف ${link("articles/douma-family-registers.html#passage-90", "تفاصيل قيد مصطفى من دوما سنة ١٦٩٢")}، وتراجع ${link("articles/douma-rayyis-waqf.html#passage-11", "اسم دوما في إحالة إلى جامع النعيم من ناحية شوف البياض")}.</p>
     <h2 id="v62">الإصدار ٦٢ · الساعور في محكمة دوما وشواهد دوما والنشابية والباب</h2>
     <p>تفهرس الدفعة ${link("records.html#saour-muhammad-mahmud-ahmad-court", "محمدًا ومحمودًا المنسوبَين إلى أحمد الساعور في وثائق محكمة دوما")} وتقابل ${link("records.html#saour-muhammad-abdu-douma-veterinarian", "ورود الطبيب محمد عبدو الساعور في أخبار الباب")} و${link("records.html#saour-abdu-salim-douma-nashabiya", "عبدو سليم الساعور بين بند دوما وخبر مزرعة قرب النشابية")}.</p>
