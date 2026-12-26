@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٦٥";
+const release = "٦٧";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,11 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v65">الإصدار ${release} · الرز وعيون والسيد في وثائق دوما وتراجمها</h2>
+    <h2 id="v67">الإصدار ${release} · الفلاقنسي في إجارة دوما ومسرابا وحجج دمشق</h2>
+    <p>تفهرس الدفعة ${link("records.html#falaqansi-douma-misraba-lease", "إجارة دار وأرض ومعصرة زيت في دوما وحصة دار في مسرابا")} وتوثّق ${link("records.html#falaqansi-asim-abd-al-muti", "محمد عاصم وأباه عبد المعطي")}. وتقابل خلاصة الإجارة مع ${link("articles/douma-falaqansi.html#passage-2", "ترجمة فتحي الفلاقنسي")} و${link("articles/douma-falaqansi.html#passage-7", "دعوى وقف فتحي في القيمرية")}.</p>
+    <h2 id="v66">الإصدار ٦٦ · عائلة قشوع وشواهد دوما والقريتين</h2>
+    <p>تضيف الدفعة ${link("records.html#qashou-hasan-iman-douma-2014", "حسنًا وإيمان قشوع في كشفين عن دوما")}، وتقابل ${link("articles/douma-qashou-family.html#passage-43", "رسمي صخر وصقر نايف في القريتين")} و${link("articles/douma-qashou-family.html#passage-44", "رواية الغماري في تاريخ الدوايمة")}. وتحدّد ${link("articles/douma-qashou-family.html#passage-45", "الوثائق المدنية والعقارية التي وصفها تقرير من دوما")}.</p>
+    <h2 id="v65">الإصدار ٦٥ · الرز وعيون والسيد في وثائق دوما وتراجمها</h2>
     <p>تقابل الدفعة ${link("records.html#riz-douma-name-witnesses", "أسماء من الرز في أخبار دوما")} و${link("records.html#riz-douma-court-notices", "قراباتهم المصرّح بها في إعلانات القضاء")}، وتفهرس ${link("records.html#uyun-taysir-mustafa-douma-estate", "تركة تيسير مصطفى عيون")} و${link("records.html#uyun-muwaffaq-mahmud-douma", "المقرئ موفق بن محمود عيون")} و${link("records.html#sayyid-fatima-mahmud-ijaza", "إجازة فاطمة بنت محمود السيد الدومية")}.</p>
     <h2 id="v64">الإصدار ٦٤ · وهبي وعدس في إعلان حصر إرث بدوما</h2>
     <p>تفهرس الدفعة ${link("records.html#wahbi-adas-douma-inheritance", "صلة آل وهبي وآل عدس في إعلان المحكمة الشرعية")}، وتوثّق ${link("records.html#adas-court-work-douma-2025-2026", "ورود عدس في العمل القضائي بدوما")} وتقابل ${link("records.html#adas-muhammad-adnan-douma", "اسم محمد عدنان عدس في كشفَي نيسان ٢٠١٤")} مع الشواهد الأقدم للأسرة.</p>

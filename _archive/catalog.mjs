@@ -10,6 +10,7 @@ import { harastaMisrabaArticle, harastaMisrabaSources } from "./harasta-misraba-
 import { registerArticles, registerSources } from "./family-registers.mjs";
 import { householdArticle, householdSources } from "./douma-households.mjs";
 import { rayyisWaqfArticle, rayyisWaqfSources } from "./douma-rayyis-waqf.mjs";
+import { falaqansiArticle, falaqansiSources } from "./douma-falaqansi.mjs";
 import { doumaFamilyProfilesArticle, doumaFamilyProfileSources } from "./douma-family-profiles.mjs";
 import { qashouArticle, qashouSources } from "./qashou-families.mjs";
 import { teachingHouseholdArticle, teachingHouseholdSources } from "./douma-teaching-households.mjs";
@@ -43,6 +44,7 @@ export const sources = {
   ...registerSources,
   ...householdSources,
   ...rayyisWaqfSources,
+  ...falaqansiSources,
   ...doumaFamilyProfileSources,
   ...qashouSources,
   ...teachingHouseholdSources,
@@ -393,6 +395,7 @@ export const articles = [
   ...registerArticles,
   householdArticle,
   rayyisWaqfArticle,
+  falaqansiArticle,
   doumaFamilyProfilesArticle,
   qashouArticle,
   teachingHouseholdArticle,
@@ -400,7 +403,8 @@ export const articles = [
 ];
 
 export const inquiries = [
-  { id: "qashou-family-origins", era: "contemporary", topic: "families", title: "متى بدأ وجود قشوع في مدينة دوما وكيف تتصل فروعهم؟", known: "يورد جدول رسمي لاحق مولد حامل للقب في دوما سنة ١٩٧٢، ويذكر إعلان شرعي قرابة أربعة من قشوع وموالد ثلاثة منهم في المدينة في الثمانينيات. وتصرّح التنسيقية بأمومة ملك قشوع لعثمان بللة. وتتحدث شهادة من ٢٠١٧ عن بقاء سجلات قديمة لأمانة دوما لدى دائرة السجل المدني وقتئذ.", missing: "قيد خانواري أو حصر إرث أو حجة وقف تؤرّخ استيطان فرع دوما وتصل بين البيوت الموثقة. وتحتاج صلة القريتين أو باقة الحطب وعلار أو الدوايمة إلى وثائق تعيّن الأسماء والانتقال.", sources: ["qashou-douma-birth-1972", "qashou-douma-sharia-household-2026", "qashou-malak-uthman-2012", "douma-civil-register-custody-2017", "qashou-family-narratives", "qashou-qaryatayn-2013"], article: "douma-qashou-family" },
+  { id: "falaqansi-douma-lease-original", era: "ottoman", topic: "families", title: "كيف تتعيّن أسماء طرفَي إجارة دوما ومسرابا ومواضع أملاكهما؟", known: "يسمّي فهرس الحجج فتحي أفندي وأحمد، وينسب كلًّا منهما إلى أب اسمه محمد، ويذكر إجارة تشمل دارًا ومعصرة زيت وأرضًا بدوما وحصة دار بمسرابا. وتوثّق ترجمة فتحي وتقييدات محمد عاصم رسم الفلاقنسي في مصادر أخرى.", missing: "رقم إجارة دوما وتاريخها وصورة الأصل لضبط اسم أحمد وهوية الأب في الاسمين. وصورة حجة شراء محمد عاصم لضبط اسم قرية دومو، وحجة تبيّن ما إذا اتصلت أعيان إجارة دوما بوقف فتحي في دمشق.", sources: ["falaqansi-douma-misraba-lease", "falaqansi-catalogue-metadata", "falaqansi-fathi-muradi", "falaqansi-asim-abd-al-muti-purchase", "falaqansi-asim-manuscript-ownership", "falaqansi-fathi-qaymariyya-waqf"], article: "douma-falaqansi" },
+  { id: "qashou-family-origins", era: "contemporary", topic: "families", title: "متى بدأ وجود قشوع في مدينة دوما وكيف تتصل فروعهم؟", known: "يورد جدول رسمي لاحق مولد حامل للقب في دوما سنة ١٩٧٢، ويذكر إعلان شرعي قرابة أربعة من قشوع وموالد ثلاثة في المدينة في الثمانينيات. وتصرّح التنسيقية بأمومة ملك قشوع لعثمان بللة، ويتفق تقريران على ورود حسن وإيمان قشوع في أخبار المدينة سنة ٢٠١٤. وتصف تقارير ٢٠١٦ و٢٠١٧ السجلات المدنية وقتئذ.", missing: "قيد خانواري أو حصر إرث أو حجة وقف تؤرّخ استيطان فرع دوما وتصل بين البيوت الموثقة. وتحتاج صلة القريتين أو باقة الحطب وعلار أو الدوايمة إلى وثيقة تعيّن الأسماء والانتقال. وتبقى صفحات الأسر من كتاب تاريخ دومة مطلوبة للمقابلة.", sources: ["qashou-douma-birth-1972", "qashou-douma-sharia-household-2026", "qashou-malak-uthman-2012", "qashou-hasan-iman-rights-2014", "douma-souriatna-registers-2016", "douma-civil-register-custody-2017", "qashou-family-narratives", "qashou-qaryatayn-nayif-register", "dawayima-ghomari-local-history", "zurayq-douma-catalog"], article: "douma-qashou-family" },
   { id: "ancient-remains", era: "ancient", topic: "names", title: "ما الشاهد الأثري على تاريخ الاستيطان؟", known: "تقابل نسبة آثار إلى معبد الشمس في الموسوعة خبرُ تمثال حجري مفقود ورواية دير قديم في قراءة وصفي زكريّا. يحدد ذلك أصلًا لرواية يمكن تتبّعها.", missing: "صورة أو قيد أثر أو تقرير تنقيب يعيّن الموضع والتأريخ. بقي نص زكريّا الأصلي مطلوبًا للمقابلة.", sources: ["encyclopedia", "zakariya-reading"], article: "archaeological-questions" },
   { id: "early-name", era: "islamic", topic: "names", title: "ما أقدم ذكر متاح لاسم دومة؟", known: "يسمي ياقوت دومة الغوطة صراحة، ويروي الذهبي خبرًا إخشيديًا أقدم في كتاب لاحق. أظهرت مقابلة ابن عساكر والسمعاني أن نسبة عبد الله الدومي تحتاج إلى تمييز دومة الغوطة عن دومة الجندل.", missing: "نص أو نقش مبكر يُعاين مباشرة ويسمي الموضع بقرينة غوطية. لا يزال خبر القرن الرابع شاهدًا على رواية دوّنها مؤلف متأخر.", sources: ["yaqut", "dhahabi", "ibn-asakir-dumi", "samani-dumi"], article: "dumi-beirut" },
   { id: "waqf", era: "mamluk", topic: "institutions", title: "هل تتوافر حجة وقف مملوكية تخص دوما؟", known: "ينقل قدح خبر نقش بوري في الجامع الكبير. ويثبت دفتر تحرير ١٥٣٥ قيد وقفَين عقاريين. وتسمّي مقابلة سنة ١٣١٦ هـ وقف كتاب في جامع الحنابلة وتؤرخ نسخته بسنة ٧٩٥ هـ. عُيّنت صورة خاتمة المخطوط الظاهري ٥٦٠٣ والنقل المطبوع للتقييد.", missing: "قراءة نقش ٥٣١ هـ من الأصل، والحصول على صورة أوضح لهوامش خاتمة المخطوط ٥٦٠٣، والعثور على نسخة دوما المقابَل عليها أو حجة تعيّن تاريخ إنشاء الوقف واسم الواقف الكامل.", sources: ["zakariya-reading", "tahrir-401-douma", "tawwabin-waqf-douma", "tawwabin-zahiriyya-5603-plates", "damascus-waqf-registers-602-656"], article: "douma-tawwabin-waqf" },
