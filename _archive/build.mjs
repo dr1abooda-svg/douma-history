@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٣٩";
+const release = "٤٤";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,17 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v39">الإصدار ${release} · فرع بدران وشواهد من سجلات دمشق والغوطة</h2>
+    <h2 id="v44">الإصدار ${release} · فروع الساعور وبدران والطوخي</h2>
+    <p>توثّق الدفعة ${link("records.html#saour-umar-amer-douma-kinship", "جدودة عمر الساعور لعامر علي")}، وتفصّل ${link("records.html#badran-khalil-muhammad-douma-household", "عمود أسماء خليل بن محمد بدران")}، وتضيف ${link("records.html#badran-toukhi-douma-household-2015", "صلة زوجية وبنوّة لأسرة من بدران والطوخي")}. وتضيف شاهدًا على ${link("articles/douma-family-profiles.html#passage-34", "مجالس عبد الله علوش في جامع التوحيد")}.</p>
+    <h2 id="v43">الإصدار ٤٣ · مخطوط بدران وموضع بتوانة وشواهد الساعور</h2>
+    <p>تضيف الدفعة ${link("articles/douma-family-profiles.html#passage-27", "رقم حفظ ديوان بدران بخطّه")}، وتقابل ${link("articles/douma-family-profiles.html#passage-29", "اسم قائمقام دوما في الديوان وقراءته في ختم عربين")}، وتوثق ${link("records.html#saour-muhammad-abu-hudhayfa-douma", "منشأ محمد الساعور أبي حذيفة في المدينة")}، وتعيّن ${link("articles/douma-family-profiles.html#passage-31", "بتوانة السنديانة وبتوانة الغربية في مخطط دوما")}.</p>
+    <h2 id="v42">الإصدار ٤٢ · سوق دوما ووقف الريس ومقابلة قيود داريا</h2>
+    <p>تعيّن الدفعة ${link("articles/douma-rayyis-waqf.html#passage-8", "دكاكين سوق دوما ومعصرة دبس في وقف آل الريس")}، وتضبط ${link("articles/douma-rayyis-waqf.html#passage-9", "قيدَي حمّام داريا وأسماء المشتري والمورِّثة")}، وتضيف ${link("articles/douma-family-registers.html#passage-81", "إحالة إلى مراسلة قنصلية عن أملاك قضاء دوما")}.</p>
+    <h2 id="v41">الإصدار ٤١ · آل تقي الدين ونقابة أشراف دوما</h2>
+    <p>تعيّن الدفعة ${link("articles/douma-family-registers.html#passage-77", "محمد أديب الحصني وياسين علمي تقي الدين زاده في سجل وظائف نقابة أشراف القضاء")}، وتقابل نسب محمد أديب وموطن مولده بالتراجم. وتضيف ${link("articles/douma-family-registers.html#passage-79", "إحالة إلى ملف تعيين مفتٍ حنبلي في دوما")}.</p>
+    <h2 id="v40">الإصدار ٤٠ · أُسر في سجلات الغوطة وإمام جامع الساعور</h2>
+    <p>تضيف الدفعة ${link("articles/douma-family-registers.html#passage-73", "قيودًا تسمّي آباء وورثة في حديدة التركمان وكفر بطنا")}، و${link("articles/douma-family-registers.html#passage-76", "جدولًا يعيّن موضع الجربا والشيفونية في نطاق دوما وريفها")}، و${link("records.html#khalil-ahmad-zahra-saour", "شاهدًا يسمّي إمام جامع الساعور في دوما سنة ٢٠١٢")}.</p>
+    <h2 id="v39">الإصدار ٣٩ · فرع بدران وشواهد من سجلات دمشق والغوطة</h2>
     <p>تستكمل الدفعة ${link("articles/douma-family-profiles.html#passage-19", "توثيق فرع محمد وإسماعيل بدران في مدينة دوما")}، وتضيف شواهد عن عمر وإبراهيم بدران، ومجالس عبد الله علوش، وصيغة اسم فايز علي الساعور في وثيقة محلية. وتضيف ${link("articles/douma-family-registers.html#passage-70", "وظائف إسماعيل بن رضا الغزي ودعوى تركة من كفر بطنا")}، مع بيان الشواهد المطلوبة لمطابقة الأسماء.</p>
     <h2 id="v38">الإصدار ٣٨ · أسر في سجلات المرج ودوما</h2>
     <p>تضيف الدفعة ${link("articles/douma-marj-families.html#passage-14", "ابني طالب النحاس في قرية بلا وأسماء طاحونة المرج")}، وتستكمل ${link("articles/douma-family-registers.html#passage-68", "تراجم فرع الغزي")} قبل مطابقتها مع حولية قضاء دوما. وتعيّن ${link("articles/douma-rayyis-waqf.html#passage-7", "إحالتين جديدتين إلى حمّامات دوما وداريا")}.</p>

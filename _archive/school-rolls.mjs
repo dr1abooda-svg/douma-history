@@ -173,7 +173,10 @@ export const schoolRollRecords = [
     aliases: ["علي بن محيي الدين", "قائمقام دوما", "ختم قائمقام دوما", "علي محي الدين"],
     summary: "يقرأ فارس الأتاسي علي بن محي الدين على ختم قائمقام دوما في تصديق كشف ابتدائية عربين عام ١٨٩٥. يعيّن القيد اسم الأب والوظيفة في القضاء.",
     era: "ottoman", topics: ["families", "government"], places: ["douma", "arbin"], connection: "linked", evidence: "اسم الأب ووظيفة في قراءة ختم",
-    relations: [{ label: "ختم قائمقام دوما", path: schoolPath + "#passage-4", source: "arbin-exam-1895", locator: "ذيل الصفحة اليسرى، خاتم قائمقام دوما" }],
+    relations: [
+      { label: "ختم قائمقام دوما", path: schoolPath + "#passage-4", source: "arbin-exam-1895", locator: "ذيل الصفحة اليسرى، خاتم قائمقام دوما" },
+      { label: "اسم قريب في ديوان بدران", path: "articles/douma-family-profiles.html#passage-29", source: "badran-diwan-qaimmaqam", locator: "ص ١٧٥، القطعة ٣٧؛ مطابقة صاحب الختم قيد التحقيق" },
+    ],
   },
   {
     id: "muhammad-rafiq-arbin-1895", type: "name", title: "محمد رفيق معلّم ابتدائية عربين",
