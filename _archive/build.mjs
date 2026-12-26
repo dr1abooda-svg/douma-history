@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٥٨";
+const release = "٦٢";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,15 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v58">الإصدار ${release} · آل خبيّة وجمعية الصحة الخيرية في دوما</h2>
+    <h2 id="v62">الإصدار ${release} · الساعور في محكمة دوما وشواهد دوما والنشابية والباب</h2>
+    <p>تفهرس الدفعة ${link("records.html#saour-muhammad-mahmud-ahmad-court", "محمدًا ومحمودًا المنسوبَين إلى أحمد الساعور في وثائق محكمة دوما")} وتقابل ${link("records.html#saour-muhammad-abdu-douma-veterinarian", "ورود الطبيب محمد عبدو الساعور في أخبار الباب")} و${link("records.html#saour-abdu-salim-douma-nashabiya", "عبدو سليم الساعور بين بند دوما وخبر مزرعة قرب النشابية")}.</p>
+    <h2 id="v61">الإصدار ٦١ · وهبة وقشوع وأحمد الدومي في وثائق المدينة وتراجمها</h2>
+    <p>تقابل الدفعة ${link("records.html#wahba-adnan-douma-physician", "رسمَي اسم الطبيب عدنان وهبة ووهبي")}، وتعيّن ${link("records.html#qashou-malik-muhammad-douma-2014", "صلة مالك محمد قشوع بمدينة دوما")} و${link("articles/douma-qashou-family.html#passage-41", "شاهد العمل المحلي في سيرة علي قشوع")}. وتوثّق ${link("articles/douma-family-registers.html#passage-87", "الشيخين المشتركين في ترجمتي أحمد وحمزة الدومي")}.</p>
+    <h2 id="v60">الإصدار ٦٠ · قشوع في محاكم مدينة دوما وأدلتها المهنية</h2>
+    <p>تقابل الدفعة ${link("records.html#qashou-salah-douma", "سند تبليغ وإخطار تنفيذ يسمّيان صلاح الدين قشوع محاميًا")}، وتوثّق ${link("articles/douma-qashou-family.html#passage-35", "قرابةً ومواليد في دوما من إعلان قضائي")} و${link("records.html#qashou-yasser-douma-pharmacy", "ورود ياسر قشوع في أدلة صيدليات المدينة")}. وتضيف ${link("records.html#qashou-bashir-douma-2016", "كشفًا عن بشير قشوع سنة ٢٠١٦")} و${link("articles/douma-qashou-family.html#passage-39", "شهادة عن حفظ سجلات أمانة دوما")}.</p>
+    <h2 id="v59">الإصدار ٥٩ · البيسواني ووهبة في وثائق دوما</h2>
+    <p>تفهرس الدفعة ${link("records.html#baysawani-imad-wahba-douma-kinship", "خؤولة عارف وهبة لعماد البيسواني كما وردت في خبر دوما")}، وتقابل ${link("records.html#baysawani-abu-imran-name-variants", "صيغتَي اسم أبي عمران البيسواني")}. وتزيد شواهد ${link("records.html#baysawani-ghiyath-douma", "غياث رفيق البيسواني في الهلال الأحمر")} و${link("records.html#baysawani-subhiya-ahmad-douma", "صبحية أحمد البيسواني في كشف سنة ٢٠١٥")}.</p>
+    <h2 id="v58">الإصدار ٥٨ · آل خبيّة وجمعية الصحة الخيرية في دوما</h2>
     <p>تضيف الدفعة ${link("records.html#khbayya-subhi-abdallah-muhannad-douma", "بطاقة صبحي عبد الله خبيّة وابنه مهند")} وتقابل ${link("articles/douma-hajja-and-family-names.html#passage-8", "شاهدَي مولد أحد حاملي لقب خبيّة في دوما سنة ١٩٧٦")}. وتفهرس ${link("records.html#douma-health-charity-toukhi-2012", "جمعية الصحة الخيرية واختلاف صيغ اسم مديرها من آل الطوخي")}.</p>
     <h2 id="v57">الإصدار ٥٧ · حمزة الدومي ومنصور الطوخي نزيل الصابونية</h2>
     <p>تعيّن الدفعة ${link("records.html#toukhi-mansur-satuhi-sabuniyya", "اسم منصور بن علي الطوخي وموضع إقامته في دمشق")} وتقابل ${link("articles/douma-family-profiles.html#passage-45", "اسمه باسم منصور بن عبد الرزاق المصري")} وتوثّق ${link("articles/douma-family-registers.html#passage-86", "صحبته لحمزة بن يوسف الدومي في حج ١٠٥٩ هـ")}.</p>
