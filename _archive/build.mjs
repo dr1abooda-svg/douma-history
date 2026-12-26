@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٤٤";
+const release = "٥٣";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,25 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v44">الإصدار ${release} · فروع الساعور وبدران والطوخي</h2>
+    <h2 id="v53">الإصدار ${release} · عبيد والعبيد وتراجم أسر سقبا</h2>
+    <p>تقابل الدفعة ${link("articles/douma-families.html#passage-30", "ورود العبيد بين الشيفونية ودوما")} وتعيّن ${link("records.html#ubayd-faris-said-douma-2014", "صيغة فارس سعيد عبيد في أخبار المدينة")}. وتضيف ${link("articles/ghouta-family-histories.html#passage-14", "صيغ الأسماء والقرابة في خمس تراجم من سقبا")}.</p>
+    <h2 id="v52">الإصدار ٥٢ · مصاهرات الساعور والسليك وعيون ودلوان</h2>
+    <p>تضيف الدفعة ${link("records.html#saour-huna-naaman-slik-douma", "زواج هنى الساعور من نعمان السليك")} و${link("records.html#slik-adnan-uyun-household-douma", "بيت عدنان السليك ونهى عيون")} و${link("records.html#dalwan-fatimah-halima-granddaughter-douma", "قرابة فاطمة حليمة بحفيدتها من آل دلوان")}. وتقابل ${link("articles/douma-family-profiles.html#passage-39", "ورود اسم أحمد الساعور في كشوف مختلفة")} وتضيف ${link("records.html#ballala-ghassan-samir-douma-2013", "صيغة غسان سمير بلله في كشف دوما")}.</p>
+    <h2 id="v51">الإصدار ٥١ · آل طه ودفاتر دوما والمرج</h2>
+    <p>تضيف الدفعة ${link("records.html#taha-sobhi-khalil-grandson", "صلة صبحي طه بجدّه خليل")}، وتعيّن ${link("articles/douma-family-registers.html#passage-83", "البلدات التي شملها جرد دائرة دوما العقارية")} و${link("records.html#samir-taameh-douma-court-2015", "أمر تعيين سمير طعمة في محكمة دوما")}، وتربط ${link("articles/douma-marj-families.html#passage-19", "الريحان وجديدة المرج بتركة قاسم آغا في ١٦٨٩")}.</p>
+    <h2 id="v50">الإصدار ٥٠ · أسماء من قشوع في سجلات دوما المعاصرة</h2>
+    <p>تقابل الدفعة ${link("articles/douma-qashou-family.html#passage-25", "شواهد زكريا ومحمود قشوع")} وتعيّن ${link("records.html#qashou-ali-abu-imad-douma-2013", "علي قشوع أبا عماد في تقرير دوما سنة ٢٠١٣")}، مع فصل مواضع الورود التي تتشابه فيها الأسماء والكنى.</p>
+    <h2 id="v49">الإصدار ٤٩ · بيوت بللة وشواهد قشوع</h2>
+    <p>توثّق الدفعة ${link("records.html#ballala-hamza-abdullah-douma", "أبوّة عبد الله بللة لحمزة")} و${link("records.html#ballala-kasem-osama-yomna-douma", "أبوّة كاسم بللة لأسامة ويمنى")}، وتقابل ${link("articles/douma-qashou-family.html#passage-23", "تشابه الأسماء في كشوف ٢٠١٤ و٢٠١٦")} و${link("articles/douma-qashou-family.html#passage-24", "مواضع ورود اسم بللة بين دوما ومسرابا")}. وتضيف ${link("records.html#qashou-douma-families", "التقرير المقابل لاسم وليد قشوع")}.</p>
+    <h2 id="v48">الإصدار ٤٨ · المصاهرة بين قشوع وبللة</h2>
+    <p>تقابل الدفعة ${link("records.html#qashou-malak-uthman-ballala-douma", "أمومة ملك قشوع لعثمان بللة وورودها زوجةً من آل بللة")}، وتضيف ${link("articles/douma-qashou-family.html#passage-18", "صيغة عثمان علي بللة في وثيقة محلية لاحقة")} و${link("articles/douma-qashou-family.html#passage-20", "شاهدين عن عدنان وعبد الرحمن قشوع في دوما")}.</p>
+    <h2 id="v47">الإصدار ٤٧ · ملفات دوما في فهارس نانت</h2>
+    <p>تضبط الدفعة ${link("articles/administrative-scales.html#passage-3", "مدى قيد قضاء دمشق ودوما")}، وتعيّن ${link("articles/administrative-scales.html#passage-6", "دراسات أقضية لواء دمشق")} و${link("articles/administrative-scales.html#passage-7", "نشرات دوما الأسبوعية في ١٩٤١–١٩٤٢")}. وتضيف ${link("articles/population-units.html#passage-7", "تقدير سكان تجمّع دوما لسنة ١٩٤٣")} ومراجع أقدم ${link("articles/douma-qashou-family.html#passage-17", "لتقصّي أسماء أسر المدينة ومنها قشوع")}.</p>
+    <h2 id="v46">الإصدار ٤٦ · عائلة قشوع في مدينة دوما</h2>
+    <p>تضيف الدفعة ${link("articles/douma-qashou-family.html", "دراسة عائلة قشوع في دوما")}. وتوثّق ${link("records.html#qashou-malak-uthman-ballala-douma", "أمومة ملك قشوع لعثمان بللة")}، وتضبط ${link("records.html#qashou-muhammad-umar-ubayd-douma", "اسم محمد عمر قشوع الملقب عبيد")}، وتقابل ${link("articles/douma-qashou-family.html#passage-11", "ورود الاسم في القريتين وفلسطين ولبنان")}.</p>
+    <h2 id="v45">الإصدار ٤٥ · النعسان وبدران وخزانة الدرة</h2>
+    <p>تضيف الدفعة ${link("articles/douma-families.html#passage-25", "شهادة بدران الصريحة عن جدّه لأمّه")}، وتوثّق ${link("records.html#naasan-mustafa-majd-douma", "أبوّة مصطفى محمود النعسان لمجد الدين في دوما")} و${link("records.html#naasan-hamza-ahmad-douma-2011", "صيغة حمزة أحمد النعسان الدوماني")}. وتقابل ${link("articles/douma-families.html#passage-26", "صيغ صاحب خزانة الدرة")}، وتعيّن ${link("articles/douma-families.html#passage-27", "أحمد عبيد الدمشقي من صفحة عنوان التهذيب")}.</p>
+    <h2 id="v44">الإصدار ٤٤ · فروع الساعور وبدران والطوخي</h2>
     <p>توثّق الدفعة ${link("records.html#saour-umar-amer-douma-kinship", "جدودة عمر الساعور لعامر علي")}، وتفصّل ${link("records.html#badran-khalil-muhammad-douma-household", "عمود أسماء خليل بن محمد بدران")}، وتضيف ${link("records.html#badran-toukhi-douma-household-2015", "صلة زوجية وبنوّة لأسرة من بدران والطوخي")}. وتضيف شاهدًا على ${link("articles/douma-family-profiles.html#passage-34", "مجالس عبد الله علوش في جامع التوحيد")}.</p>
     <h2 id="v43">الإصدار ٤٣ · مخطوط بدران وموضع بتوانة وشواهد الساعور</h2>
     <p>تضيف الدفعة ${link("articles/douma-family-profiles.html#passage-27", "رقم حفظ ديوان بدران بخطّه")}، وتقابل ${link("articles/douma-family-profiles.html#passage-29", "اسم قائمقام دوما في الديوان وقراءته في ختم عربين")}، وتوثق ${link("records.html#saour-muhammad-abu-hudhayfa-douma", "منشأ محمد الساعور أبي حذيفة في المدينة")}، وتعيّن ${link("articles/douma-family-profiles.html#passage-31", "بتوانة السنديانة وبتوانة الغربية في مخطط دوما")}.</p>

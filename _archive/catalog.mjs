@@ -11,6 +11,7 @@ import { registerArticles, registerSources } from "./family-registers.mjs";
 import { householdArticle, householdSources } from "./douma-households.mjs";
 import { rayyisWaqfArticle, rayyisWaqfSources } from "./douma-rayyis-waqf.mjs";
 import { doumaFamilyProfilesArticle, doumaFamilyProfileSources } from "./douma-family-profiles.mjs";
+import { qashouArticle, qashouSources } from "./qashou-families.mjs";
 import { teachingHouseholdArticle, teachingHouseholdSources } from "./douma-teaching-households.mjs";
 import { hajjaAndFamilyNamesArticle, hajjaAndFamilyNameSources } from "./douma-hajja-and-family-names.mjs";
 import { schoolRollArticle, schoolRollSources } from "./school-rolls.mjs";
@@ -43,6 +44,7 @@ export const sources = {
   ...householdSources,
   ...rayyisWaqfSources,
   ...doumaFamilyProfileSources,
+  ...qashouSources,
   ...teachingHouseholdSources,
   ...hajjaAndFamilyNameSources,
   ...familySources,
@@ -392,11 +394,13 @@ export const articles = [
   householdArticle,
   rayyisWaqfArticle,
   doumaFamilyProfilesArticle,
+  qashouArticle,
   teachingHouseholdArticle,
   hajjaAndFamilyNamesArticle,
 ];
 
 export const inquiries = [
+  { id: "qashou-family-origins", era: "contemporary", topic: "families", title: "متى بدأ وجود قشوع في مدينة دوما وكيف تتصل فروعهم؟", known: "تورد قائمة من سنة ٢٠١١ بشار عبد الحميد قشوع في دوما، وتسمي نشرة شباط ٢٠١٢ محمد عمر قشوع الملقب عبيد. وتصرّح التنسيقية بأمومة ملك قشوع لعثمان بللة. وتتناول روايات عائلية فروعًا أخرى وأصلًا مغاربيًا محتملًا.", missing: "قيد خانواري أو حصر إرث أو حجة وقف تؤرّخ استيطان فرع دوما وتسمّي آباءه. وتحتاج أي صلة بالقريتين أو باقة الحطب وعلار أو الدوايمة إلى وثائق تعيّن الأسماء والانتقال.", sources: ["qashou-bashar-2011", "qashou-muhammad-umar-2012", "qashou-malak-uthman-2012", "qashou-family-narratives", "qashou-qaryatayn-2013"], article: "douma-qashou-family" },
   { id: "ancient-remains", era: "ancient", topic: "names", title: "ما الشاهد الأثري على تاريخ الاستيطان؟", known: "تقابل نسبة آثار إلى معبد الشمس في الموسوعة خبرُ تمثال حجري مفقود ورواية دير قديم في قراءة وصفي زكريّا. يحدد ذلك أصلًا لرواية يمكن تتبّعها.", missing: "صورة أو قيد أثر أو تقرير تنقيب يعيّن الموضع والتأريخ. بقي نص زكريّا الأصلي مطلوبًا للمقابلة.", sources: ["encyclopedia", "zakariya-reading"], article: "archaeological-questions" },
   { id: "early-name", era: "islamic", topic: "names", title: "ما أقدم ذكر متاح لاسم دومة؟", known: "يسمي ياقوت دومة الغوطة صراحة، ويروي الذهبي خبرًا إخشيديًا أقدم في كتاب لاحق. أظهرت مقابلة ابن عساكر والسمعاني أن نسبة عبد الله الدومي تحتاج إلى تمييز دومة الغوطة عن دومة الجندل.", missing: "نص أو نقش مبكر يُعاين مباشرة ويسمي الموضع بقرينة غوطية. لا يزال خبر القرن الرابع شاهدًا على رواية دوّنها مؤلف متأخر.", sources: ["yaqut", "dhahabi", "ibn-asakir-dumi", "samani-dumi"], article: "dumi-beirut" },
   { id: "waqf", era: "mamluk", topic: "institutions", title: "هل تتوافر حجة وقف مملوكية تخص دوما؟", known: "ينقل قدح خبر نقش بوري في الجامع الكبير. ويثبت دفتر تحرير ١٥٣٥ قيد وقفَين عقاريين. وتسمّي مقابلة سنة ١٣١٦ هـ وقف كتاب في جامع الحنابلة وتؤرخ نسخته بسنة ٧٩٥ هـ. عُيّنت صورة خاتمة المخطوط الظاهري ٥٦٠٣ والنقل المطبوع للتقييد.", missing: "قراءة نقش ٥٣١ هـ من الأصل، والحصول على صورة أوضح لهوامش خاتمة المخطوط ٥٦٠٣، والعثور على نسخة دوما المقابَل عليها أو حجة تعيّن تاريخ إنشاء الوقف واسم الواقف الكامل.", sources: ["zakariya-reading", "tahrir-401-douma", "tawwabin-waqf-douma", "tawwabin-zahiriyya-5603-plates", "damascus-waqf-registers-602-656"], article: "douma-tawwabin-waqf" },
@@ -413,7 +417,7 @@ export const inquiries = [
   { id: "tram", era: "mandate", topic: "trade", title: "متى بدأ تشغيل ترام دوما وأين كانت محطاته؟", known: "يذكر المرسوم ١٠٧٥ استلام مقطع حرستا–ممر طريق حمص في ٢٥ كانون الثاني ١٩٣٣ والإذن باستثماره في ٢٧ آذار. تظهر السكة ورمزها في خريطة ١٩٤١ عند عربين وحرستا ومدخل دوما. يورد التاريخ المحلي أسماء محطات تصل إلى ساحة الجامع.", missing: "إعلان خدمة أو جدول ركاب يعيّن أول تشغيل للخط كاملًا، ومخطط محطات يسمّي نقاط الوقوف داخل المدينة وعلى الطريق.", sources: ["tram-decree-1075", "map-douma", "tram-press", "local-city-history"], article: "railway-press" },
   { id: "counts", era: "modern", topic: "families", title: "ما حدود تعداد دوما في كل سنة؟", known: "تؤكد وثيقة التعداد الحكومية ص ١١ رقمَي مركز دوما ١٨١٬٩٣٤ والمنطقة ٤٣٣٬٧١٩ في ٢٠٠٤. ويظل رقم تجمع دوما ١١٠٬٨٩٣ من الجدول المفصل المعاد نشره. يورد تقرير التخطيط لمركز دوما ١٩١٬٠٦٠ للسنة نفسها.", missing: "الأصل الرسمي المفصّل حسب التجمع والأصول الإحصائية للسنتين ١٩٦٠ و١٩٩٤، وتعريف النطاق وطريقة الاحتساب في دراسة التخطيط لتفسير الفرق.", sources: ["census-cbs-2004", "census-transcription", "jica-diagnosis", "encyclopedia"], article: "population-units" },
   { id: "badran-birth", era: "ottoman", topic: "institutions", title: "كيف نضبط سنة مولد عبد القادر بدران؟", known: "ينقل العجمي عن «تسلية اللبيب» (٢٧/ب) قول بدران إن أباه أخبره بمولده في ١٢٨٠ هـ، نحو ١٨٦٣–١٨٦٤ م. ويورد آل جندي والبابطين ١٨٤٨ للميلاد. ترجيح ١٢٨٠ هـ مبني على رواية الأب كما نقلها العجمي.", missing: "معاينة ورقة ٢٧/ب من «تسلية اللبيب» ومراجعة أي قيد أسري يذكر اليوم والشهر.", sources: ["badran-mukhtasarat-biography", "badran-alilam-correction", "badran-babtain", "badran-ajami-catalog"], article: "badran-learning" },
-  { id: "mandate-file", era: "mandate", topic: "government", title: "ماذا يتضمن قيد قضاء دمشق ودوما؟", known: "يقابل جدول الرموز الفرنسي بين المرجع القديم 1SL/1V/2993 والمرجع الحالي 1SL/1V/1593/G. يضع الفهرس قضاء دمشق ودوما في خانة ١٩٢٩–١٩٣٠.", missing: "معاينة أوراق الملف وتحديد رقم الورقة التي تخص دوما. عُثر على أداتَي الفهرسة والجدول دون صور الأوراق المفتوحة.", sources: ["mandate-inventory", "mandate-concordance"], article: "administrative-scales" },
+  { id: "mandate-file", era: "mandate", topic: "government", title: "أي ملفات من الانتداب تسمّي دوما؟", known: "يسمّي فهرس نانت قضاء دمشق ودوما في 1593/G بمدى ١٩٢٧–١٩٢٩، ويدرج دراسات دوما ضمن 1593/E. ويعين نشرات المدينة الأسبوعية في ٢٠٢٧، ومدخل تنقّلات الشخصيات سنة ١٩٤٣ في ٢٠٤٥.", missing: "معاينة أوراق الملفات لتعيين مواضع أسماء سكان دوما وأعيانها، والتحقق مما إذا ورد فيها أشخاص من الأسر التي لا تتوافر لها قيود أقدم.", sources: ["mandate-inventory", "mandate-concordance", "mandate-douma-monographs", "mandate-douma-weekly-1941-1942", "mandate-douma-movements-1943"], article: "administrative-scales" },
   { id: "orchard-water", era: "mandate", topic: "land", title: "أين كانت تمرّ سواقي كروم دوما؟", known: "عاينّا ورقة ١٩٤١ التي ترسم ثورا بين حرستا ودوما وتفرّق في المفتاح بين القنوات والآبار والكروم والزيتون والبساتين. ويصف تومَن الكروم والمياه على طريق عدرا.", missing: "وثيقة توزيع ماء أو خريطة حقوق تُسمي الساقية والكرم في زمن واحد. تفيد الورقة في تحديد النطاق دون نسبة حق ري لقطعة بعينها.", sources: ["map-douma", "adra", "encyclopedia"], article: "orchards" },
   { id: "aghbani-orders", era: "contemporary", topic: "heritage", title: "كيف دُوّنت طلبات تطريز الأغباني وأجوره؟", known: "تربط محاضرة الحرفيات في دوما بتجار سوقين في دمشق. قابلنا ذلك بشهادات حرفيين دمشقيين وبطاقات مفرش وشال تتضمن أسعار بيع بالتجزئة.", missing: "دفتر طلبات أو إيصال أجر أو قطعة مؤرخة مرتبطة بورشة في دوما. سعر التجزئة وحده لا يبين أجر التطريز.", sources: ["aghbani-lecture", "aghabani-market", "aghabani-damascus"], article: "aghbani" },
   { id: "school-foundations", era: "contemporary", topic: "institutions", title: "ما تاريخ تأسيس المدارس التي تناولتها الشواهد؟", known: "توثق المصادر مدرسة سيف الدولة الثانية للبنات في ٢٠١٦، واسم سيف الدولة في صورة ٢٠٢٠، ثم مدرسة سيف الدولة للبنين في خبر ٢٠٢٦. يثبت الخبر الآخر إعادة افتتاح مدرسة دوما للبنين في ٢٠٢٥.", missing: "سجلات التأسيس والتسمية، وعنوان كل مؤسسة وقت الشاهد لتحديد الصلة بين المباني المتشابهة الأسماء.", sources: ["saif-girls-2016", "unicef-school", "saif-boys-2026", "boys-school"], article: "schools-douma" },
