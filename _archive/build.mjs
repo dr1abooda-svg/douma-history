@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٨٨";
+const release = "٨٩";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v88">الإصدار ${release} · آل الشيشكلي ووثائق دوما ورواية ديون القرية</h2>
+    <h2 id="v89">الإصدار ${release} · الشيشكلي والكيلاني في وثائق الانتخاب وكشف حمورة</h2>
+    <p>تضيف الدفعة ${link("articles/douma-family-registers.html#passage-154", "القرار ٨ بانتخاب وديع الشيشكلي ونسيب الكيلاني عن دوما سنة ١٩٣٢")}. وتقابل ${link("records.html#shishakli-said-wadi-douma-household", "الورود النيابي لوديع")} بكشف الجمعية التأسيسية وصورة من سنة ١٩٣٦، وتبحث ${link("records.html#kilani-nasib-douma-election-1932", "ورود شريف ونسيب من الكيلاني")} مع ${link("articles/hamouriya-households-1925.html#passage-6", "دار شريف أفندي في حمورة")}.</p>
+    <h2 id="v88">الإصدار ٨٨ · آل الشيشكلي ووثائق دوما ورواية ديون القرية</h2>
     <p>تضيف الدفعة ${link("records.html#shishakli-said-wadi-douma-household", "بنوّة وديع لسعيد بك الشيشكلي في دوما")} وتقابلها بالحوليات العثمانية. وتفهرس ${link("records.html#shishakli-muhammad-adil-douma-1950", "محمد عادل الشيشكلي في وثيقتَي ١٩٥٠")} و${link("articles/land-records.html#passage-5", "رواية كرد علي عن دين القرية في طبعة ١٩٥٢")}.</p>
     <h2 id="v87">الإصدار ٨٧ · أسماء دفتر التحرير وقرى القضاء وشواهد قشوع والساعور</h2>
     <p>تضيف الدفعة ${link("articles/douma-tahrir-1535.html#passage-8", "خمس قراءات اسمية من صورة الدفتر ٤٠١")}، وتوثّق ${link("articles/douma-family-registers.html#passage-148", "دوما والريحان والشيفونية في دليل التقسيمات لعام ١٩٥٢")}. وتقابل ${link("articles/douma-qashou-family.html#passage-72", "تصنيف محمد بشير قشوع بين دوما وحرستا")}، وتفهرس ${link("records.html#qashou-akram-abd-al-karim-douma-2014", "أكرم عبد الكريم قشوع")} و${link("records.html#saour-muhammad-adnan-douma-2014", "محمد عدنان الساعور")} في كشوف دوما لعام ٢٠١٤.</p>
