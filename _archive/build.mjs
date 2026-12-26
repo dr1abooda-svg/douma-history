@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٧٦";
+const release = "٧٧";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v76">الإصدار ${release} · النعسان في ساحة وعرب وشواهد دوما</h2>
+    <h2 id="v77">الإصدار ${release} · عقارات الأوقاف ومياسة في دوما</h2>
+    <p>تضيف الدفعة ${link("records.html#douma-waqf-saha-qassarin-1972", "عقارَي ساحة وعرب وقصّارين شمس في رأي سنة ١٩٧٢")}، وتوثّق ${link("records.html#mayasa-douma-saha-arab-shop", "ورود مياسة في إنذار عن محل بساحة وعرب")}، وتقابل ${link("records.html#douma-awqaf-complex-lease-2026", "إعلانات مجمع دوما الكبير")} و${link("records.html#abu-ubayda-mosque-douma-waqf-shop", "محل جامع أبي عبيدة في المنطقة الصناعية")}.</p>
+    <h2 id="v76">الإصدار ٧٦ · النعسان في ساحة وعرب وشواهد دوما</h2>
     <p>تفهرس الدفعة ${link("records.html#naasan-abd-razzaq-saha-arab-douma", "تركة عبد الرزاق النعسان ومواليد دوما")}، وتقابل ${link("articles/douma-family-registers.html#passage-102", "نسختَي إخطار التنفيذ")} و${link("records.html#naasan-muayyad-hussam-majd-douma", "أسماء ثلاثة في كشف شباط ٢٠١٣")} و${link("records.html#naasan-mahmud-douma-artouz-comparison", "اختلاف موضع اسم محمود بين دوما وعرطوز")}.</p>
     <h2 id="v75">الإصدار ٧٥ · معبكه ودلوان والحلاق وعليان في محاكم دوما</h2>
     <p>تضيف الدفعة ${link("records.html#mabakeh-dalwan-abb-douma", "إخطار معبكه ودلوان في منطقة العب")}، وتوثّق ${link("records.html#hallak-mustafa-inheritance-douma", "تركة مصطفى بن محمد دياب الحلاق")} و${link("records.html#alyan-muhammad-inheritance-douma-court", "ورود محمد عليان وأولاده في سند المحكمة")}.</p>
