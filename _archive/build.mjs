@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٧٨";
+const release = "٨٠";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,11 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v78">الإصدار ${release} · قنبس والطرن وظاهر والمصري في إعلانات التركات</h2>
+    <h2 id="v80">الإصدار ${release} · عائلة قشوع في دوما ومقابلة الأسماء</h2>
+    <p>تضيف الدفعة ${link("records.html#qashou-majed-salih-douma-2015", "ماجد صالح قشوع في كشفين عن دوما")}، وتراجع ${link("articles/douma-qashou-family.html#passage-62", "صلة رواية صالح وخليل بالاسم الموثّق")} و${link("articles/douma-qashou-family.html#passage-63", "اختلاف تصنيف محمد بشير بين دوما وحرستا")}.</p>
+    <h2 id="v79">الإصدار ٧٩ · بكّار ودقّو في قيود دوما</h2>
+    <p>تضيف الدفعة ${link("records.html#bakkar-muhammad-hatim-douma-household", "قيد بيت محمد حاتم بكّار وبيان مولد من دوما")} و${link("records.html#bakkar-muhammad-ali-douma-2011", "ورود محمد بن علي بكّار في شواهد ٢٠١١")} و${link("records.html#daqou-muhammad-abd-alrahman-douma-estate", "تركة محمد عبد الرحمن دقّو في إخطار التنفيذ")}، وتقابل ${link("articles/douma-family-registers.html#passage-117", "شواهد دقّو في داريا ورنكوس")}.</p>
+    <h2 id="v78">الإصدار ٧٨ · قنبس والطرن وظاهر والمصري في إعلانات التركات</h2>
     <p>تفهرس الدفعة ${link("records.html#qanbas-abd-alilah-douma-execution", "تركة عبد الإله قنبس في إخطار دوما")} و${link("records.html#taran-madani-douma-court", "الطرن والمدني في سند المحكمة")}. وتضيف ${link("records.html#zahir-yahya-douma-retrial", "ظاهر ويحيى في طلب إعادة المحاكمة")} و${link("records.html#masri-riyad-douma-finance-estate", "محمد رياض المصري في إخطار يحيل إلى مالية دوما")}.</p>
     <h2 id="v77">الإصدار ٧٧ · عقارات الأوقاف ومياسة في دوما</h2>
     <p>تضيف الدفعة ${link("records.html#douma-waqf-saha-qassarin-1972", "عقارَي ساحة وعرب وقصّارين شمس في رأي سنة ١٩٧٢")}، وتوثّق ${link("records.html#mayasa-douma-saha-arab-shop", "ورود مياسة في إنذار عن محل بساحة وعرب")}، وتقابل ${link("records.html#douma-awqaf-complex-lease-2026", "إعلانات مجمع دوما الكبير")} و${link("records.html#abu-ubayda-mosque-douma-waqf-shop", "محل جامع أبي عبيدة في المنطقة الصناعية")}.</p>
