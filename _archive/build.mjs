@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٨٥";
+const release = "٨٦";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v85">الإصدار ${release} · سجل قشوع في علّار وبيروت ومواضع المعلوف وقيود بتوانة</h2>
+    <h2 id="v86">الإصدار ${release} · بيوت حمورة وتركة صالحاني وعقار الريحان وأوقاف دوما</h2>
+    <p>تضيف الدفعة ${link("articles/hamouriya-households-1925.html", "قرابات بيوت حمورة في كشوف ١٩٢٥")} و${link("records.html#salhani-muhi-al-din-douma-estate", "تركة محي الدين صالحاني في دوما")}. وتراجع ${link("records.html#abd-al-haqq-firdaws-azm-rayhan-800", "عقار عبد الحق والفردوس العظم في الريحان")} وتفهرس ${link("records.html#douma-grand-complex-waqf-units-2026", "عينين وقفِيّتين في مجمع دوما الكبير")} و${link("records.html#huwayd-douma-anatra-68", "معاملة الهويد على العقار ٦٨ بعناتر")}.</p>
+    <h2 id="v85">الإصدار ٨٥ · سجل قشوع في علّار وبيروت ومواضع المعلوف وقيود بتوانة</h2>
     <p>تعيّن الدفعة ${link("articles/douma-qashou-family.html#passage-68", "رقم سجل طولكرم الذي تحيل إليه دراسة علّار")}، وتضيف ${link("articles/douma-qashou-family.html#passage-70", "محضر ألبير قشوع في مجلس الشيوخ اللبناني")}. وتقابل ${link("articles/maalouf-dama-ghouta-batroun.html", "دامة العليا وغوطة دمشق ودوما البترون في كتاب المعلوف")} وتفهرس ${link("records.html#awdi-hayek-batwana-court-relations", "بنوّة في بيوت عودي والحايك من سند محكمة دوما")}.</p>
     <h2 id="v84">الإصدار ٨٤ · قشوع في وثائق المحكمة وبتوانة وشواهد شيخ القصير وعيون</h2>
     <p>تراجع الدفعة ${link("articles/douma-qashou-family.html#passage-64", "صور السند الذي يسمّي صلاح الدين قشوع")} وتعيّن ${link("records.html#batwana-douma-commercial-and-court-location", "بتوانة في وثائق مدينة دوما")}. وتضيف ${link("records.html#shaykh-qusayr-douma-family-witnesses", "شواهد شيخ القصير")} و${link("records.html#uyun-harasta-school-douma-family-comparison", "مقابلة قيود عيون في المدينة وحرستا")}.</p>
