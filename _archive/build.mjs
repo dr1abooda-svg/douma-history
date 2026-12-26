@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٨٤";
+const release = "٨٥";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v84">الإصدار ${release} · قشوع في وثائق المحكمة وبتوانة وشواهد شيخ القصير وعيون</h2>
+    <h2 id="v85">الإصدار ${release} · سجل قشوع في علّار وبيروت ومواضع المعلوف وقيود بتوانة</h2>
+    <p>تعيّن الدفعة ${link("articles/douma-qashou-family.html#passage-68", "رقم سجل طولكرم الذي تحيل إليه دراسة علّار")}، وتضيف ${link("articles/douma-qashou-family.html#passage-70", "محضر ألبير قشوع في مجلس الشيوخ اللبناني")}. وتقابل ${link("articles/maalouf-dama-ghouta-batroun.html", "دامة العليا وغوطة دمشق ودوما البترون في كتاب المعلوف")} وتفهرس ${link("records.html#awdi-hayek-batwana-court-relations", "بنوّة في بيوت عودي والحايك من سند محكمة دوما")}.</p>
+    <h2 id="v84">الإصدار ٨٤ · قشوع في وثائق المحكمة وبتوانة وشواهد شيخ القصير وعيون</h2>
     <p>تراجع الدفعة ${link("articles/douma-qashou-family.html#passage-64", "صور السند الذي يسمّي صلاح الدين قشوع")} وتعيّن ${link("records.html#batwana-douma-commercial-and-court-location", "بتوانة في وثائق مدينة دوما")}. وتضيف ${link("records.html#shaykh-qusayr-douma-family-witnesses", "شواهد شيخ القصير")} و${link("records.html#uyun-harasta-school-douma-family-comparison", "مقابلة قيود عيون في المدينة وحرستا")}.</p>
     <h2 id="v83">الإصدار ٨٣ · مأمور الأوقاف وأرض مستشفى دوما وقيود الأسماء</h2>
     <p>تضيف الدفعة ${link("records.html#mahmud-muhammad-sayyid-douma", "ذكر محمود السيد مأمورًا لأوقاف دوما")} و${link("records.html#maliki-sulh-douma-municipal-mandate-1955", "توكيل ماجد المالكي وربيع الصلح عن أرض المستشفى")}. وتوثّق ${link("records.html#shaykh-douma-anatra-building-2026", "اسم الشيخ في عقار عناترة")}، وتقابل ${link("articles/dumi-beirut.html#passage-5", "نسبة أسرة مفلح الدومي")} و${link("articles/ghouta-waqf-jerusalem.html#passage-11", "إحالات كفر دوما في سجلات الأوقاف")}.</p>

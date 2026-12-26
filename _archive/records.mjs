@@ -149,6 +149,7 @@ export const articlePlaces = {
   "douma-tura-court": ["douma", "harasta", "damascus", "arbin", "misraba"],
   "douma-marj-families": ["adra", "tall-kurdi"],
   "douma-family-registers": ["douma", "damascus", "harasta", "tall-kurdi"],
+  "maalouf-dama-ghouta-batroun": ["douma", "damascus"],
   "douma-dar-alqasr-court": ["douma", "damascus"],
   "douma-tahrir-1535": ["douma"],
   "douma-tawwabin-waqf": ["douma", "damascus"],
