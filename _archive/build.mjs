@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٧٢";
+const release = "٧٣";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v72">الإصدار ${release} · مفضّلة وولداها في قيدَي وقف عين ترما</h2>
+    <h2 id="v73">الإصدار ${release} · برغلة ودلال في وثائق الرمان بدوما</h2>
+    <p>تضيف الدفعة ${link("records.html#barghala-rumman-inheritance-douma", "إبراهيم عمر وعدنان إبراهيم برغلة في سند محكمة دوما")} و${link("records.html#dallal-rumman-inheritance-douma", "غازي عبد المحسن دلال والإحالة إلى وكالتَي ١٩٨٤ و١٩٩٣")}. وتقابل ${link("articles/douma-family-registers.html#passage-96", "ورود برغلة في دوما وتل منين")}.</p>
+    <h2 id="v72">الإصدار ٧٢ · مفضّلة وولداها في قيدَي وقف عين ترما</h2>
     <p>تضيف الدفعة ${link("records.html#mufaddalah-ayn-tarma-waqf-household", "أسرة مفضّلة من عين ترما")}، وتعيّن ${link("articles/ghouta-waqf-jerusalem.html#passage-9", "القيدين ٢٣ مكرّرًا و٢٥ في سجل محكمة دمشق ١٨")}. وتقابل ${link("articles/ghouta-waqf-jerusalem.html#passage-10", "ورود اسم محمد جلبي في سجلَي القدس ودمشق")}.</p>
     <h2 id="v71">الإصدار ٧١ · الساعور في صحافة دوما وسجلات أسمائها</h2>
     <p>تفهرس الدفعة ${link("records.html#saour-adnan-yusuf-douma-2015", "عدنان يوسف الساعور في كشوف ٢٠١٥")} و${link("records.html#saour-ahmad-mahmud-douma-sources", "ورود أحمد محمود الساعور في كشف دوما ودليل الصناعة")} و${link("records.html#saour-muhammad-mahmud-abubilal-douma", "محمد محمود الساعور أبا بلال")}. وتقابل ${link("articles/douma-family-profiles.html#passage-60", "صيغ اسم محمد خالد الساعور في كشوف نيسان ٢٠١١")}.</p>
