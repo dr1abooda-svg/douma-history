@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٥٣";
+const release = "٥٨";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,17 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v53">الإصدار ${release} · عبيد والعبيد وتراجم أسر سقبا</h2>
+    <h2 id="v58">الإصدار ${release} · آل خبيّة وجمعية الصحة الخيرية في دوما</h2>
+    <p>تضيف الدفعة ${link("records.html#khbayya-subhi-abdallah-muhannad-douma", "بطاقة صبحي عبد الله خبيّة وابنه مهند")} وتقابل ${link("articles/douma-hajja-and-family-names.html#passage-8", "شاهدَي مولد أحد حاملي لقب خبيّة في دوما سنة ١٩٧٦")}. وتفهرس ${link("records.html#douma-health-charity-toukhi-2012", "جمعية الصحة الخيرية واختلاف صيغ اسم مديرها من آل الطوخي")}.</p>
+    <h2 id="v57">الإصدار ٥٧ · حمزة الدومي ومنصور الطوخي نزيل الصابونية</h2>
+    <p>تعيّن الدفعة ${link("records.html#toukhi-mansur-satuhi-sabuniyya", "اسم منصور بن علي الطوخي وموضع إقامته في دمشق")} وتقابل ${link("articles/douma-family-profiles.html#passage-45", "اسمه باسم منصور بن عبد الرزاق المصري")} وتوثّق ${link("articles/douma-family-registers.html#passage-86", "صحبته لحمزة بن يوسف الدومي في حج ١٠٥٩ هـ")}.</p>
+    <h2 id="v56">الإصدار ٥٦ · الطوخي والحسكي في شواهد دوما</h2>
+    <p>تفهرس الدفعة ${link("records.html#toukhi-rashid-aminah-douma-household", "رواية بيت رشيد الطوخي وآمنة الحسكي")} وتراجع ${link("articles/douma-family-profiles.html#passage-45", "روايتَي انتقال الأسرة إلى دوما وورود اسم منصور الطوخي")}، وتعيّن ${link("records.html#toukhi-yusuf-abd-al-aziz-douma", "صيغة يوسف عبد العزيز الطوخي في وثائق المدينة")}. وتضم التوسعة تحديثَي قشوع وعلوش وبدران من الدفعتين السابقتين.</p>
+    <h2 id="v55">الإصدار ٥٥ · بيتا علوش قرب مسجد زين وتمييز شيخَي دوما</h2>
+    <p>تقابل الدفعة ${link("articles/douma-family-profiles.html#passage-40", "تسلسل الأسماء في روايتَي فرع علوش")} وتضيف ${link("records.html#alloush-hasan-muhammad-douma", "بطاقة الشيخ حسن ومحمد بن محمود علوش قرب مسجد زين")}. وتوضح ${link("articles/douma-family-profiles.html#passage-42", "الفاصل الزمني بين مصطفى الدوماني الأزهري ومصطفى بدران جدّ عبد القادر")}.</p>
+    <h2 id="v54">الإصدار ٥٤ · قشوع في دوما بين المولد والمصاهرة والعمل العام</h2>
+    <p>تقابل الدفعة ${link("articles/douma-qashou-family.html#passage-28", "شاهدين رسميين يذكران مولد حامل للقب في دوما سنة ١٩٧٢")}، وتراجع ${link("articles/douma-qashou-family.html#passage-29", "اختلاف صيغ القرابة في شواهد ملك قشوع وعثمان بللة")}، وتتتبع ${link("records.html#qashou-mustafa-douma-public-life", "ورود مصطفى قشوع في دوما والغوطة الشرقية")} و${link("articles/douma-qashou-family.html#passage-31", "أسماء أخرى خارج البند المعيّن لدوما")}.</p>
+    <h2 id="v53">الإصدار ٥٣ · عبيد والعبيد وتراجم أسر سقبا</h2>
     <p>تقابل الدفعة ${link("articles/douma-families.html#passage-30", "ورود العبيد بين الشيفونية ودوما")} وتعيّن ${link("records.html#ubayd-faris-said-douma-2014", "صيغة فارس سعيد عبيد في أخبار المدينة")}. وتضيف ${link("articles/ghouta-family-histories.html#passage-14", "صيغ الأسماء والقرابة في خمس تراجم من سقبا")}.</p>
     <h2 id="v52">الإصدار ٥٢ · مصاهرات الساعور والسليك وعيون ودلوان</h2>
     <p>تضيف الدفعة ${link("records.html#saour-huna-naaman-slik-douma", "زواج هنى الساعور من نعمان السليك")} و${link("records.html#slik-adnan-uyun-household-douma", "بيت عدنان السليك ونهى عيون")} و${link("records.html#dalwan-fatimah-halima-granddaughter-douma", "قرابة فاطمة حليمة بحفيدتها من آل دلوان")}. وتقابل ${link("articles/douma-family-profiles.html#passage-39", "ورود اسم أحمد الساعور في كشوف مختلفة")} وتضيف ${link("records.html#ballala-ghassan-samir-douma-2013", "صيغة غسان سمير بلله في كشف دوما")}.</p>
