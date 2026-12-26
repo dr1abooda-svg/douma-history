@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٧٣";
+const release = "٧٤";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v73">الإصدار ${release} · برغلة ودلال في وثائق الرمان بدوما</h2>
+    <h2 id="v74">الإصدار ${release} · قشوع في قيد دوما ساحة وشواهد خارج المدينة</h2>
+    <p>تعيّن الدفعة ${link("records.html#qashou-douma-saha-household", "مرجع بيت قشوع في محكمة دوما الشرعية")}، وتقابل ${link("articles/douma-qashou-family.html#passage-56", "بيان مولد دوما سنة ١٩٧٢ في ثلاثة جداول")}. وتفحص اشتراك الأسماء في ${link("articles/douma-qashou-family.html#passage-57", "الرحيبة ومعضمية القلمون")} و${link("articles/douma-qashou-family.html#passage-58", "الطيرة")} و${link("articles/douma-qashou-family.html#passage-59", "جرد تجاري مصري")}.</p>
+    <h2 id="v73">الإصدار ٧٣ · برغلة ودلال في وثائق الرمان بدوما</h2>
     <p>تضيف الدفعة ${link("records.html#barghala-rumman-inheritance-douma", "إبراهيم عمر وعدنان إبراهيم برغلة في سند محكمة دوما")} و${link("records.html#dallal-rumman-inheritance-douma", "غازي عبد المحسن دلال والإحالة إلى وكالتَي ١٩٨٤ و١٩٩٣")}. وتقابل ${link("articles/douma-family-registers.html#passage-96", "ورود برغلة في دوما وتل منين")}.</p>
     <h2 id="v72">الإصدار ٧٢ · مفضّلة وولداها في قيدَي وقف عين ترما</h2>
     <p>تضيف الدفعة ${link("records.html#mufaddalah-ayn-tarma-waqf-household", "أسرة مفضّلة من عين ترما")}، وتعيّن ${link("articles/ghouta-waqf-jerusalem.html#passage-9", "القيدين ٢٣ مكرّرًا و٢٥ في سجل محكمة دمشق ١٨")}. وتقابل ${link("articles/ghouta-waqf-jerusalem.html#passage-10", "ورود اسم محمد جلبي في سجلَي القدس ودمشق")}.</p>
