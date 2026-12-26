@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٦٩";
+const release = "٧٠";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v69">الإصدار ${release} · آل الشمعة وترخيص مصنع سكر في قضاء دوما</h2>
+    <h2 id="v70">الإصدار ${release} · قشوع في دوما وقرائن علّار وبيروت</h2>
+    <p>تتوسع الدفعة في ${link("articles/douma-qashou-family.html#passage-48", "إحالة آل قشوع في علّار إلى سجل محكمة طولكرم العثمانية")}، وتقابلها مع ${link("articles/douma-qashou-family.html#passage-50", "ذكر فرنسيس بن أنطون قشوع في معاملة من بيروت")}. وتضيف ${link("records.html#qashou-akram-abd-al-karim-douma-2014", "قيد أكرم عبد الكريم قشوع في كشوف دوما")}، وتراجع ${link("articles/douma-qashou-family.html#passage-52", "روايات النسب والانتقال المتداولة")}.</p>
+    <h2 id="v69">الإصدار ٦٩ · آل الشمعة وترخيص مصنع سكر في قضاء دوما</h2>
     <p>تضيف الدفعة ${link("records.html#ahmad-refik-shamaa-douma-sugar", "أحمد رفيق بن سليم الشمعة في وثائق ترخيص مشروع السكر")}، وتفصل ${link("articles/douma-shamaa.html#passage-2", "مراحل الترخيص بين ١٨٩٤ و١٨٩٥")}، وتقابل اسم المزرعة مع ${link("articles/douma-shamaa.html#passage-5", "شبعا في قرار التحديد العقاري لسنة ١٩٣٧")}.</p>
     <h2 id="v68">الإصدار ٦٨ · الحصابي والشطاح في حرستا والجوخدار في أخبار دوما</h2>
     <p>تضيف الدفعة ${link("records.html#harasta-hassabi-shattah-1878", "مصاهرة الحصابي والشطاح في بيع غراس بحرستا البصل")}، وتقابل ${link("records.html#joukhadar-sulayman-douma-memoir", "رواية قضاء سليمان الجوخدار بحولية دوما")}. وتضيف ${link("articles/douma-families.html#passage-33", "ورود خطيب دوما بين تلاميذ عبد الساتر الأتاسي")}.</p>
