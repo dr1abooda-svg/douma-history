@@ -9,6 +9,7 @@ import { registerRecords } from "./family-registers.mjs";
 import { householdRecords } from "./douma-households.mjs";
 import { rayyisWaqfRecords } from "./douma-rayyis-waqf.mjs";
 import { falaqansiRecords } from "./douma-falaqansi.mjs";
+import { shamaaRecords } from "./douma-shamaa.mjs";
 import { doumaFamilyProfileRecords } from "./douma-family-profiles.mjs";
 import { qashouRecords } from "./qashou-families.mjs";
 import { teachingHouseholdRecords } from "./douma-teaching-households.mjs";
@@ -120,6 +121,7 @@ export const records = [
   ...householdRecords,
   ...rayyisWaqfRecords,
   ...falaqansiRecords,
+  ...shamaaRecords,
   ...doumaFamilyProfileRecords,
   ...qashouRecords,
   ...teachingHouseholdRecords,
@@ -134,6 +136,7 @@ export const articlePlaces = {
   "douma-qashou-family": ["douma"],
   "douma-rayyis-waqf": ["douma", "damascus"],
   "douma-falaqansi": ["douma", "misraba", "damascus"],
+  "douma-shamaa": ["douma", "damascus"],
   "douma-gilani-midhat-households": ["douma", "damascus", "adra"],
   "abid-douma-court-records": ["douma", "damascus", "harasta", "arbin"],
   "harasta-misraba-families": ["harasta", "misraba", "damascus", "douma"],

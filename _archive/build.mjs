@@ -10,7 +10,7 @@ import { memories, memoryPairs } from "./memory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = "https://dr1abooda-svg.github.io/douma-history/";
-const release = "٦٨";
+const release = "٦٩";
 const reviewDate = "2026-12-25";
 const sourcePage = "sources.html";
 const studyPage = "research.html";
@@ -579,7 +579,9 @@ save("memory-compare.html", "مقارنة الصور والخرائط", "شاه�
 save("releases.html", "الإصدارات", "تقرير نشر أرشيف دوما وتغطية كل إصدار.", cover("الإصدارات", "تغطية الدفعات المنشورة وما يخضع لمزيد من التحقيق.") + `
   <div class="wrap article-wrap"><article class="reading">
     <p>تضم النسخة الحالية ${count(articles.length)} مقالًا و${count(Object.keys(sources).length)} بطاقة مصدر و${count(events.length)} شاهدًا مؤرّخًا و${count(memories.length)} مواد في الذاكرة. توضح صفحة ${link(studyPage, "قيد التحقيق")} المسائل المفتوحة.</p>
-    <h2 id="v68">الإصدار ${release} · الحصابي والشطاح في حرستا والجوخدار في أخبار دوما</h2>
+    <h2 id="v69">الإصدار ${release} · آل الشمعة وترخيص مصنع سكر في قضاء دوما</h2>
+    <p>تضيف الدفعة ${link("records.html#ahmad-refik-shamaa-douma-sugar", "أحمد رفيق بن سليم الشمعة في وثائق ترخيص مشروع السكر")}، وتفصل ${link("articles/douma-shamaa.html#passage-2", "مراحل الترخيص بين ١٨٩٤ و١٨٩٥")}، وتقابل اسم المزرعة مع ${link("articles/douma-shamaa.html#passage-5", "شبعا في قرار التحديد العقاري لسنة ١٩٣٧")}.</p>
+    <h2 id="v68">الإصدار ٦٨ · الحصابي والشطاح في حرستا والجوخدار في أخبار دوما</h2>
     <p>تضيف الدفعة ${link("records.html#harasta-hassabi-shattah-1878", "مصاهرة الحصابي والشطاح في بيع غراس بحرستا البصل")}، وتقابل ${link("records.html#joukhadar-sulayman-douma-memoir", "رواية قضاء سليمان الجوخدار بحولية دوما")}. وتضيف ${link("articles/douma-families.html#passage-33", "ورود خطيب دوما بين تلاميذ عبد الساتر الأتاسي")}.</p>
     <h2 id="v67">الإصدار ٦٧ · الفلاقنسي في إجارة دوما ومسرابا وحجج دمشق</h2>
     <p>تفهرس الدفعة ${link("records.html#falaqansi-douma-misraba-lease", "إجارة دار وأرض ومعصرة زيت في دوما وحصة دار في مسرابا")} وتوثّق ${link("records.html#falaqansi-asim-abd-al-muti", "محمد عاصم وأباه عبد المعطي")}. وتقابل خلاصة الإجارة مع ${link("articles/douma-falaqansi.html#passage-2", "ترجمة فتحي الفلاقنسي")} و${link("articles/douma-falaqansi.html#passage-7", "دعوى وقف فتحي في القيمرية")}.</p>

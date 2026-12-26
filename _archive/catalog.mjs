@@ -11,6 +11,7 @@ import { registerArticles, registerSources } from "./family-registers.mjs";
 import { householdArticle, householdSources } from "./douma-households.mjs";
 import { rayyisWaqfArticle, rayyisWaqfSources } from "./douma-rayyis-waqf.mjs";
 import { falaqansiArticle, falaqansiSources } from "./douma-falaqansi.mjs";
+import { shamaaArticle, shamaaSources } from "./douma-shamaa.mjs";
 import { doumaFamilyProfilesArticle, doumaFamilyProfileSources } from "./douma-family-profiles.mjs";
 import { qashouArticle, qashouSources } from "./qashou-families.mjs";
 import { teachingHouseholdArticle, teachingHouseholdSources } from "./douma-teaching-households.mjs";
@@ -45,6 +46,7 @@ export const sources = {
   ...householdSources,
   ...rayyisWaqfSources,
   ...falaqansiSources,
+  ...shamaaSources,
   ...doumaFamilyProfileSources,
   ...qashouSources,
   ...teachingHouseholdSources,
@@ -396,6 +398,7 @@ export const articles = [
   householdArticle,
   rayyisWaqfArticle,
   falaqansiArticle,
+  shamaaArticle,
   doumaFamilyProfilesArticle,
   qashouArticle,
   teachingHouseholdArticle,
@@ -403,6 +406,7 @@ export const articles = [
 ];
 
 export const inquiries = [
+  { id: "shamaa-douma-sugar-farm-original", era: "ottoman", topic: "families", title: "أين كانت مزرعة مشروع أحمد رفيق الشمعة في قضاء دوما؟", known: "يسمّي المقتطف العثماني أحمد رفيق باشا الشمعة في طلب ترخيص مصنع سكر سنة ١٨٩٤ في مزرعة كتب اسمها Şeba بقضاء دوما. ويفيد نقل الملف صدور الرخصة في ١٥ كانون الثاني ١٨٩٥. ويكتب مصدر آخر اسم المزرعة Şuba، ويذكر قرار التحديد والتحرير سنة ١٩٣٧ شبعا بين قرى قضاء دمشق.", missing: "صورة الرخصة وملحقاتها لضبط اسم المزرعة وحدودها وصفة الملكية وتعيين الشريك. وصحيفة التحديد أو تقرير لاحق يعيّن الموقع ويبيّن هل دخل المصنع حيز التشغيل.", sources: ["shamaa-douma-sugar-application-1894", "shamaa-douma-sugar-license-1895", "shamaa-sugar-ottoman-catalogue-77", "shamaa-suba-license-sarinay", "shabaa-cadastre-1937"], article: "douma-shamaa" },
   { id: "harasta-hassabi-shattah-original", era: "ottoman", topic: "families", title: "أين كانت غراس آل الحصابي والشطاح في حرستا البصل؟", known: "يسمّي نقل حجة ٢ صفر ١٢٩٥ هـ روز بنت إبراهيم الحصابي زوجة مراد بن شمعون الشطاح. وتذكر الحجة غراس ثلاث قطع في حرستا البصل وسقيها من نهر يزيد، وتحيل إلى حجة سابقة في ٢٥ ربيع الأول ١٢٩٢ هـ.", missing: "صور الحجة وحجة التملّك السابقة لضبط رقم السجل وحدود القطع وحق السقي، وشاهد يعيّن سكن الزوجين أو يربطهما بفرع الشطاح الوارد في قيدَي دمشق.", sources: ["harasta-hassabi-shattah-sale-1878", "harasta-basal-water-toponym", "shattah-dawud-damascus-1874", "shattah-ishaq-damascus-house-sale"], article: "harasta-misraba-families" },
   { id: "falaqansi-douma-lease-original", era: "ottoman", topic: "families", title: "كيف تتعيّن أسماء طرفَي إجارة دوما ومسرابا ومواضع أملاكهما؟", known: "يسمّي فهرس الحجج فتحي أفندي وأحمد، وينسب كلًّا منهما إلى أب اسمه محمد، ويذكر إجارة تشمل دارًا ومعصرة زيت وأرضًا بدوما وحصة دار بمسرابا. وتوثّق ترجمة فتحي وتقييدات محمد عاصم رسم الفلاقنسي في مصادر أخرى.", missing: "رقم إجارة دوما وتاريخها وصورة الأصل لضبط اسم أحمد وهوية الأب في الاسمين. وصورة حجة شراء محمد عاصم لضبط اسم قرية دومو، وحجة تبيّن ما إذا اتصلت أعيان إجارة دوما بوقف فتحي في دمشق.", sources: ["falaqansi-douma-misraba-lease", "falaqansi-catalogue-metadata", "falaqansi-fathi-muradi", "falaqansi-asim-abd-al-muti-purchase", "falaqansi-asim-manuscript-ownership", "falaqansi-fathi-qaymariyya-waqf"], article: "douma-falaqansi" },
   { id: "qashou-family-origins", era: "contemporary", topic: "families", title: "متى بدأ وجود قشوع في مدينة دوما وكيف تتصل فروعهم؟", known: "يورد جدول رسمي لاحق مولد حامل للقب في دوما سنة ١٩٧٢، ويذكر إعلان شرعي قرابة أربعة من قشوع وموالد ثلاثة في المدينة في الثمانينيات. وتصرّح التنسيقية بأمومة ملك قشوع لعثمان بللة، ويتفق تقريران على ورود حسن وإيمان قشوع في أخبار المدينة سنة ٢٠١٤. وتصف تقارير ٢٠١٦ و٢٠١٧ السجلات المدنية وقتئذ.", missing: "قيد خانواري أو حصر إرث أو حجة وقف تؤرّخ استيطان فرع دوما وتصل بين البيوت الموثقة. وتحتاج صلة القريتين أو باقة الحطب وعلار أو الدوايمة إلى وثيقة تعيّن الأسماء والانتقال. وتبقى صفحات الأسر من كتاب تاريخ دومة مطلوبة للمقابلة.", sources: ["qashou-douma-birth-1972", "qashou-douma-sharia-household-2026", "qashou-malak-uthman-2012", "qashou-hasan-iman-rights-2014", "douma-souriatna-registers-2016", "douma-civil-register-custody-2017", "qashou-family-narratives", "qashou-qaryatayn-nayif-register", "dawayima-ghomari-local-history", "zurayq-douma-catalog"], article: "douma-qashou-family" },
